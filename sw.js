@@ -4,7 +4,7 @@
 //     SW, install it, nuke the old cache, and pull fresh assets — guaranteed.
 //     Format: YYYYMMDD-N  (increment N if you push more than once per day)
 // ─────────────────────────────────────────────────────────────────────────────
-const BUILD = '20261124-1';
+const BUILD = '20261201-1';
 const CACHE  = `pdf-tools-${BUILD}`;
 
 // CDN libs to pre-cache (HTML files are intentionally NOT here — always fetched fresh)
@@ -50,8 +50,11 @@ self.addEventListener('fetch', e => {
   const { request } = e;
   const url = new URL(request.url);
 
-  // 1. Never intercept sw.js itself
+  // 1. Never intercept sw.js itself, non-GET requests, or live data/AI calls
+  //    (Bookkeeping talks to Supabase and AI services — those must never be cached).
   if (url.pathname.endsWith('sw.js')) return;
+  if (request.method !== 'GET') return;
+  if (/(^|\.)supabase\.co$|(^|\.)anthropic\.com$|(^|\.)google\.com$/.test(url.hostname)) return;
 
   // 2. HTML / navigation → NETWORK-FIRST, never cached
   //    index.html is a redirect; PDFTools.html is the app — both always fresh.
@@ -59,19 +62,22 @@ self.addEventListener('fetch', e => {
     request.mode === 'navigate' ||
     url.pathname === '/' ||
     url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/PDFTools.html')
+    url.pathname.endsWith('/PDFTools.html') ||
+    url.pathname.endsWith('/books.html')
   ) {
+    // Bookkeeping page: same network-first rule, with its own offline copy.
+    const page = url.pathname.endsWith('/books.html') ? './books.html' : './PDFTools.html';
     // Network-first so updates show immediately, but keep a copy for offline use.
     e.respondWith(
       fetch(request, { cache: 'no-store' })
         .then(response => {
-          if (response.ok && url.pathname.endsWith('/PDFTools.html')) {
+          if (response.ok && (url.pathname.endsWith('/PDFTools.html') || url.pathname.endsWith('/books.html'))) {
             const copy = response.clone();
-            caches.open(CACHE).then(c => c.put('./PDFTools.html', copy));
+            caches.open(CACHE).then(c => c.put(page, copy));
           }
           return response;
         })
-        .catch(() => caches.match('./PDFTools.html', { ignoreSearch: true }))
+        .catch(() => caches.match(page, { ignoreSearch: true }))
     );
     return;
   }

@@ -695,6 +695,7 @@ body.light #rd-scroll{background:#e4e7ec}
       <div style="position:relative;z-index:1"><h3>Scan a document</h3><p>Auto edge detection, perspective fix, and clean black &amp; white or colour filters.</p></div>
     </div>
     <div class="lh-banner" onclick="openTool('letterhead')"><div class="bi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg></div><div style="flex:1"><b>Letterheads &amp; letters</b><span>Design your company letterhead or upload yours, then write letters on it.</span></div><svg class="ic" viewBox="0 0 24 24" style="color:var(--text3)"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="lh-banner" onclick="location.href='./books.html'"><div class="bi" style="background:var(--c-convert)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><div style="flex:1"><b>Bookkeeping<span class="fbadge" style="background:var(--c-convert)">NEW</span></b><span>Bank statements, invoices, VAT and reports, with AI reading and voice. Scan a receipt, then add it to your books.</span></div><svg class="ic" viewBox="0 0 24 24" style="color:var(--text3)"><polyline points="9 18 15 12 9 6"/></svg></div>
     <div id="home-recent"></div>
     <div class="sec-h"><h2>Popular tools</h2><a onclick="go('tools')">All tools</a></div>
     <div class="tgrid" id="home-popular"></div>
@@ -3485,6 +3486,7 @@ async function fileMenu(id){
     <button class="menu-item" data-a="share">${ic('share')}Share</button>
     <button class="menu-item" data-a="dl">${ic('download')}Download</button>
     <button class="menu-item" data-a="tool">${ic('grid')}Use with a tool…</button>
+    ${isPdf||isImg?`<button class="menu-item" data-a="books">${ic('book')}Add to Bookkeeping</button>`:''}
     <button class="menu-item" data-a="rename">${ic('pencil')}Rename</button>
     <button class="menu-item" data-a="dup">${ic('copy')}Duplicate</button>
     <button class="menu-item danger" data-a="del">${ic('trash')}Delete</button>`);
@@ -3498,6 +3500,7 @@ async function fileMenu(id){
     if(a==='share')shareFiles([await LIB.file(id)]);
     if(a==='dl'){const f=await LIB.file(id);rawDownload(f,f.name);}
     if(a==='tool')pickToolForFile(id);
+    if(a==='books')location.href='./books.html#capture='+encodeURIComponent(id);
     if(a==='rename')renameFile(id);
     if(a==='dup'){const f=await LIB.file(id);const n=f.name.replace(/(\.[^.]+)?$/,' (copy)$1');await LIB.add(f,n,{source:m.source});toast('Duplicated');}
     if(a==='del'&&await confirmSheet('Delete file?',`“${m.name}” will be removed from this device.`)){await LIB.remove(id);toast('Deleted');}
