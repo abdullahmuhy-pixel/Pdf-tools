@@ -6,6 +6,7 @@ website checkout and ad spaces are all built. Each needs an account that only yo
 | Not set up yet | What users see |
 | --- | --- |
 | Google Play subscriptions | The upgrade screen in the Android app shows an error when someone taps *Get Pro* |
+| App Store subscriptions | The iPhone app shows an error when someone taps *Get Pro* |
 | Paystack | On the website, *Get Pro* says “coming soon, subscribe in the Google Play app” |
 | AdSense | Free users see a small “Penwise Pro: no ads” card where the ads will go |
 
@@ -55,6 +56,11 @@ The website then shows *Get Pro* checkout, card payments renew automatically, an
 opens Paystack’s own page.
 Paystack charges in the plan’s currency (for a South African account usually rand); set the plan amounts to match the
 dollar prices, or change `webPrices` / `webCurrency` at the top of `penwise.js` to show your currency.
+
+## 2b. App Store subscriptions (iPhone app)
+
+Create the same four product IDs as auto-renewable subscriptions in one group, and add the In-App Purchase key
+secrets in Supabase. Step by step: `ios-app/README.md` (steps 5 and 6) and `store/app-store/listing.md`.
 
 ## 3. Ads (Google AdSense)
 
