@@ -43,7 +43,7 @@ create index bd_records_org_kind_idx on public.bd_records(org_id, kind);
 
 create table public.bd_ai_usage (
   id bigint generated always as identity primary key,
-  org_id uuid not null references public.bd_orgs(id) on delete cascade,
+  org_id uuid references public.bd_orgs(id) on delete cascade,   -- null = personal use of the Docs AI tools
   user_id uuid references auth.users(id) on delete set null,
   task text,
   input_tokens int not null default 0,
@@ -51,6 +51,7 @@ create table public.bd_ai_usage (
   created_at timestamptz not null default now()
 );
 create index bd_ai_usage_org_month_idx on public.bd_ai_usage(org_id, created_at);
+create index bd_ai_usage_user_month_idx on public.bd_ai_usage(user_id, created_at) where org_id is null;
 
 -- Role helpers (security definer so policies can read members without recursion)
 create or replace function public.bd_org_role(o uuid) returns text
@@ -143,6 +144,7 @@ create policy records_update on public.bd_records for update to authenticated us
 create policy records_delete on public.bd_records for delete to authenticated using (public.bd_can_edit(org_id));
 
 create policy ai_usage_select on public.bd_ai_usage for select to authenticated using (public.bd_is_admin(org_id));
+create policy ai_usage_select_own on public.bd_ai_usage for select to authenticated using (org_id is null and user_id = (select auth.uid()));
 -- ai_usage rows are written only by the AI edge function with the service role.
 
 grant select, insert, update, delete on public.bd_orgs, public.bd_members, public.bd_invites, public.bd_records to authenticated;
