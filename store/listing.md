@@ -12,7 +12,7 @@ Penwise: Docs & Books
 Scan, edit and sign PDFs. Do your books with AI and voice, in any currency.
 ```
 
-## Full description (max 4000 characters, 2841 used)
+## Full description (max 4000 characters, 3187 used)
 ```
 Penwise brings your documents and your books together in one app.
 
@@ -41,6 +41,9 @@ PENWISE BOOKS: BOOKKEEPING WITH AI AND VOICE
 • Exports for Xero and Sage
 • Workspaces for a household, a shop, a small business or a company, with team roles: Owner, Admin, Bookkeeper and View only
 
+FREE, PRO AND BUSINESS
+Penwise is free, with a few ads. Penwise Pro removes ads and gives you 150 AI requests a month, contract drafting and up to 3 Books workspaces. Penwise Business adds 1,000 AI requests a month and lets you invite your team.
+
 EVERY CURRENCY, EVERY COUNTRY
 Works in US dollars and every other currency: euro, pound, naira, rand, shilling, rupee and more. Each workspace has its own currency and its own tax (VAT, GST or sales tax) and rate. Voice commands work in many languages.
 
@@ -48,7 +51,7 @@ BUILT FOR EVERY SCREEN
 Penwise adapts to your phone, tablet, laptop or desktop.
 
 PRIVACY
-No ads and no tracking. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose an AI tool. You can export your books or delete your account at any time.
+Free with a few ads; Penwise Pro and Business remove ads and add more AI. Ads never appear inside your documents or books. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose an AI tool. You can export your books or delete your account at any time.
 
 Penwise is not a lawyer or tax advisor. Contract help and tax figures are there to help you and your advisors.
 ```
@@ -69,7 +72,8 @@ Screenshots use demo data (a sample US plumbing business, in dollars), as is nor
 - **Tags:** Business, Productivity, Finance, Office
 - **Contact details:** your email (required, shown publicly on the store page). Website: `https://abdullahmuhy-pixel.github.io/Pdf-tools/`
 - **Privacy policy:** `https://abdullahmuhy-pixel.github.io/Pdf-tools/privacy.html`
-- **Ads:** No ads
+- **Ads:** Yes, contains ads (Free plan only)
+- **In-app purchases:** Yes. Create 4 subscriptions in Play Console → Monetize → Subscriptions with these product IDs (one base plan each, auto-renewing): `penwise_pro_monthly` ($3.99/month), `penwise_pro_yearly` ($39.99/year), `penwise_business_monthly` ($9.99/month), `penwise_business_yearly` ($99.99/year). Play converts the prices to local currencies; adjust per country if you like.
 - **Target audience:** 18 and over
 - **Content rating questionnaire:** category *Utility, productivity, communication or other*; answer **No** to violence, sexual content, language, controlled substances, gambling and user-to-user communication. Users can share workspaces only with people they invite.
 - **Financial features declaration:** the app offers bookkeeping and budgeting tools. It does not move money, give loans, trade securities or crypto, or offer insurance.
