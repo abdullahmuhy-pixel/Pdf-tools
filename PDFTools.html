@@ -726,6 +726,60 @@ body.light #rd-scroll{background:#e4e7ec}
 }
 @media(min-width:1600px){.view{max-width:1240px}}
 </style>
+<style id="ai-css">
+/* ── Penwise AI tools ── */
+:root{--c-ai:#6366f1}
+.ai-acct{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 12px;margin-bottom:14px;line-height:1.4}
+.ai-acct span{flex:1;min-width:0;overflow-wrap:anywhere}.ai-acct b{color:var(--text);font-weight:600}.ai-acct .ic{flex-shrink:0;color:var(--c-ai)}
+.ai-acct .linkbtn{flex-shrink:0;padding:4px 0}
+.ai-free,.ai-warn{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.45;border-radius:12px;padding:10px 12px;margin-bottom:14px}
+.ai-free{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:var(--text2)}.ai-free .ic{color:var(--ok);flex-shrink:0;margin-top:1px}
+.ai-warn{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28);color:var(--text2)}.ai-warn .ic{color:var(--warn);flex-shrink:0;margin-top:1px}
+.ai-paste{margin-top:10px}.ai-paste .linkbtn{padding:4px 0}
+.ai-doc{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 10px 10px 12px}
+.ai-doc-ic{width:40px;height:40px;border-radius:11px;background:rgba(99,102,241,.14);color:var(--c-ai);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ai-doc b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ai-doc span{font-size:12px;color:var(--text2)}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+.ai-grid .field-col,.ai-panel .field-col{min-width:0}.ai-panel .field-label{font-size:12px;color:var(--text2)}
+.ai-panel select,.ai-panel input[type=text],.ai-panel textarea{width:100%}
+.ai-panel .opt-row{margin-bottom:0}
+@media(max-width:560px){.ai-grid{grid-template-columns:1fr}}
+.ai-out{margin-top:18px}
+.ai-res-h{font-size:13px;color:var(--text2);margin:0 2px 8px;text-transform:uppercase;letter-spacing:.4px}
+.ai-res{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px 18px;font-size:14.5px;line-height:1.62;color:var(--text);overflow-wrap:anywhere}
+.ai-res h3{font-size:19px;margin:4px 0 10px;line-height:1.3}.ai-res h4{font-size:15.5px;margin:18px 0 6px}.ai-res h5{font-size:14px;margin:14px 0 4px}
+.ai-res p{margin:0 0 10px}.ai-res ul,.ai-res ol{margin:0 0 10px;padding-inline-start:22px}.ai-res li{margin:3px 0}.ai-res li.lv1{margin-inline-start:18px}
+.ai-res>:first-child{margin-top:0}.ai-res>:last-child{margin-bottom:0}
+.ai-edit{min-height:260px;font-family:ui-monospace,Menlo,Consolas,monospace!important;font-size:13px!important;line-height:1.5}
+.ai-flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;margin-inline-end:6px;vertical-align:1px;text-transform:uppercase;letter-spacing:.3px}
+.f-serious{background:rgba(239,68,68,.15);color:#ef4444}.f-careful{background:rgba(245,158,11,.16);color:#d97706}.f-normal{background:rgba(34,197,94,.14);color:#16a34a}
+.ai-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-acts .btn{display:inline-flex;align-items:center;gap:7px}.ai-acts .btn .ic{width:16px;height:16px}
+.ai-ask{margin-top:22px}.ai-ask-row{display:flex;gap:8px}.ai-ask-row input{flex:1;min-width:0}
+.ai-ans{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:14px;line-height:1.55}
+.ai-ans .q{font-weight:600;margin-bottom:6px;color:var(--c-ai)}.ai-ans p{margin:0 0 8px}.ai-ans ul{margin:0 0 8px;padding-inline-start:20px}.ai-ans>div>:last-child{margin-bottom:0}
+.seg{display:flex;background:var(--surface2);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{flex:1;border:none;background:none;color:var(--text2);font:600 13.5px/1.2 inherit;font-family:inherit;padding:10px 8px;border-radius:11px;cursor:pointer}
+.seg button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.18)}
+/* player */
+.sp{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.sp-pane{max-height:46vh;overflow:auto;padding:16px 18px;font-size:16px;line-height:1.7;color:var(--text)}
+.sp-pane p{margin:0 0 12px}.sp-pane p:last-child{margin:0}
+.sp-s{cursor:pointer;border-radius:5px;padding:1px 0;transition:background .15s}.sp-s:hover{background:rgba(99,102,241,.1)}
+.sp-s.on{background:rgba(99,102,241,.28);box-shadow:0 0 0 3px rgba(99,102,241,.28)}
+.sp-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-top:1px solid var(--border);background:var(--surface2)}
+.sp-b{width:40px;height:40px;border-radius:12px;border:none;background:var(--surface);color:var(--text);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.sp-b svg{width:18px;height:18px}
+.sp-play{width:50px;height:50px;border-radius:50%;border:none;background:var(--c-ai);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 16px rgba(99,102,241,.35)}
+.sp-play svg{width:22px;height:22px}
+.sp-rate{width:auto!important;flex:0 0 auto}.sp-voice{flex:1 1 160px;min-width:0;width:auto!important}
+.sp-meta{font-size:12px;color:var(--text3);padding:0 14px 10px;background:var(--surface2)}
+#sheet input[type=email]{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:none;box-sizing:border-box}
+#sheet input[type=email]:focus{border-color:var(--accent)}
+#sidenav .sn-i[data-t] svg{stroke:currentColor}
+@media(min-width:1024px){.ai-home{grid-template-columns:repeat(4,1fr)}}
+.ai-panel .btn-row .btn{display:inline-flex;align-items:center;gap:8px}.ai-panel .btn-row .btn .ic{width:17px;height:17px}
+</style>
 </head>
 <body>
 <aside id="sidenav" aria-label="Main menu"><div class="sn-top"><button class="sn-burger" type="button" onclick="toggleNav()" title="Collapse or expand menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="sn-brand" href="./PDFTools.html"><span class="lg"><svg viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></span><span>Penwise</span></a></div><button class="sn-i sn-cta" type="button" onclick="openScanner()" title="Scan a document"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="sn-label">Scan a document</span></button><div class="sn-h">Docs</div><button class="sn-i" type="button" data-v="home" onclick="go('home')" title="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sn-label">Home</span></button><button class="sn-i" type="button" data-v="tools" onclick="go('tools')" title="All tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sn-label">All tools</span></button><button class="sn-i" type="button" data-v="files" onclick="go('files')" title="My Files"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sn-label">My Files</span></button><button class="sn-i" type="button" onclick="openTool('letterhead')" title="Letterheads"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg><span class="sn-label">Letterheads</span></button><div class="sn-h">Books</div><a class="sn-i sn-books" href="./books.html#overview" title="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="sn-label">Overview</span></a><a class="sn-i" href="./books.html#bank" title="Bank"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg><span class="sn-label">Bank</span></a><a class="sn-i" href="./books.html#invoices" title="Invoices"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="sn-label">Invoices</span></a><a class="sn-i" href="./books.html#reports" title="Reports"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><span class="sn-label">Reports</span></a><a class="sn-i" href="./books.html#voice" title="Speak an entry"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="sn-label">Speak an entry</span></a><div class="sn-spacer"></div><button class="sn-i" type="button" onclick="setTheme(document.body.classList.contains('light')?'dark':'light')" title="Light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sn-label">Light or dark</span></button><button class="sn-i" type="button" onclick="openSettings()" title="Settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="sn-label">Settings</span></button></aside>
@@ -755,7 +809,7 @@ try{if(localStorage.getItem('penwise-nav')==='collapsed')document.body.classList
     <div id="home-recent"></div>
     <div class="sec-h"><h2>Popular tools</h2><a onclick="go('tools')">All tools</a></div>
     <div class="tgrid" id="home-popular"></div>
-    <div class="privacy-card"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><div><b>Private by design</b><span>Your files are processed on this device and never uploaded. Works offline once installed.</span></div></div>
+    <div class="privacy-card"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><div><b>Private by design</b><span>Your files are processed on this device and never uploaded, unless you choose an AI tool for a file. Works offline once installed.</span></div></div>
   </section>
 
   <!-- FILES -->
@@ -3543,6 +3597,7 @@ async function fileMenu(id){
     <button class="menu-item" data-a="share">${ic('share')}Share</button>
     <button class="menu-item" data-a="dl">${ic('download')}Download</button>
     <button class="menu-item" data-a="tool">${ic('grid')}Use with a tool…</button>
+    <button class="menu-item" data-a="ai">${ic('wand')}Summarize, read aloud or translate…</button>
     ${isPdf||isImg?`<button class="menu-item" data-a="books">${ic('book')}Add to Books</button>`:''}
     <button class="menu-item" data-a="rename">${ic('pencil')}Rename</button>
     <button class="menu-item" data-a="dup">${ic('copy')}Duplicate</button>
@@ -3557,6 +3612,7 @@ async function fileMenu(id){
     if(a==='share')shareFiles([await LIB.file(id)]);
     if(a==='dl'){const f=await LIB.file(id);rawDownload(f,f.name);}
     if(a==='tool')pickToolForFile(id);
+    if(a==='ai')aiPickForFile(id);
     if(a==='books')location.href='./books.html#capture='+encodeURIComponent(id);
     if(a==='rename')renameFile(id);
     if(a==='dup'){const f=await LIB.file(id);const n=f.name.replace(/(\.[^.]+)?$/,' (copy)$1');await LIB.add(f,n,{source:m.source});toast('Duplicated');}
@@ -5070,6 +5126,676 @@ document.getElementById('btn-pw-unlock').onclick=async()=>{
     setAlert('pw','success','✅ Unlocked! The password is removed. Pages were rebuilt as high-quality images — run OCR if you need selectable text.');
   }catch(e){setAlert('pw','error',e?.name==='PasswordException'?'Wrong password — please try again.':'Could not unlock: '+(e?.message||e));}
 };
+
+// ══════════════════════════════════════════════════════
+// PENWISE AI — Summarize · Read aloud · Contracts · Translate
+// Uses the same Penwise account as Books (session key 'bookdesk.session') and the
+// bookdesk-ai edge function in personal mode (no workspace; monthly allowance per user).
+// ══════════════════════════════════════════════════════
+const PW_SB_URL='https://xovychuglovhvdapbmvu.supabase.co',PW_SB_KEY='sb_publishable_L28a0SrvPDg0cnTFTaKuoA_oKRErJkM';
+const AIS={
+  left:null,
+  get(){try{return JSON.parse(localStorage.getItem('bookdesk.session'));}catch(e){return null;}},
+  set(s){try{s?localStorage.setItem('bookdesk.session',JSON.stringify(s)):localStorage.removeItem('bookdesk.session');}catch(e){}aiAcctRefresh();},
+  exp(j){return{access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:j.user};},
+  async auth(path,body){
+    let r;try{r=await fetch(PW_SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:PW_SB_KEY,'content-type':'application/json'},body:JSON.stringify(body)});}
+    catch(e){throw new Error('Cannot reach the server. Check your internet connection.');}
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('Sign-in error '+r.status));return j;
+  },
+  async token(){
+    const s=this.get();if(!s)throw Object.assign(new Error('Please sign in.'),{signin:true});
+    if(Date.now()/1000>(s.expires_at||0)-60){
+      try{this.set(this.exp(await this.auth('token?grant_type=refresh_token',{refresh_token:s.refresh_token})));}
+      catch(e){this.set(null);throw Object.assign(new Error('Your session ended. Please sign in again.'),{signin:true});}
+    }
+    return this.get().access_token;
+  },
+  async call(task,content,max_tokens=4000,_retry){
+    let tok;
+    try{tok=await this.token();}catch(e){if(!e.signin)throw e;if(!await aiSignIn())throw Object.assign(new Error('Sign in to use AI tools.'),{quiet:true});tok=await this.token();}
+    let r;
+    try{r=await fetch(PW_SB_URL+'/functions/v1/bookdesk-ai',{method:'POST',headers:{apikey:PW_SB_KEY,Authorization:'Bearer '+tok,'content-type':'application/json'},body:JSON.stringify({task,content,max_tokens})});}
+    catch(e){throw new Error('Could not reach the AI service. Check your internet connection.');}
+    const j=await r.json().catch(()=>({}));
+    if(r.status===401&&!_retry){this.set(null);if(!await aiSignIn('Your session ended. Please sign in again.'))throw Object.assign(new Error('Sign in to use AI tools.'),{quiet:true});return this.call(task,content,max_tokens,true);}
+    if(r.status===413)throw new Error('This file is too large to send to the AI. Try Compress PDF or a shorter file.');
+    if(!r.ok)throw new Error(j.error||('AI error '+r.status));
+    if(j.remaining!=null){this.left=j.remaining;aiAcctRefresh();}
+    return{text:j.text||'',cut:j.stop_reason==='max_tokens'};
+  },
+};
+function aiSignIn(msg){
+  return new Promise(res=>{
+    let done=false;
+    const s=openSheet(`<h3>Sign in to use AI</h3><p class="sub">${esc(msg||'AI tools use your free Penwise account (the same one as Books). Only the document you choose is sent to the AI; everything else stays on this device.')}</p>
+      <input type="email" class="dialog-inp" id="ai-em" placeholder="Email" autocomplete="email"/>
+      <input type="password" class="dialog-inp" id="ai-pw" placeholder="Password (at least 8 characters)" autocomplete="current-password"/>
+      <div id="ai-auth-msg" class="sub" style="min-height:18px"></div>
+      <div class="row-btns"><button class="btn btn-ghost" id="ai-up">Create account</button><button class="btn btn-primary" id="ai-in">Sign in</button></div>
+      <p class="sub" style="margin-top:12px">Forgot your password? <a href="./books.html" style="color:var(--accent)">Reset it in Books</a></p>`,()=>{if(!done)res(false);});
+    const em=s.querySelector('#ai-em'),pw=s.querySelector('#ai-pw'),msgEl=s.querySelector('#ai-auth-msg');
+    const say=(t,bad)=>{msgEl.textContent=t;msgEl.style.color=bad?'var(--danger)':'var(--ok)';};
+    const go=async up=>{
+      const e=em.value.trim(),p=pw.value;
+      if(!/^\S+@\S+\.\S+$/.test(e))return say('Enter your email address.',true);
+      if(p.length<8)return say('The password needs at least 8 characters.',true);
+      s.querySelectorAll('button').forEach(b=>b.disabled=true);say(up?'Creating your account…':'Signing in…');
+      try{
+        if(up){
+          const j=await AIS.auth('signup?redirect_to='+encodeURIComponent(new URL('./books.html',location.href).href),{email:e,password:p});
+          if(!j.access_token){say('Check your email and tap the link to confirm, then sign in here.');s.querySelectorAll('button').forEach(b=>b.disabled=false);return;}
+          AIS.set(AIS.exp(j));
+        }else AIS.set(AIS.exp(await AIS.auth('token?grant_type=password',{email:e,password:p})));
+        done=true;closeSheet();toast('Signed in');res(true);
+      }catch(err){say(err.message,true);s.querySelectorAll('button').forEach(b=>b.disabled=false);}
+    };
+    s.querySelector('#ai-in').onclick=()=>go(false);s.querySelector('#ai-up').onclick=()=>go(true);
+    pw.onkeydown=e=>{if(e.key==='Enter')go(false);};
+    setTimeout(()=>em.focus(),250);
+  });
+}
+function aiSignOut(){AIS.set(null);AIS.left=null;toast('Signed out');}
+function aiAcctRefresh(){
+  const s=AIS.get(),u=s&&s.user;
+  document.querySelectorAll('.ai-acct').forEach(el=>{
+    el.innerHTML=u?`${ic('checkc','ic-sm')}<span>Signed in as <b>${esc(u.email||'')}</b>${AIS.left!=null?` · ${AIS.left} AI request${AIS.left===1?'':'s'} left this month`:''}</span><button class="linkbtn" onclick="aiSignOut()">Sign out</button>`
+      :`${ic('info','ic-sm')}<span>Uses AI with your free Penwise account. Only the document you choose is sent.</span><button class="linkbtn" onclick="aiSignIn()">Sign in</button>`;
+  });
+}
+
+// ── Languages ──
+const AI_LANGS=[['English','English','en-US'],['Spanish','Español','es-ES'],['French','Français','fr-FR'],['Portuguese','Português','pt-BR'],['German','Deutsch','de-DE'],['Italian','Italiano','it-IT'],['Dutch','Nederlands','nl-NL'],
+  ['Arabic','العربية','ar-SA'],['Chinese (Simplified)','中文（简体）','zh-CN'],['Chinese (Traditional)','中文（繁體）','zh-TW'],['Japanese','日本語','ja-JP'],['Korean','한국어','ko-KR'],['Hindi','हिन्दी','hi-IN'],['Bengali','বাংলা','bn-IN'],['Urdu','اردو','ur-PK'],
+  ['Russian','Русский','ru-RU'],['Ukrainian','Українська','uk-UA'],['Polish','Polski','pl-PL'],['Turkish','Türkçe','tr-TR'],['Persian','فارسی','fa-IR'],['Hebrew','עברית','he-IL'],['Greek','Ελληνικά','el-GR'],
+  ['Swedish','Svenska','sv-SE'],['Norwegian','Norsk','nb-NO'],['Danish','Dansk','da-DK'],['Finnish','Suomi','fi-FI'],['Czech','Čeština','cs-CZ'],['Romanian','Română','ro-RO'],['Hungarian','Magyar','hu-HU'],
+  ['Indonesian','Bahasa Indonesia','id-ID'],['Malay','Bahasa Melayu','ms-MY'],['Filipino','Filipino','fil-PH'],['Vietnamese','Tiếng Việt','vi-VN'],['Thai','ไทย','th-TH'],['Tamil','தமிழ்','ta-IN'],['Telugu','తెలుగు','te-IN'],
+  ['Gujarati','ગુજરાતી','gu-IN'],['Marathi','मराठी','mr-IN'],['Punjabi','ਪੰਜਾਬੀ','pa-IN'],['Swahili','Kiswahili','sw-KE'],['Amharic','አማርኛ','am-ET'],['Somali','Soomaali','so-SO'],['Yoruba','Yorùbá','yo-NG'],
+  ['Igbo','Igbo','ig-NG'],['Hausa','Hausa','ha-NG'],['Zulu','isiZulu','zu-ZA'],['Xhosa','isiXhosa','xh-ZA'],['Afrikaans','Afrikaans','af-ZA'],['Sesotho','Sesotho','st-ZA'],['Setswana','Setswana','tn-ZA'],
+  ['Shona','chiShona','sn-ZW'],['Kinyarwanda','Ikinyarwanda','rw-RW']];
+const aiLangTag=name=>(AI_LANGS.find(l=>l[0]===name)||[])[2]||'';
+const aiDeviceLang=()=>{const l=(navigator.language||'en').toLowerCase();const hit=AI_LANGS.find(x=>x[2].toLowerCase()===l)||AI_LANGS.find(x=>x[2].split('-')[0]===l.split('-')[0]);return hit?hit[0]:'English';};
+const aiLangOptions=(sel,first)=>(first?`<option value="">${esc(first)}</option>`:'')+AI_LANGS.map(([n,nat])=>`<option value="${esc(n)}" ${n===sel?'selected':''}>${esc(n)}${nat!==n?' · '+esc(nat):''}</option>`).join('');
+function aiGuessLang(text){
+  const t=' '+String(text||'').slice(0,3000).toLowerCase().replace(/[^\p{L}\s]/gu,' ').replace(/\s+/g,' ')+' ';
+  const scripts=[[/[؀-ۿ]/,'ar-SA'],[/[֐-׿]/,'he-IL'],[/[぀-ヿ]/,'ja-JP'],[/[一-鿿]/,'zh-CN'],[/[가-힯]/,'ko-KR'],[/[Ѐ-ӿ]/,'ru-RU'],[/[ऀ-ॿ]/,'hi-IN'],[/[฀-๿]/,'th-TH'],[/[Ͱ-Ͽ]/,'el-GR'],[/[ሀ-፿]/,'am-ET']];
+  for(const[re,tag]of scripts)if(re.test(t))return tag;
+  const words={'en-US':['the','and','of','to','is','that','with'],'es-ES':['el','los','las','que','por','para','una','del'],'fr-FR':['le','les','des','est','une','pour','avec','du'],'pt-BR':['não','uma','com','para','os','são','do'],
+    'de-DE':['der','und','ist','nicht','ein','mit','das','zu'],'it-IT':['il','che','della','non','sono','gli','per'],'nl-NL':['het','een','van','niet','zijn','voor','dat'],'af-ZA':['nie','vir','het','van','sal','ons','jy'],
+    'sw-KE':['na','ya','wa','kwa','ni','za','katika'],'id-ID':['yang','dan','di','ini','dengan','untuk','tidak'],'zu-ZA':['ukuthi','kodwa','futhi','ngoba','uma'],'tr-TR':['ve','bir','bu','için','ile','değil']};
+  let best='',bs=0;for(const[tag,ws]of Object.entries(words)){const sc=ws.reduce((a,w)=>a+(t.split(' '+w+' ').length-1),0);if(sc>bs){bs=sc;best=tag;}}
+  if(!best||best==='en-US'){const n=(navigator.language||'en-US');return n.toLowerCase().startsWith('en')?n:'en-US';}
+  return best;
+}
+const aiIsRtl=t=>/[֐-ࣿ]/.test(String(t||'').slice(0,400));
+
+// ── Markdown (the small subset the prompts ask for) ──
+function mdBlocks(md){
+  const out=[];
+  String(md||'').replace(/\r/g,'').split('\n').forEach(line=>{
+    const l=line.trimEnd();if(!l.trim()||/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l)||/^\s*```/.test(l))return;
+    let m;
+    if(m=l.match(/^#\s+(.*)/))out.push({t:'h1',text:m[1]});
+    else if(m=l.match(/^##\s+(.*)/))out.push({t:'h2',text:m[1]});
+    else if(m=l.match(/^#{3,6}\s+(.*)/))out.push({t:'h3',text:m[1]});
+    else if(m=l.match(/^\s*[-*•]\s+(.*)/))out.push({t:'li',text:m[1],lv:/^\s{2,}/.test(l)?1:0});
+    else if(m=l.match(/^\s*(\d+)[.)]\s+(.*)/))out.push({t:'oli',n:m[1],text:m[2]});
+    else if(m=l.match(/^>\s?(.*)/))out.push({t:'p',text:m[1]});
+    else out.push({t:'p',text:l.trim()});
+  });
+  return out;
+}
+const mdRuns=text=>String(text).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(s=>/^\*\*[^*]+\*\*$/.test(s)?{t:s.slice(2,-2),b:true}:{t:s.replace(/(^|\s)\*([^*\s][^*]*)\*(?=\s|$|[.,;:])/g,'$1$2'),b:false});
+const mdPlain=md=>mdBlocks(md).map(b=>(b.t==='oli'?b.n+'. ':'')+mdRuns(b.text).map(r=>r.t).join('')).join('\n\n');
+function mdInline(text){
+  let h=mdRuns(text).map(r=>r.b?`<b>${esc(r.t)}</b>`:esc(r.t)).join('');
+  return h.replace(/^(?:<b>)?(Serious|Careful|Normal)(?::<\/b>|<\/b>:|:)/,(m,k)=>`<span class="ai-flag f-${k.toLowerCase()}">${k}</span>`);
+}
+function mdToHtml(md){
+  const bl=mdBlocks(md);let h='',list='';
+  const close=()=>{if(list){h+=`</${list}>`;list='';}};
+  for(const b of bl){
+    if(b.t==='li'||b.t==='oli'){const want=b.t==='li'?'ul':'ol';if(list!==want){close();h+=`<${want}>`;list=want;}h+=`<li${b.t==='oli'?` value="${esc(b.n)}"`:''}${b.lv?' class="lv1"':''}>${mdInline(b.text)}</li>`;continue;}
+    close();
+    h+=b.t==='h1'?`<h3>${mdInline(b.text)}</h3>`:b.t==='h2'?`<h4>${mdInline(b.text)}</h4>`:b.t==='h3'?`<h5>${mdInline(b.text)}</h5>`:`<p>${mdInline(b.text)}</p>`;
+  }
+  close();return h;
+}
+
+// ── Saving: Word, PDF (real text when the font allows, otherwise drawn pages for any script), text ──
+async function mdToDocx(md){
+  if(!window.docx)throw new Error('The Word library is still loading. Try again in a moment.');
+  const{Document,Paragraph,TextRun,Packer,HeadingLevel,AlignmentType}=docx;
+  const kids=mdBlocks(md).map(b=>{
+    const rtl=aiIsRtl(b.text);
+    const runs=mdRuns(b.text).map(r=>new TextRun({text:r.t,bold:r.b,rightToLeft:rtl}));
+    const base={bidirectional:rtl,alignment:rtl?AlignmentType.RIGHT:undefined};
+    if(b.t==='h1')return new Paragraph({...base,heading:HeadingLevel.HEADING_1,children:runs});
+    if(b.t==='h2')return new Paragraph({...base,heading:HeadingLevel.HEADING_2,children:runs});
+    if(b.t==='h3')return new Paragraph({...base,heading:HeadingLevel.HEADING_3,children:runs});
+    if(b.t==='li')return new Paragraph({...base,bullet:{level:b.lv||0},children:runs});
+    if(b.t==='oli')return new Paragraph({...base,indent:{left:360},children:[new TextRun({text:b.n+'. ',rightToLeft:rtl}),...runs]});
+    return new Paragraph({...base,spacing:{after:140},children:runs});
+  });
+  return Packer.toBlob(new Document({sections:[{children:kids.length?kids:[new Paragraph('')]}]}));
+}
+const PDF_STY={h1:[19,1,14],h2:[13.5,1,12],h3:[12,1,8],p:[11,0,6],li:[11,0,3],oli:[11,0,3]};
+function pdfLayout(blocks,measure,maxW){
+  // → pages of lines {y,size,ind,words:[{t,b,x}],mark}
+  const pages=[[]];let y=0;const PH=730;
+  for(const b of blocks){
+    const[size,bold,gap]=PDF_STY[b.t];const ind=b.t==='li'?(b.lv?30:16):b.t==='oli'?20:0;
+    y+=gap;const lh=size*1.45;
+    const words=[];mdRuns(b.text).forEach(r=>String(r.t).split(/\s+/).filter(Boolean).forEach(w=>words.push({t:w,b:bold||r.b})));
+    let line=[],x=0;const lines=[];
+    const sp=measure(' ',size,false);
+    for(const w of words){const ww=measure(w.t,size,w.b);if(line.length&&x+ww>maxW-ind){lines.push(line);line=[];x=0;}line.push({...w,x});x+=ww+sp;}
+    if(line.length)lines.push(line);
+    lines.forEach((ln,i)=>{if(y+lh>PH){pages.push([]);y=0;}y+=lh;pages[pages.length-1].push({y,size,ind,words:ln,mark:i===0?(b.t==='li'?'•':b.t==='oli'?b.n+'.':''):''});});
+  }
+  return pages;
+}
+async function mdToPdf(md){
+  await waitForPdfLib();const{PDFDocument,StandardFonts,rgb}=PDFLib;
+  const doc=await PDFDocument.create();const W=595,H=842,M=56,maxW=W-M*2;
+  const blocks=mdBlocks(md);if(!blocks.length)blocks.push({t:'p',text:' '});
+  const fR=await doc.embedFont(StandardFonts.Helvetica),fB=await doc.embedFont(StandardFonts.HelveticaBold);
+  let encodable=true;try{fR.encodeText(blocks.map(b=>mdRuns(b.text).map(r=>r.t).join('')+(b.n||'')).join(' ')+' •');}catch(e){encodable=false;}
+  if(encodable){
+    const pages=pdfLayout(blocks,(t,s,b)=>(b?fB:fR).widthOfTextAtSize(t,s),maxW);
+    for(const lines of pages){const pg=doc.addPage([W,H]);
+      for(const l of lines){if(l.mark)pg.drawText(l.mark,{x:M+l.ind-(l.mark==='•'?11:16),y:H-M-l.y,size:l.size,font:fR,color:rgb(.1,.1,.12)});
+        for(const w of l.words)pg.drawText(w.t,{x:M+l.ind+w.x,y:H-M-l.y,size:l.size,font:w.b?fB:fR,color:rgb(.07,.07,.09)});}}
+  }else{
+    // Any script (Arabic, Chinese, Amharic…): draw the pages with the device's fonts.
+    const S=2,cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;const cx=cv.getContext('2d');
+    const font=(s,b)=>`${b?700:400} ${s*S}px system-ui,-apple-system,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans CJK SC",sans-serif`;
+    const measure=(t,s,b)=>{cx.font=font(s,b);return cx.measureText(t).width/S;};
+    const pages=pdfLayout(blocks,measure,maxW);const rtl=aiIsRtl(md);
+    for(const lines of pages){
+      cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#121216';cx.textBaseline='alphabetic';
+      for(const l of lines){
+        const yy=(M+l.y)*S;
+        if(l.mark){cx.font=font(l.size,false);const mx=rtl?(W-M-l.ind+4):(M+l.ind-(l.mark==='•'?11:16));cx.fillText(l.mark,mx*S,yy);}
+        for(const w of l.words){cx.font=font(l.size,w.b);const ww=measure(w.t,l.size,w.b);const xx=rtl?(W-M-l.ind-w.x-ww):(M+l.ind+w.x);cx.fillText(w.t,xx*S,yy);}
+      }
+      const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.9));const img=await doc.embedJpg(new Uint8Array(await blob.arrayBuffer()));
+      doc.addPage([W,H]).drawImage(img,{x:0,y:0,width:W,height:H});
+    }
+  }
+  return new Blob([await doc.save()],{type:'application/pdf'});
+}
+const aiBase=n=>String(n||'document').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,' ').trim().slice(0,80)||'document';
+async function aiSave(fmt,md,name){
+  try{
+    if(fmt==='docx')dl(await mdToDocx(md),name+'.docx');
+    else if(fmt==='pdf')dl(await mdToPdf(md),name+'.pdf');
+    else dl(new Blob([mdPlain(md)],{type:'text/plain;charset=utf-8'}),name+'.txt');
+  }catch(e){toast('Could not save: '+(e.message||e),4000);}
+}
+
+// ── Reading files ──
+const AI_ACCEPT='.pdf,.docx,.txt,.md,.rtf,.html,.htm,.csv,.json,image/*';
+const AI_DOC={};
+async function aiExtract(file,onProg){
+  const ext=extOf(file.name),type=file.type||'';
+  if(ext==='pdf'||type==='application/pdf'){
+    await waitForPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    let text='';
+    for(let i=1;i<=pdf.numPages;i++){
+      onProg&&onProg(Math.round(i/pdf.numPages*100),`Reading page ${i} of ${pdf.numPages}…`);
+      const tc=await(await pdf.getPage(i)).getTextContent();let line='';
+      for(const it of tc.items){line+=it.str;if(it.hasEOL){text+=line.trimEnd()+'\n';line='';}else if(it.str&&!/\s$/.test(it.str))line+=' ';}
+      text+=line.trimEnd()+'\n\n';
+    }
+    text=text.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+    const scanned=text.replace(/\s/g,'').length<pdf.numPages*40;
+    return{name:file.name,file,pages:pdf.numPages,text:scanned?'':text,kind:scanned?'scan':'text'};
+  }
+  if(type.startsWith('image/')||['jpg','jpeg','png','webp','heic','gif','bmp'].includes(ext))return{name:file.name,file,kind:'image',text:''};
+  if(ext==='docx'){await new Promise(r=>waitFor(()=>!!window.mammoth,r));const{value}=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return{name:file.name,file,kind:'text',text:value.replace(/\n{3,}/g,'\n\n').trim()};}
+  if(['html','htm'].includes(ext)){const d=new DOMParser().parseFromString(await file.text(),'text/html');d.querySelectorAll('script,style,noscript').forEach(x=>x.remove());return{name:file.name,file,kind:'text',text:(d.body?.innerText||d.body?.textContent||'').replace(/\n{3,}/g,'\n\n').trim()};}
+  if(ext==='rtf'){const t=(await file.text()).replace(/\\par[d]?/g,'\n').replace(/\{\\[^{}]*\}|\\[a-z]+-?\d* ?|[{}]/gi,'');return{name:file.name,file,kind:'text',text:t.trim()};}
+  if(['txt','md','csv','json',''].includes(ext)||type.startsWith('text/'))return{name:file.name,file,kind:'text',text:(await file.text()).trim()};
+  throw new Error('This file type is not supported. Use a PDF, Word (.docx), text file or a photo.');
+}
+const b64=async blob=>{const u=new Uint8Array(await blob.arrayBuffer());let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s);};
+async function aiImageBlock(file){
+  const bmp=await createImageBitmap(file).catch(()=>null);if(!bmp)throw new Error('Could not open this image.');
+  const k=Math.min(1,2000/Math.max(bmp.width,bmp.height));const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
+  const cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(bmp,0,0,cv.width,cv.height);
+  const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85));return{type:'image',source:{type:'base64',media_type:'image/jpeg',data:await b64(blob)}};
+}
+const AI_TEXT_MAX=400000;
+async function aiDocBlock(d){
+  if(d.kind==='text'){const t=d.text.length>AI_TEXT_MAX?d.text.slice(0,AI_TEXT_MAX):d.text;return{type:'text',text:`<document name="${String(d.name).replace(/"/g,"'")}">\n${t}\n</document>`};}
+  if(d.kind==='image')return aiImageBlock(d.file);
+  if(d.file.size>9*1024*1024)throw new Error('This scanned PDF is larger than 9 MB. Use Compress PDF first, or split it into parts.');
+  if(d.pages>100)throw new Error('This scanned PDF has more than 100 pages. Split it into parts first.');
+  return{type:'document',source:{type:'base64',media_type:'application/pdf',data:await b64(d.file)}};
+}
+async function aiEnsureText(key,d){
+  if(d.kind==='text')return d.text;
+  setProgress(key,30,'Reading the text with AI…');
+  const r=await AIS.call('docs-transcribe',[await aiDocBlock(d),{type:'text',text:'Transcribe all the text in this document in natural reading order, as plain text. Keep the paragraph breaks. Do not add any comments, headings or descriptions of pictures.'}],16000);
+  d.text=r.text.trim();d.kind='text';d.wasScan=true;aiShowDoc(key);return d.text;
+}
+const aiWords=t=>(String(t).match(/\S+/g)||[]).length;
+function aiShowDoc(key){
+  const d=AI_DOC[key],box=$('#doc-'+key);if(!box)return;
+  $('#dz-'+key).style.display=d?'none':'';
+  $('#pt-'+key+'-wrap')&&($('#pt-'+key+'-wrap').style.display=d?'none':'');
+  if(!d){box.innerHTML='';return;}
+  const info=d.kind==='text'?`${d.pages?d.pages+' page'+(d.pages>1?'s':'')+' · ':''}${aiWords(d.text).toLocaleString()} words${d.wasScan?' · read by AI':''}`:d.kind==='image'?'Photo · AI reads it':`${d.pages} page${d.pages>1?'s':''} · scanned, AI reads it`;
+  box.innerHTML=`<div class="ai-doc"><div class="ai-doc-ic">${ic(d.kind==='image'?'image':'file')}</div><div style="min-width:0;flex:1"><b>${esc(d.name)}</b><span>${info}</span></div><button class="ibtn" title="Remove" onclick="aiClearDoc('${key}')">${ic('x')}</button></div>`;
+}
+function aiClearDoc(key){delete AI_DOC[key];const t=$('#tx-'+key);if(t)t.value='';aiShowDoc(key);aiResetOut(key);}
+async function aiLoadFile(key,file){
+  if(!file)return;clrAlert(key);aiResetOut(key);
+  try{AI_DOC[key]=await aiExtract(file,(p,t)=>setProgress(key,p,t));hideProgress(key);aiShowDoc(key);
+    if(AI_DOC[key].kind==='text'&&!AI_DOC[key].text)setAlert(key,'info','No text was found in this file.');
+    AI_HOOK[key]&&AI_HOOK[key]();
+  }catch(e){hideProgress(key);setAlert(key,'error',e.message||String(e));}
+}
+function aiPasteToggle(key){const t=$('#tx-'+key),on=t.style.display==='none';t.style.display=on?'':'none';if(on)t.focus();}
+function aiGetDoc(key){
+  if(AI_DOC[key])return AI_DOC[key];
+  const t=$('#tx-'+key);const v=t&&t.value.trim();
+  if(v)return{name:'Pasted text',kind:'text',text:v};
+  return null;
+}
+const AI_HOOK={};
+function aiResetOut(key){const o=$('#out-'+key);if(o){o.innerHTML='';o.style.display='none';}const sp=AI_SPK[key];if(sp)sp.stop();}
+async function aiRun(key,btn,fn){
+  clrAlert(key);const b=btn&&(btn.nodeType?btn:$(btn));const old=b&&b.innerHTML;if(b){b.disabled=true;}
+  try{await fn();}catch(e){if(!e.quiet)setAlert(key,'error',e.message||String(e));}
+  finally{hideProgress(key);if(b){b.disabled=false;b.innerHTML=old;}}
+}
+
+// ── Read aloud player (on-device speech, works offline) ──
+const AI_SPK={};let _spkCur=null;
+function aiSentences(text,lang){
+  const paras=String(text||'').replace(/\r/g,'').split(/\n\s*\n|\n(?=\s*(?:[-*•]|\d+[.)])\s)/).map(p=>p.replace(/\s*\n\s*/g,' ').trim()).filter(Boolean);
+  let seg=null;try{seg=new Intl.Segmenter(lang||undefined,{granularity:'sentence'});}catch(e){}
+  return paras.map(p=>{
+    let ss=seg?[...seg.segment(p)].map(x=>x.segment):(p.match(/[^.!?。！？]+[.!?。！？]+["'”’)]*\s*|[^.!?。！？]+$/g)||[p]);
+    const out=[];
+    for(let s of ss.map(x=>x.trim()).filter(Boolean)){
+      while(s.length>230){let cut=s.lastIndexOf(', ',220);if(cut<80)cut=s.lastIndexOf(' ',220);if(cut<40)cut=220;out.push(s.slice(0,cut+1).trim());s=s.slice(cut+1).trim();}
+      if(s)out.push(s);
+    }
+    return out;
+  });
+}
+function aiVoices(){try{return speechSynthesis.getVoices()||[];}catch(e){return[];}}
+function aiPickVoice(lang){
+  const vs=aiVoices();if(!vs.length)return null;const pre=(lang||'en').split('-')[0].toLowerCase();
+  const saved=localStorage.getItem('pw-voice-'+pre);const sv=saved&&vs.find(v=>v.voiceURI===saved);if(sv)return sv;
+  const exact=vs.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-')===String(lang).toLowerCase());
+  const same=vs.filter(v=>v.lang&&v.lang.toLowerCase().startsWith(pre));
+  const nice=a=>a.find(v=>/natural|neural|premium|enhanced|google/i.test(v.name))||a[0];
+  return nice(exact)||nice(same)||null;
+}
+function aiSpeaker(key,host){
+  const S={key,host,items:[],i:0,playing:false,run:0,lang:'en-US',voice:null,rate:Number(localStorage.getItem('pw-tts-rate')||1)};
+  const has=()=>'speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+  S.load=(text,lang)=>{
+    S.stop();S.lang=lang||aiGuessLang(text);S.voice=aiPickVoice(S.lang);
+    const paras=aiSentences(text,S.lang);S.items=[];
+    const body=paras.map(p=>`<p>${p.map(s=>{S.items.push(s);return `<span class="sp-s" data-i="${S.items.length-1}">${esc(s)}</span>`;}).join(' ')}</p>`).join('');
+    host.innerHTML=`<div class="sp">
+      <div class="sp-pane" dir="auto">${body||'<p class="sub">Nothing to read.</p>'}</div>
+      <div class="sp-bar">
+        <button class="sp-b" data-a="prev" title="Back" aria-label="Back">${ic('left')}</button>
+        <button class="sp-play" data-a="play" aria-label="Play">${SP_ICON.play}</button>
+        <button class="sp-b" data-a="next" title="Forward" aria-label="Forward">${ic('right')}</button>
+        <button class="sp-b" data-a="stop" title="Stop" aria-label="Stop">${SP_ICON.stop}</button>
+        <select class="sp-rate" title="Speed">${[.75,1,1.25,1.5,1.75,2].map(r=>`<option value="${r}" ${r===S.rate?'selected':''}>${r}×</option>`).join('')}</select>
+        <select class="sp-voice" title="Voice"></select>
+      </div>
+      <div class="sp-meta"></div></div>`;
+    host.style.display='';
+    host.querySelector('.sp-pane').onclick=e=>{const s=e.target.closest('.sp-s');if(s)S.play(+s.dataset.i);};
+    host.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a;
+      if(a==='play')S.playing?S.pause():S.play(S.i);
+      if(a==='prev')S.play(Math.max(0,S.i-(S.playing?1:0)-0));
+      if(a==='next')S.play(Math.min(S.items.length-1,S.i+1));
+      if(a==='stop')S.stop();});
+    host.querySelector('.sp-rate').onchange=e=>{S.rate=+e.target.value;localStorage.setItem('pw-tts-rate',S.rate);if(S.playing)S.play(S.i);};
+    const vsel=host.querySelector('.sp-voice');
+    const fillVoices=()=>{
+      const vs=aiVoices();if(!S.voice)S.voice=aiPickVoice(S.lang);const pre=S.lang.split('-')[0].toLowerCase();
+      if(!vs.length){vsel.innerHTML='<option>Device voice</option>';return;}
+      const mine=vs.filter(v=>(v.lang||'').toLowerCase().startsWith(pre)),rest=vs.filter(v=>!mine.includes(v));
+      const opt=v=>`<option value="${esc(v.voiceURI)}" ${S.voice&&v.voiceURI===S.voice.voiceURI?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`;
+      vsel.innerHTML=(mine.length?`<optgroup label="Best for this text">${mine.map(opt).join('')}</optgroup>`:`<option value="">Device default</option>`)+(rest.length?`<optgroup label="Other voices">${rest.map(opt).join('')}</optgroup>`:'');
+    };
+    fillVoices();if(has())speechSynthesis.addEventListener?.('voiceschanged',fillVoices);
+    vsel.onchange=()=>{S.voice=aiVoices().find(v=>v.voiceURI===vsel.value)||null;if(S.voice){S.lang=S.voice.lang||S.lang;localStorage.setItem('pw-voice-'+S.lang.split('-')[0].toLowerCase(),S.voice.voiceURI);}if(S.playing)S.play(S.i);};
+    S.mark(-1);
+    if(!has())host.querySelector('.sp-meta').textContent='Read aloud is not available in this browser. Try Chrome, Edge or Safari.';
+  };
+  S.mark=k=>{
+    host.querySelectorAll('.sp-s.on').forEach(x=>x.classList.remove('on'));
+    const el=k>=0&&host.querySelector(`.sp-s[data-i="${k}"]`);
+    if(el){el.classList.add('on');const pane=host.querySelector('.sp-pane');const top=el.offsetTop-pane.offsetTop;if(top<pane.scrollTop+20||top>pane.scrollTop+pane.clientHeight-60)pane.scrollTo({top:Math.max(0,top-pane.clientHeight/3),behavior:'smooth'});}
+    const left=S.items.slice(Math.max(k,0)).join(' ').length,secs=Math.round(left/(14.5*S.rate));
+    const meta=host.querySelector('.sp-meta');if(meta&&has())meta.textContent=S.items.length?`${k>=0?k+1:S.i+1} of ${S.items.length} · about ${secs>=60?Math.round(secs/60)+' min':secs+' s'} left · tap any sentence to start there`:'';
+    const pb=host.querySelector('.sp-play');if(pb){pb.innerHTML=S.playing?SP_ICON.pause:SP_ICON.play;pb.setAttribute('aria-label',S.playing?'Pause':'Play');}
+  };
+  S.play=k=>{
+    if(!has())return toast('Read aloud is not available in this browser.');
+    if(!S.items.length)return;
+    if(_spkCur&&_spkCur!==S)_spkCur.pause();_spkCur=S;
+    const run=++S.run;S.i=Math.max(0,Math.min(k,S.items.length-1));S.playing=true;
+    try{speechSynthesis.cancel();}catch(e){}
+    S.mark(S.i);
+    setTimeout(()=>{
+      if(run!==S.run)return;
+      const u=new SpeechSynthesisUtterance(S.items[S.i]);u.lang=S.voice?.lang||S.lang;if(S.voice)u.voice=S.voice;u.rate=S.rate;
+      u.onend=()=>{if(run!==S.run)return;if(S.i+1<S.items.length)S.play(S.i+1);else{S.playing=false;S.i=0;S.mark(-1);}};
+      u.onerror=e=>{if(run!==S.run||e.error==='interrupted'||e.error==='canceled')return;S.playing=false;S.mark(S.i);toast(e.error==='synthesis-failed'||e.error==='language-unavailable'||e.error==='voice-unavailable'?'No voice for this language is installed on this device. Pick another voice, or add one in your phone or computer settings.':'Could not read aloud'+(e.error?' ('+e.error+')':''),5000);};
+      speechSynthesis.speak(u);
+    },60);
+  };
+  S.pause=()=>{S.run++;S.playing=false;try{speechSynthesis.cancel();}catch(e){}S.mark(S.i);};
+  S.stop=()=>{S.run++;const was=S.playing;S.playing=false;if(was||_spkCur===S){try{speechSynthesis.cancel();}catch(e){}}S.i=0;if(host.querySelector('.sp'))S.mark(-1);};
+  return AI_SPK[key]=S;
+}
+const SP_ICON={play:'<svg viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4" fill="currentColor" stroke="none"/></svg>',pause:'<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>',stop:'<svg class="ic" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'};
+window.addEventListener('hashchange',()=>{if(_spkCur&&!location.hash.includes('tool/'+_spkCur.tool))_spkCur.pause();});
+window.addEventListener('pagehide',()=>{try{speechSynthesis.cancel();}catch(e){}});
+
+// ── Result card: rendered text + read aloud + copy + save ──
+function aiShowResult(key,md,{title,name,lang,edit,extra=''}={}){
+  const o=$('#out-'+key);o.style.display='';
+  const R=AI_RES[key]={md,name,lang};
+  o.innerHTML=`<div class="ai-res-h"><b>${esc(title||'Result')}</b></div>
+    <div class="ai-res" id="res-${key}" dir="auto">${mdToHtml(md)}</div>
+    <textarea class="inp-block ai-edit" id="ed-${key}" style="display:none" dir="auto"></textarea>
+    <div class="ai-acts">
+      <button class="btn btn-primary" data-r="listen">${SP_ICON.play.replace('<svg','<svg class="ic"')}Read aloud</button>
+      ${edit?`<button class="btn btn-ghost" data-r="edit">${ic('pencil')}Edit</button>`:''}
+      <button class="btn btn-ghost" data-r="copy">${ic('copy')}Copy</button>
+      <button class="btn btn-ghost" data-r="save">${ic('download')}Save…</button>
+      ${extra}
+    </div>
+    <div id="spk-${key}" style="display:none;margin-top:12px"></div>`;
+  const spk=aiSpeaker(key,$('#spk-'+key));spk.tool=AI_TOOLKEY[key]||'';
+  o.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{
+    const a=b.dataset.r;
+    if(a==='listen'){spk.load(mdPlain(R.md),R.lang||aiGuessLang(R.md));spk.play(0);$('#spk-'+key).scrollIntoView({behavior:'smooth',block:'nearest'});}
+    if(a==='copy'){try{await navigator.clipboard.writeText(mdPlain(R.md));toast('Copied');}catch(e){toast('Could not copy');}}
+    if(a==='save')aiSaveSheet(R.md,R.name);
+    if(a==='edit'){const ed=$('#ed-'+key),rs=$('#res-'+key);
+      if(ed.style.display==='none'){ed.value=R.md;ed.style.display='';rs.style.display='none';ed.style.height=Math.min(window.innerHeight*.7,Math.max(260,rs.offsetHeight))+'px';b.innerHTML=ic('check')+'Done';}
+      else{R.md=ed.value;rs.innerHTML=mdToHtml(R.md);ed.style.display='none';rs.style.display='';b.innerHTML=ic('pencil')+'Edit';}}
+  });
+  setTimeout(()=>o.scrollIntoView({behavior:'smooth',block:'start'}),80);
+  return o;
+}
+const AI_RES={},AI_TOOLKEY={};
+function aiSaveSheet(md,name){
+  const s=openSheet(`<h3>Save to My Files</h3><p class="sub">“${esc(name)}”</p>
+    <button class="menu-item" data-f="pdf">${ic('file')}PDF document</button>
+    <button class="menu-item" data-f="docx">${ic('pencil')}Word document (.docx), easy to edit</button>
+    <button class="menu-item" data-f="txt">${ic('type')}Plain text (.txt)</button>`);
+  s.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{closeSheet();aiSave(b.dataset.f,md,name);});
+}
+function aiAskBox(key){
+  return `<div class="ai-ask"><div class="tsec-title">Ask about this document</div><div class="ai-ask-row"><input type="text" id="ask-${key}" placeholder="e.g. When is the deadline? How much do I pay?"/><button class="btn btn-ghost" id="askb-${key}">Ask</button></div><div id="ans-${key}"></div></div>`;
+}
+function aiWireAsk(key,getDoc){
+  const inp=$('#ask-'+key),btn=$('#askb-'+key);if(!inp)return;
+  const go=()=>aiRun(key,btn,async()=>{
+    const q=inp.value.trim();if(!q)return;const d=getDoc();if(!d)throw new Error('Add a document first.');
+    btn.textContent='…';
+    const r=await AIS.call('docs-ask',[await aiDocBlock(d),{type:'text',text:`Answer the question using only the document above ("${d.name}"). If the document does not say, reply that it does not say. Answer in the same language as the question, briefly. Markdown is allowed (bold, "- " lists); no tables.\n\nQuestion: ${q}`}],2000);
+    const a=document.createElement('div');a.className='ai-ans';a.innerHTML=`<div class="q">${esc(q)}</div><div dir="auto">${mdToHtml(r.text)}</div>`;
+    $('#ans-'+key).prepend(a);inp.value='';
+  });
+  btn.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};
+}
+
+// ── Panels ──
+function aiInputHTML(key,label,sub,paste=true){
+  return `<div class="dropzone" id="dz-${key}"><div class="dz-icon">📄</div><div class="dz-label">${label}</div><div class="dz-sub">${sub}</div></div>
+  <input type="file" id="fi-${key}" accept="${AI_ACCEPT}" style="display:none"/>
+  ${paste?`<div class="ai-paste" id="pt-${key}-wrap"><button class="linkbtn" type="button" onclick="aiPasteToggle('${key}')">Or paste text instead</button><textarea id="tx-${key}" class="inp-block" style="display:none;min-height:150px;margin-top:8px" placeholder="Paste the text here…"></textarea></div>`:''}
+  <div id="doc-${key}"></div>
+  <div class="progress-wrap" id="pw-${key}"><div class="progress-track"><div class="progress-bar" id="pb-${key}"></div></div><div class="progress-txt" id="pt-${key}"></div></div>`;
+}
+const chipsHTML=(name,opts,sel)=>`<div class="opt-row" data-chips="${name}">${opts.map(([v,l])=>`<button type="button" class="opt-btn ${v===sel?'active':''}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const chipVal=(panel,name)=>panel.querySelector(`[data-chips="${name}"] .opt-btn.active`)?.dataset.v;
+function aiPanel(id,html){
+  const p=document.createElement('div');p.className='tool-panel ai-panel';p.id='panel-'+id;
+  p.innerHTML=`<div class="ai-acct"></div>`+html;
+  document.getElementById('tool-body').appendChild(p);
+  p.addEventListener('click',e=>{const b=e.target.closest('[data-chips] .opt-btn');if(!b)return;b.parentNode.querySelectorAll('.opt-btn').forEach(x=>x.classList.toggle('active',x===b));});
+  return p;
+}
+const CONTRACT_TYPES=[
+  ['service','Service or freelance agreement','Client','Service provider','What will be done, the fee and when it is paid, deadlines, who owns the finished work'],
+  ['employment','Employment contract','Employer','Employee','Job title, start date, salary and pay day, working hours, leave, probation, notice period'],
+  ['lease','Rental or lease agreement','Landlord','Tenant','Property address, monthly rent, deposit, start date and length, who pays water and electricity, pets'],
+  ['nda','Non-disclosure agreement (NDA)','Disclosing party','Receiving party','What is confidential, why it is shared, how long it must stay secret, one-way or mutual'],
+  ['sale','Sale of goods agreement','Seller','Buyer','What is sold, price, payment, delivery date and place, condition, guarantee'],
+  ['vehicle','Vehicle sale agreement','Seller','Buyer','Make, model, year, VIN, mileage, price, payment, sold as is or with guarantee'],
+  ['loan','Loan agreement','Lender','Borrower','Amount, interest, repayment dates and amounts, what happens if a payment is late, security'],
+  ['consulting','Consulting agreement','Client','Consultant','Scope, hourly or fixed rate, expenses, deadlines, confidentiality, ownership of work'],
+  ['partnership','Partnership agreement','Partner 1','Partner 2','The business, what each partner puts in, profit split, decisions, how a partner leaves'],
+  ['custom','Other agreement','Party 1','Party 2','Describe the agreement you need and the key terms'],
+];
+const aiCountry=()=>{try{const r=(navigator.language||'').split('-')[1];return r?new Intl.DisplayNames(['en'],{type:'region'}).of(r.toUpperCase()):'';}catch(e){return'';}};
+const AI_DISCLAIMER='Penwise is not a lawyer. This helps you understand and prepare documents; for important contracts, have a qualified lawyer check them.';
+
+function aiBuildPanels(){
+  // 1. SUMMARIZE
+  const ps=aiPanel('ai-summary',`
+    ${aiInputHTML('ais','Drop a file to summarize','PDF · Word · text · scan or photo')}
+    <div class="tsec"><div class="tsec-title">Length</div>${chipsHTML('len',[['short','Short'],['medium','Medium'],['detailed','Detailed']],'medium')}
+      <div class="ai-grid"><label class="field-col"><span class="field-label">Summary language</span><select id="ais-lang">${aiLangOptions('', 'Same as the document')}</select></label>
+      <label class="field-col"><span class="field-label">Anything to focus on? (optional)</span><input type="text" id="ais-focus" placeholder="e.g. deadlines and costs"/></label></div></div>
+    <div class="btn-row"><button class="btn btn-primary" id="ais-run">${ic('wand')}Summarize</button></div>
+    <div id="alert-ais"></div>
+    <div id="out-ais" class="ai-out" style="display:none"></div>
+    ${aiAskBox('ais')}`);
+  setupDZ('dz-ais','fi-ais',fs=>aiLoadFile('ais',fs[0]));AI_TOOLKEY.ais='ai-summary';
+  $('#ais-run').onclick=()=>aiRun('ais','#ais-run',async()=>{
+    const d=aiGetDoc('ais');if(!d)throw new Error('Add a file or paste some text first.');
+    const len=chipVal(ps,'len'),lang=$('#ais-lang').value,focus=$('#ais-focus').value.trim();
+    setProgress('ais',40,'Summarizing…');
+    const fmt={short:'Short: one bold line saying what the document is, then 3 to 5 bullet points.',medium:'Medium: one bold line saying what the document is, a 2-3 sentence overview, then 5 to 8 bullet points.',detailed:'Detailed: one bold line saying what the document is, an overview paragraph, then a "## " section for each main part with bullet points, covering everything important.'}[len];
+    const r=await AIS.call('docs-summary',[await aiDocBlock(d),{type:'text',text:`Summarize the document above ("${d.name}") for a busy reader. Write the summary in ${lang||'the same language as the document'}.${focus?` The reader especially wants to know about: ${focus}.`:''}
+Format: ${fmt}
+Include the key numbers, dates, names and deadlines. If the reader has to do something, end with a "## Action points" section listing it; otherwise leave that out.
+Use Markdown only for "## " headings, "**bold**" and "- " bullet points. No tables. Write plainly and do not add anything that is not in the document.`}],len==='detailed'?6000:2500);
+    aiShowResult('ais',r.text,{title:'Summary',name:aiBase(d.name)+' - summary',lang:lang?aiLangTag(lang):''});
+    if(d.text&&d.text.length>AI_TEXT_MAX)setAlert('ais','info','This document is very long, so only the first part was summarized.');
+  });
+  aiWireAsk('ais',()=>aiGetDoc('ais'));
+
+  // 2. READ ALOUD
+  aiPanel('ai-read',`
+    <div class="ai-free">${ic('checkc','ic-sm')}Reading aloud uses your device’s own voices: free, private and works offline. AI is only used to read scans and photos.</div>
+    ${aiInputHTML('air','Drop a file to read aloud','PDF · Word · text · scan or photo')}
+    <div class="btn-row" id="air-actions"><button class="btn btn-primary" id="air-run">${SP_ICON.play.replace('<svg','<svg class="ic"')}Read aloud</button></div>
+    <div id="alert-air"></div>
+    <div id="out-air" class="ai-out" style="display:none"></div>`);
+  setupDZ('dz-air','fi-air',fs=>aiLoadFile('air',fs[0]));AI_TOOLKEY.air='ai-read';
+  const startRead=()=>aiRun('air','#air-run',async()=>{
+    const d=aiGetDoc('air');if(!d)throw new Error('Add a file or paste some text first.');
+    const text=await aiEnsureText('air',d);if(!text)throw new Error('No text was found to read.');
+    const o=$('#out-air');o.style.display='';
+    o.innerHTML=`<div id="spk-air"></div><div class="ai-acts" style="margin-top:12px"><button class="btn btn-ghost" onclick="aiSendTo('air','ai-summary')">${ic('wand')}Too long? Summarize it</button><button class="btn btn-ghost" onclick="aiSendTo('air','ai-translate')">${SVG_AI.translate.replace('<svg','<svg class="ic"')}Translate it</button></div>`;
+    const spk=aiSpeaker('air',$('#spk-air'));spk.tool='ai-read';spk.load(text);spk.play(0);
+  });
+  $('#air-run').onclick=startRead;
+  AI_HOOK.air=()=>{if(AI_DOC.air&&AI_DOC.air.kind==='text')startRead();};
+
+  // 3. CONTRACTS
+  const pc=aiPanel('ai-contract',`
+    <div class="seg" id="ct-seg"><button type="button" class="on" data-m="explain">Explain a contract</button><button type="button" data-m="draft">Draft a contract</button></div>
+    <div class="ai-warn">${ic('info','ic-sm')}<span>${AI_DISCLAIMER}</span></div>
+    <div id="ct-explain">
+      ${aiInputHTML('aic','Drop the contract you were given','PDF · Word · scan or photo of the pages')}
+      <div class="ai-grid"><label class="field-col"><span class="field-label">Which side are you? (optional)</span><input type="text" id="aic-side" placeholder="e.g. tenant, employee, buyer"/></label>
+      <label class="field-col"><span class="field-label">Explain in</span><select id="aic-lang">${aiLangOptions(aiDeviceLang())}</select></label></div>
+      <div class="btn-row"><button class="btn btn-primary" id="aic-run">${ic('wand')}Explain this contract</button></div>
+      <div id="alert-aic"></div>
+      <div id="out-aic" class="ai-out" style="display:none"></div>
+      ${aiAskBox('aic')}
+    </div>
+    <div id="ct-draft" style="display:none">
+      <div class="ai-grid">
+        <label class="field-col"><span class="field-label">Type of contract</span><select id="acd-type">${CONTRACT_TYPES.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join('')}</select></label>
+        <label class="field-col"><span class="field-label">Country or state whose law applies</span><input type="text" id="acd-country" value="${esc(aiCountry())}" placeholder="e.g. Texas, USA"/></label>
+        <label class="field-col"><span class="field-label" id="acd-r1">Client</span><input type="text" id="acd-p1" placeholder="Full name or company, address"/></label>
+        <label class="field-col"><span class="field-label" id="acd-r2">Service provider</span><input type="text" id="acd-p2" placeholder="Full name or company, address"/></label>
+      </div>
+      <label class="field-col" style="margin-top:4px"><span class="field-label">The key terms, in your own words</span><textarea id="acd-details" class="inp-block" style="min-height:130px"></textarea></label>
+      <div class="ai-grid" style="margin-top:10px"><label class="field-col"><span class="field-label">Language</span><select id="acd-lang">${aiLangOptions(aiDeviceLang())}</select></label>
+      <div class="field-col"><span class="field-label">Style</span>${chipsHTML('style',[['plain','Plain English'],['formal','Formal legal']],'plain')}</div></div>
+      <div class="btn-row"><button class="btn btn-primary" id="acd-run">${ic('wand')}Draft the contract</button></div>
+      <div id="alert-acd"></div>
+      <div class="progress-wrap" id="pw-acd"><div class="progress-track"><div class="progress-bar" id="pb-acd"></div></div><div class="progress-txt" id="pt-acd"></div></div>
+      <div id="out-acd" class="ai-out" style="display:none"></div>
+    </div>`);
+  setupDZ('dz-aic','fi-aic',fs=>aiLoadFile('aic',fs[0]));AI_TOOLKEY.aic=AI_TOOLKEY.acd='ai-contract';
+  const ctMode=m=>{pc.querySelectorAll('#ct-seg button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));$('#ct-explain').style.display=m==='explain'?'':'none';$('#ct-draft').style.display=m==='draft'?'':'none';};
+  $('#ct-seg').onclick=e=>{const b=e.target.closest('button');if(b)ctMode(b.dataset.m);};
+  const ctType=()=>{const t=CONTRACT_TYPES.find(x=>x[0]===$('#acd-type').value);$('#acd-r1').textContent=t[2];$('#acd-r2').textContent=t[3];$('#acd-details').placeholder=t[4];};
+  $('#acd-type').onchange=ctType;ctType();
+  $('#aic-run').onclick=()=>aiRun('aic','#aic-run',async()=>{
+    const d=aiGetDoc('aic');if(!d)throw new Error('Add the contract or paste its text first.');
+    const lang=$('#aic-lang').value||'English',side=$('#aic-side').value.trim();
+    setProgress('aic',40,'Reading the contract…');
+    const r=await AIS.call('docs-explain',[await aiDocBlock(d),{type:'text',text:`You help ordinary people understand a contract before they sign it. Explain the contract above ("${d.name}") in plain, simple ${lang}.${side?` The reader is the ${side}.`:''} Use only what the contract says; if a part is unreadable or missing, say so. Do not tell the reader whether to sign.
+Use exactly this structure, with Markdown "## " headings, "- " bullet points and "**bold**", no tables (translate the headings into ${lang}):
+**In short:** one or two sentences on what this contract is, between whom, and for how long.
+## The basics
+## What you agree to
+## What the other side agrees to
+## Money
+(every amount, fee, deposit, interest and penalty, and when it is due)
+## Dates and deadlines
+## Ending the contract
+(notice periods, how each side can end it, cost of leaving early, automatic renewal)
+## Watch out
+(unusual, one-sided, risky or easy-to-miss clauses, such as penalties, liability, indemnities, automatic renewal, non-compete, waivers, arbitration, personal guarantees, use of your data. Start each bullet with "Serious:", "Careful:" or "Normal:" in English, then explain in ${lang} and give the clause number if there is one.)
+## Missing or unclear
+## Questions to ask before you sign`}],7000);
+    aiShowResult('aic',r.text,{title:'What this contract says',name:aiBase(d.name)+' - explained',lang:aiLangTag(lang)});
+  });
+  aiWireAsk('aic',()=>aiGetDoc('aic'));
+  $('#acd-run').onclick=()=>aiRun('acd','#acd-run',async()=>{
+    const t=CONTRACT_TYPES.find(x=>x[0]===$('#acd-type').value),det=$('#acd-details').value.trim();
+    if(det.length<15)throw new Error('Describe the key terms first (who, what, how much, when).');
+    const lang=$('#acd-lang').value||'English',country=$('#acd-country').value.trim(),plain=chipVal(pc,'style')!=='formal';
+    setProgress('acd',35,'Drafting your contract… this can take a minute');
+    const r=await AIS.call('docs-draft',[{type:'text',text:`Draft a complete, ready-to-sign ${t[0]==='custom'?'agreement':t[1].toLowerCase()} in ${lang}${country?`, under the law of ${country}`:''}.
+${t[2]}: ${$('#acd-p1').value.trim()||'[NAME AND ADDRESS]'}
+${t[3]}: ${$('#acd-p2').value.trim()||'[NAME AND ADDRESS]'}
+What the user wants (their own words): ${det}
+Style: ${plain?'plain language that a non-lawyer understands, with short numbered clauses':'formal legal drafting with numbered clauses and defined terms'}.
+Rules:
+- Markdown only: "# " for the title, "## " for each numbered clause heading (like "## 1. Definitions"), normal paragraphs and "- " lists. No tables and no code blocks.
+- Use the details given. Where a detail is missing, put a clear blank in square brackets, like [AMOUNT] or [START DATE], instead of inventing it.
+- Include the clauses this kind of contract normally needs${country?` in ${country}`:''} (for example term, payment, duties, termination, confidentiality, liability, disputes, governing law, entire agreement, notices).
+- End with a signature section for both parties with name, signature, date and place, and a witness line.
+- Output only the contract, with no notes before or after it.`}],12000);
+    aiShowResult('acd',r.text,{title:'Your draft contract',name:aiBase(t[0]==='custom'?'Agreement':t[1].replace(/\s*\(.*\)/,'')),lang:aiLangTag(lang),edit:true,
+      extra:`<button class="btn btn-ghost" data-x="explain">${ic('eye')}Explain this draft</button>`});
+    if(r.cut)setAlert('acd','info','The contract was very long and may be cut off at the end. Check the last clause.');
+    $('#out-acd [data-x="explain"]').onclick=()=>{AI_DOC.aic={name:'Draft contract',kind:'text',text:AI_RES.acd.md};aiShowDoc('aic');aiResetOut('aic');ctMode('explain');$('#aic-run').click();};
+  });
+
+  // 4. TRANSLATE
+  const tl=localStorage.getItem('pw-tr-lang')||(aiDeviceLang()==='English'?'Spanish':'English');
+  const pt=aiPanel('ai-translate',`
+    ${aiInputHTML('ait','Drop a file to translate','PDF · Word · text · scan or photo')}
+    <div class="ai-grid"><label class="field-col"><span class="field-label">Translate into</span><select id="ait-lang">${aiLangOptions(tl)}</select></label>
+    <div class="field-col"><span class="field-label">Style</span>${chipsHTML('tstyle',[['natural','Natural'],['formal','Formal'],['simple','Simple']],'natural')}</div></div>
+    <div class="btn-row"><button class="btn btn-primary" id="ait-run">${SVG_AI.translate.replace('<svg','<svg class="ic"')}Translate</button></div>
+    <div id="alert-ait"></div>
+    <div id="out-ait" class="ai-out" style="display:none"></div>
+    <p class="sub" style="font-size:12px;margin-top:10px">The text is translated; the original layout (columns, images) is not kept. Save the result as Word to edit it.</p>`);
+  setupDZ('dz-ait','fi-ait',fs=>aiLoadFile('ait',fs[0]));AI_TOOLKEY.ait='ai-translate';
+  $('#ait-run').onclick=()=>aiRun('ait','#ait-run',async()=>{
+    const d=aiGetDoc('ait');if(!d)throw new Error('Add a file or paste some text first.');
+    const lang=$('#ait-lang').value;localStorage.setItem('pw-tr-lang',lang);
+    const style={natural:'natural and fluent',formal:'formal and precise',simple:'simple, easy words'}[chipVal(pt,'tstyle')];
+    const rule=`Keep the meaning, names, numbers and the paragraph structure. Keep any Markdown markers. Output only the translation, nothing else.`;
+    let out='';
+    if(d.kind!=='text'){
+      setProgress('ait',40,'Translating…');
+      const r=await AIS.call('docs-translate',[await aiDocBlock(d),{type:'text',text:`Translate all the text in the document above into ${lang}. Style: ${style}. ${rule} Use plain paragraphs.`}],16000);
+      out=r.text;if(r.cut)setAlert('ait','info','The document was too long to finish in one go. Split it into parts for the rest.');
+    }else{
+      const parts=aiChunks(d.text,6000);
+      if(parts.length>16)throw new Error(`This document is very long (${aiWords(d.text).toLocaleString()} words). Split it into parts of about 15,000 words or less.`);
+      if(parts.length>3&&!await confirmSheet(`Translate ${aiWords(d.text).toLocaleString()} words?`,`This long document is translated in ${parts.length} parts and uses ${parts.length} AI requests.`,'Translate'))return;
+      const done=[];
+      for(let i=0;i<parts.length;i++){
+        setProgress('ait',Math.round((i+.3)/parts.length*100),parts.length>1?`Translating part ${i+1} of ${parts.length}…`:'Translating…');
+        const r=await AIS.call('docs-translate',[{type:'text',text:`Translate the text inside <text> into ${lang}. Style: ${style}. ${rule}${parts.length>1?` This is part ${i+1} of ${parts.length} of a longer document; translate only this part.`:''}\n<text>\n${parts[i]}\n</text>`}],8000);
+        done.push(r.text.replace(/^\s*<\/?text>\s*|\s*<\/?text>\s*$/g,'').trim());
+      }
+      out=done.join('\n\n');
+    }
+    aiShowResult('ait',out,{title:`Translation · ${lang}`,name:aiBase(d.name)+` (${lang})`,lang:aiLangTag(lang)});
+  });
+}
+function aiChunks(text,max){
+  const paras=text.split(/\n\s*\n/);const out=[];let cur='';
+  for(let p of paras){
+    while(p.length>max){const cut=p.lastIndexOf('. ',max)>max/2?p.lastIndexOf('. ',max)+1:max;if(cur){out.push(cur);cur='';}out.push(p.slice(0,cut));p=p.slice(cut).trim();}
+    if(cur&&cur.length+p.length+2>max){out.push(cur);cur='';}
+    cur=cur?cur+'\n\n'+p:p;
+  }
+  if(cur.trim())out.push(cur);return out;
+}
+function aiSendTo(fromKey,tool){
+  const d=AI_DOC[fromKey]||aiGetDoc(fromKey);if(!d)return;
+  const key={'ai-summary':'ais','ai-translate':'ait','ai-read':'air','ai-contract':'aic'}[tool];
+  AI_DOC[key]={...d};openTool(tool);setTimeout(()=>{aiShowDoc(key);aiResetOut(key);},80);
+}
+async function aiPickForFile(libId){
+  const ids=['ai-summary','ai-read','ai-translate','ai-contract'];
+  const s=openSheet(`<h3>Use AI with this file</h3><p class="sub">Summarize it, listen to it, translate it or have a contract explained.</p><div class="tgrid" style="padding:0">${ids.map(t=>toolCard(t).replace(`onclick="openTool('${t}')"`,`data-t="${t}"`)).join('')}</div>`);
+  s.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{closeSheet();sendToTool(b.dataset.t,libId);});
+}
+
+// ── Catalogue, home, side menu ──
+const SVG_AI={
+  summary:'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h11M4 11h8M4 16h6"/><path d="M17.5 11l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z"/></svg>',
+  read:'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+  contract:'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 12h8M8 15.5h5"/><path d="M8 19c1.2-1.2 2.2-1.2 3 0s1.8 1.2 3 0"/></svg>',
+  translate:'<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h9M7.5 3v2M5 5c.9 3.2 3.2 5.6 6.5 7M10 5c-.9 3.2-3.2 5.6-6.5 7"/><path d="M13 21l4-9 4 9M14.4 18h5.2"/></svg>',
+};
+(function aiRegister(){
+  Object.assign(SVGS,{aisummary:SVG_AI.summary,airead:SVG_AI.read,aicontract:SVG_AI.contract,aitranslate:SVG_AI.translate});
+  const AT=[{id:'ai-summary',label:'Summarize',icon:'aisummary',badge:'NEW'},{id:'ai-read',label:'Read Aloud',icon:'airead',badge:'NEW'},{id:'ai-contract',label:'Contracts',icon:'aicontract',badge:'NEW'},{id:'ai-translate',label:'Translate',icon:'aitranslate',badge:'NEW'}];
+  ALL_TOOLS.unshift(...AT);
+  Object.assign(TOOL_META,{'ai-summary':['ai','Upload a file and get a short summary, then listen to it or ask questions'],'ai-read':['ai','Listen to any document, PDF, scan or photo, in a natural voice'],
+    'ai-contract':['ai','Get a contract explained before you sign, or draft a new one'],'ai-translate':['ai','Translate documents into more than 50 languages']});
+  const rest={...CATS};Object.keys(CATS).forEach(k=>delete CATS[k]);CATS.ai={t:'AI tools',c:'var(--c-ai)'};Object.assign(CATS,rest);
+  aiBuildPanels();aiAcctRefresh();
+  // Home: AI tools row
+  const books=[...document.querySelectorAll('#view-home .sec-h')].find(h=>/Books/.test(h.textContent));
+  if(books){
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div class="sec-h"><h2>AI tools</h2><a onclick="go('tools');setTimeout(()=>document.querySelector('#tools-chips [data-c=ai]')?.click(),60)">See all</a></div>
+      <div class="hero-actions ai-home">${AT.map(t=>`<div class="hero-act" onclick="openTool('${t.id}')"><div class="hi" style="background:var(--c-ai)">${SVGS[t.icon]}</div><span>${t.label}</span></div>`).join('')}</div>`;
+    books.before(...wrap.children);
+  }
+  // Side menu (laptop/desktop)
+  const lh=document.querySelector('#sidenav .sn-i[title="Letterheads"]');
+  if(lh){const w=document.createElement('div');
+    w.innerHTML=`<div class="sn-h">AI tools</div>`+AT.map(t=>`<button class="sn-i" type="button" data-t="${t.id}" onclick="openTool('${t.id}')" title="${t.label}">${SVGS[t.icon].replace(/stroke="white"/,'')}<span class="sn-label">${t.label}</span></button>`).join('');
+    lh.after(...w.children);}
+  window.addEventListener('hashchange',()=>{const h=location.hash;document.querySelectorAll('#sidenav .sn-i[data-t]').forEach(b=>b.classList.toggle('on',h==='#tool/'+b.dataset.t));if(/^#tool\/ai-/.test(h))aiAcctRefresh();});
+})();
 
 boot();
 

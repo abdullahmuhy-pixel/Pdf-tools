@@ -1,5 +1,7 @@
-// BookDesk AI proxy (function name: bookdesk-ai, inside the Ace Supabase project): checks the user is a member of the workspace, enforces a monthly
-// request limit per workspace, calls Claude with the server-side key and logs usage.
+// Penwise AI proxy (function name: bookdesk-ai, inside the Ace Supabase project). Two modes:
+//  - Books: org_id given → the user must be a member; monthly limit per workspace (BOOKDESK_AI_MONTHLY_LIMIT, default 1000).
+//  - Docs AI tools: no org_id → personal monthly limit per user (PENWISE_AI_MONTHLY_LIMIT, default 150).
+// Calls Claude with the server-side key and logs usage in bd_ai_usage.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const cors = {
@@ -30,22 +32,32 @@ Deno.serve(async (req: Request) => {
   const orgId = String(body?.org_id || "");
   const task = String(body?.task || "general").slice(0, 40);
   const content = body?.content;
-  if (!/^[0-9a-f-]{36}$/i.test(orgId)) return json({ error: "Bad workspace" }, 400);
+  const personal = !orgId;
+  if (!personal && !/^[0-9a-f-]{36}$/i.test(orgId)) return json({ error: "Bad workspace" }, 400);
   if (!Array.isArray(content) || content.length < 1 || content.length > 5) return json({ error: "Bad request" }, 400);
   for (const b of content) {
     if (!b || !["text", "image", "document"].includes(b.type)) return json({ error: "Unsupported content" }, 400);
   }
 
-  const { data: member } = await admin.from("bd_members").select("role").eq("org_id", orgId).eq("user_id", user.id).maybeSingle();
-  if (!member) return json({ error: "You are not a member of this workspace." }, 403);
+  if (!personal) {
+    const { data: member } = await admin.from("bd_members").select("role").eq("org_id", orgId).eq("user_id", user.id).maybeSingle();
+    if (!member) return json({ error: "You are not a member of this workspace." }, 403);
+  }
 
-  const limit = Number(Deno.env.get("BOOKDESK_AI_MONTHLY_LIMIT") || "1000");
+  const limit = personal
+    ? Number(Deno.env.get("PENWISE_AI_MONTHLY_LIMIT") || "150")
+    : Number(Deno.env.get("BOOKDESK_AI_MONTHLY_LIMIT") || "1000");
   const monthStart = new Date();
   monthStart.setUTCDate(1);
   monthStart.setUTCHours(0, 0, 0, 0);
-  const { count } = await admin.from("bd_ai_usage").select("id", { count: "exact", head: true })
-    .eq("org_id", orgId).gte("created_at", monthStart.toISOString());
-  if ((count || 0) >= limit) return json({ error: `This workspace has used its ${limit} AI requests for this month.` }, 429);
+  let q = admin.from("bd_ai_usage").select("id", { count: "exact", head: true }).gte("created_at", monthStart.toISOString());
+  q = personal ? q.is("org_id", null).eq("user_id", user.id) : q.eq("org_id", orgId);
+  const { count } = await q;
+  if ((count || 0) >= limit) {
+    return json({ error: personal
+      ? `You have used your ${limit} AI requests for this month. They reset on the 1st.`
+      : `This workspace has used its ${limit} AI requests for this month.` }, 429);
+  }
 
   const maxTokens = Math.min(Math.max(Number(body?.max_tokens) || 4000, 16), 16000);
   const r = await fetch("https://api.anthropic.com/v1/messages", {
@@ -61,9 +73,9 @@ Deno.serve(async (req: Request) => {
   if (!r.ok) return json({ error: j?.error?.message || `AI error ${r.status}` }, 502);
 
   await admin.from("bd_ai_usage").insert({
-    org_id: orgId, user_id: user.id, task,
+    org_id: personal ? null : orgId, user_id: user.id, task,
     input_tokens: j?.usage?.input_tokens || 0, output_tokens: j?.usage?.output_tokens || 0,
   });
   const text = (j.content || []).filter((b: any) => b.type === "text").map((b: any) => b.text).join("");
-  return json({ text, stop_reason: j.stop_reason });
+  return json({ text, stop_reason: j.stop_reason, remaining: Math.max(0, limit - (count || 0) - 1) });
 });

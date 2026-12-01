@@ -50,6 +50,13 @@ Everything runs in your browser. Your files never leave your device.
 - Rotate, reorder and delete pages; apply a filter to all pages
 - Save as PDF (fit image, A4 or Letter) or JPG
 
+### ✨ AI tools (Summarize · Read Aloud · Contracts · Translate)
+- **Summarize:** a PDF, Word file, text, scan or photo → short, medium or detailed summary in any language, with action points; listen to it, save it as PDF/Word, or ask questions about the document
+- **Read Aloud:** listen to any document with the device's own voices (free, private, offline); the current sentence is highlighted, tap any sentence to jump, change speed and voice. Scans and photos are read by AI first
+- **Contracts:** *Explain* a contract before signing (money, dates, how to end it, risky clauses flagged Serious / Careful / Normal, questions to ask) or *Draft* one (service, employment, rental, NDA, sale, vehicle, loan, consulting, partnership or custom) for any country, then edit and save it
+- **Translate:** documents into 50+ languages (long documents in parts), save as Word or PDF (any script, including Arabic and Chinese), or listen to the translation
+- Uses the same free Penwise account as Books and the `bookdesk-ai` function with a personal monthly allowance (`PENWISE_AI_MONTHLY_LIMIT`, default 150). Only the chosen document is sent
+
 ### 📒 Penwise Books — `books.html`
 - **Bank statements:** import the bank's CSV, or let AI read a PDF or photo of the statement (opening + transactions must equal the closing balance)
 - **Invoices & receipts:** AI reads supplier, number, total and tax, flags each one for checking, skips ones already captured and matches them to bank payments

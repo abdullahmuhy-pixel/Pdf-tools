@@ -12,7 +12,7 @@ Penwise: Docs & Books
 Scan, edit and sign PDFs. Do your books with AI and voice, in any currency.
 ```
 
-## Full description (max 4000 characters, 2204 used)
+## Full description (max 4000 characters, 2841 used)
 ```
 Penwise brings your documents and your books together in one app.
 
@@ -23,7 +23,13 @@ PENWISE DOCS: YOUR DOCUMENTS, ON YOUR DEVICE
 • PDF reader: fast scrolling, search, night mode, highlighter and pen
 • 38 PDF tools: merge, split, compress, rotate, OCR, convert Word and images, watermark, page numbers, redact and more
 • My Files keeps every scan and result in one place
-Your documents are processed on your device and never uploaded. Works offline.
+Your documents are processed on your device and never uploaded, unless you choose an AI tool. Works offline.
+
+PENWISE AI: UNDERSTAND ANY DOCUMENT
+• Summarize: upload a PDF, Word file, scan or photo and get a short summary, then listen to it or ask questions like “When is the deadline?”
+• Read Aloud: listen to any document in a natural voice, with the sentence highlighted as it is read; change speed and voice
+• Contracts: get a contract explained in plain words before you sign, with risky clauses flagged, or draft a new one (service, employment, rental, NDA, loan and more)
+• Translate: translate documents into more than 50 languages, then save as Word or PDF, or listen to the translation
 
 PENWISE BOOKS: BOOKKEEPING WITH AI AND VOICE
 • Bank statements: import the CSV from your bank, or let AI read a PDF or photo of the statement and check the balances
@@ -42,9 +48,9 @@ BUILT FOR EVERY SCREEN
 Penwise adapts to your phone, tablet, laptop or desktop.
 
 PRIVACY
-No ads and no tracking. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose to read them. You can export your books or delete your account at any time.
+No ads and no tracking. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose an AI tool. You can export your books or delete your account at any time.
 
-Penwise is not a tax advisor. Tax figures are estimates to help you and your accountant.
+Penwise is not a lawyer or tax advisor. Contract help and tax figures are there to help you and your advisors.
 ```
 
 ## Graphics (all in this folder)

@@ -65,6 +65,7 @@ Deno.serve(async (req: Request) => {
   // 2. Leave the other workspaces and remove the user's name from what remains there
   await admin.from("bd_members").delete().eq("user_id", user.id);
   await admin.from("bd_records").update({ updated_by: null }).eq("updated_by", user.id);
+  await admin.from("bd_ai_usage").delete().is("org_id", null).eq("user_id", user.id);
   await admin.from("bd_ai_usage").update({ user_id: null }).eq("user_id", user.id);
   if (user.email) await admin.from("bd_invites").delete().eq("email", user.email.toLowerCase());
   await admin.from("bd_invites").update({ invited_by: null }).eq("invited_by", user.id);

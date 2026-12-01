@@ -14,17 +14,17 @@ Play Console → **Policy and programs → App content → Data safety**.
 ## Data types
 | Category → type | Collected? | Optional? | Processed ephemerally? | Purposes |
 | --- | --- | --- | --- | --- |
-| Personal info → **Email address** | Yes | Required for Books (not needed for Docs) | No | App functionality, Account management |
+| Personal info → **Email address** | Yes | Required for Books and the AI tools (not needed for the other Docs tools) | No | App functionality, Account management |
 | Financial info → **Other financial info** (transactions, invoices, balances the user enters or imports) | Yes | Optional (only if Books is used) | No | App functionality |
 | Photos and videos → **Photos** (receipt or statement photos the user chooses to read with AI) | Yes | Optional | **Yes** (sent to the AI to read, not stored) | App functionality |
-| Files and docs → **Files and docs** (PDFs the user chooses to read with AI) | Yes | Optional | **Yes** | App functionality |
+| Files and docs → **Files and docs** (documents the user chooses to summarize, translate, have explained or read with AI) | Yes | Optional | **Yes** (sent to the AI for that request, not stored) | App functionality |
 | App activity → **Other user-generated content** (typed or spoken commands, data-entry rows) | Yes | Optional | No (rows are stored; commands are not) | App functionality |
-| App activity → **Other actions** (count of AI requests per workspace) | Yes | Required for AI features | No | App functionality (fair-use limits) |
+| App activity → **Other actions** (count of AI requests per workspace or account) | Yes | Required for AI features | No | App functionality (fair-use limits) |
 
 ## Not collected
 Location, contacts, calendar, SMS, call logs, health, messages, web browsing history, device or advertising IDs, crash logs, diagnostics, and audio recordings (speech is turned into text by the phone’s or browser’s own speech service; Penwise receives only the text).
 
-Documents in Penwise Docs stay on the device and are **not** collected.
+Documents in Penwise Docs stay on the device and are **not** collected, except a document the user sends to an AI tool for that one request (covered by “Files and docs” above).
 
 ## Security practices
 - Data encrypted in transit: **Yes**
