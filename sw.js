@@ -4,7 +4,7 @@
 //     SW, install it, nuke the old cache, and pull fresh assets — guaranteed.
 //     Format: YYYYMMDD-N  (increment N if you push more than once per day)
 // ─────────────────────────────────────────────────────────────────────────────
-const BUILD = '20261201-2';
+const BUILD = '20261201-3';
 const CACHE  = `pdf-tools-${BUILD}`;
 
 // CDN libs to pre-cache (HTML files are intentionally NOT here — always fetched fresh)
