@@ -1,8 +1,8 @@
-# Kalamu
+# Penwise
 
-*Kalamu* is Swahili for "pen". The app has two parts: **Kalamu Docs** (the PDF tools, reader and scanner, all running on your device) and **Kalamu Books** (bookkeeping with AI and voice).
+*Penwise* is a pen-and-paper office in one app. It has two parts: **Penwise Docs** (the PDF tools, reader and scanner, all running on your device) and **Penwise Books** (bookkeeping with AI and voice).
 
-**A PDF editor, letterhead & letter writer, a PDF reader, a document scanner and 38 PDF tools in one HTML file — no uploads, no server, no account. Plus Kalamu Books: AI and voice bookkeeping for households, shops and businesses.**
+**A PDF editor, letterhead & letter writer, a PDF reader, a document scanner and 38 PDF tools in one HTML file — no uploads, no server, no account. Plus Penwise Books: AI and voice bookkeeping for households, shops and businesses.**
 
 Everything runs in your browser. Your files never leave your device.
 
@@ -50,16 +50,17 @@ Everything runs in your browser. Your files never leave your device.
 - Rotate, reorder and delete pages; apply a filter to all pages
 - Save as PDF (fit image, A4 or Letter) or JPG
 
-### 📒 Kalamu Books — `books.html`
+### 📒 Penwise Books — `books.html`
 - **Bank statements:** import the bank's CSV, or let AI read a PDF or photo of the statement (opening + transactions must equal the closing balance)
-- **Invoices & receipts:** AI reads supplier, number, total and VAT, flags each one for checking, skips ones already captured and matches them to bank payments
+- **Invoices & receipts:** AI reads supplier, number, total and tax, flags each one for checking, skips ones already captured and matches them to bank payments
 - **Scan → books:** in My Files, any scan or PDF has **Add to Books**, and Books can pick straight from My Files
 - **Rules** remember which account a supplier goes to; **reconcile** to the cent, with checks for gaps in the running balance, duplicates and uncategorised lines
-- **Reports:** income statement (or money in/out for households), VAT estimate, unpaid invoices, AI-written plain-English summary; CSV exports for Xero and Sage
-- **Voice or typed commands:** "I paid Engen 450 for fuel today", "Invoice Thabo 2 500 for repairs due in 30 days", "How much did we spend on fuel this month?" — changes are shown for confirmation first
+- **Reports:** income statement (or money in/out for households), tax estimate (VAT, GST or sales tax), unpaid invoices, AI-written plain-English summary; CSV exports for Xero and Sage
+- **Any currency:** each workspace picks its own currency (US dollars by default in the US, any ISO currency elsewhere) and its own tax name and rate
+- **Voice or typed commands:** "I paid Shell $45 for fuel today", "Invoice Maria Lopez $250 for repairs due in 30 days", "How much did we spend on fuel this month?" — changes are shown for confirmation first
 - **Workspaces & teams:** personal, small business, shop or company; invite people as Admin, Bookkeeper or View only
 
-Unlike Kalamu Docs, Kalamu Books uses an online account (Supabase) so books can be shared and used on any device. AI runs on the server through the `bookdesk-ai` edge function; documents are sent only when the user chooses to read them. Backend files: [`bookdesk/`](bookdesk/).
+Unlike Penwise Docs, Penwise Books uses an online account (Supabase) so books can be shared and used on any device. AI runs on the server through the `bookdesk-ai` edge function; documents are sent only when the user chooses to read them. Backend files: [`bookdesk/`](bookdesk/).
 
 ### 📁 My Files
 - Every scan, opened PDF and tool result is kept on the device (IndexedDB)

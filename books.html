@@ -7,9 +7,9 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Kalamu Books</title>
+<title>Penwise Books</title>
 <style>
-/* Kalamu design system — shared with Kalamu Docs (PDFTools.html) */
+/* Penwise design system — shared with Penwise Docs (PDFTools.html) */
 :root{
   --bg:#0e1014;--surface:#171a20;--surface2:#1f232b;--surface3:#272c36;--border:#2a2f39;
   --text:#eef1f6;--text2:#a2aab8;--text3:#6c7483;--accent:#f0563a;--accent2:#d8452b;--accent-soft:rgba(240,86,58,.13);
@@ -104,7 +104,7 @@ td[contenteditable]{background:var(--edit);min-width:80px;outline:none}td[conten
 .empty .eic .ic{width:28px;height:28px;stroke:var(--text3)}
 ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
 .action{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:6px 0;background:var(--surface2)}
-/* Quick actions (same pattern as Kalamu Docs home) */
+/* Quick actions (same pattern as Penwise Docs home) */
 .qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
 .qa button{flex-direction:column;gap:9px;padding:15px 6px 13px;border-radius:18px;background:var(--surface);font-size:12.5px;line-height:1.25;text-align:center}
 .qa button:hover{border-color:var(--text3);background:var(--surface)}
@@ -122,7 +122,7 @@ ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
 .menu-item .mi-sub{display:block;font-size:12px;color:var(--text3);font-weight:500}
 .menu-item.cur{background:var(--accent-soft)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + var(--safe-b) + 18px);z-index:120;background:#22262e;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;max-width:92vw;animation:sheetIn .2s ease}
-/* Bottom navigation — identical to Kalamu Docs */
+/* Bottom navigation — identical to Penwise Docs */
 #bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);padding-bottom:var(--safe-b)}
 #bnav .bn-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h);align-items:center}
 .bn{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text3);font-size:10.5px;font-weight:600;padding:6px 0;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
@@ -193,7 +193,7 @@ ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
   .invt td:nth-child(2),.invt td:nth-child(4),.invt td:nth-child(5){display:none!important}
   .invt td:nth-child(3){grid-area:party;font-weight:600}
   .invt td:nth-child(6){grid-area:total;text-align:right;font-weight:700;font-size:14px}
-  .invt td:nth-child(7){grid-area:vat;text-align:right;font-size:12px;color:var(--text3)}.invt td:nth-child(7)::before{display:inline!important;content:'VAT ';font-size:12px}
+  .invt td:nth-child(7){grid-area:vat;text-align:right;font-size:12px;color:var(--text3)}.invt td:nth-child(7)::before{display:inline!important;content:'Tax ';font-size:12px}
   .invt td:nth-child(8){grid-area:status}
   .invt td:nth-child(9){grid-area:act;text-align:right}
 }
@@ -251,10 +251,10 @@ ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<aside id="sidenav" aria-label="Main menu"><div class="sn-top"><button class="sn-burger" type="button" onclick="toggleNav()" title="Collapse or expand menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="sn-brand" href="./PDFTools.html"><span class="lg"><svg viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></span><span>Kalamu</span></a></div><a class="sn-i sn-cta" href="./PDFTools.html#scan" title="Scan a document"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="sn-label">Scan a document</span></a><div class="sn-h">Docs</div><a class="sn-i" href="./PDFTools.html" title="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sn-label">Home</span></a><a class="sn-i" href="./PDFTools.html#tools" title="All tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sn-label">All tools</span></a><a class="sn-i" href="./PDFTools.html#files" title="My Files"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sn-label">My Files</span></a><a class="sn-i" href="./PDFTools.html#letterhead" title="Letterheads"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg><span class="sn-label">Letterheads</span></a><div class="sn-h">Books</div><button class="sn-i sn-books" type="button" data-tab="dashboard" onclick="go('dashboard')" title="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="sn-label">Overview</span></button><button class="sn-i" type="button" data-tab="bank" onclick="go('bank')" title="Bank"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg><span class="sn-label">Bank</span></button><button class="sn-i" type="button" data-tab="invoices" onclick="go('invoices')" title="Invoices"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="sn-label">Invoices</span></button><button class="sn-i" type="button" data-tab="reconcile" onclick="go('reconcile')" title="Reconcile"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span class="sn-label">Reconcile</span></button><button class="sn-i" type="button" data-tab="reports" onclick="go('reports')" title="Reports"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><span class="sn-label">Reports</span></button><button class="sn-i" type="button" data-tab="dataentry" onclick="go('dataentry')" title="Data entry"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="sn-label">Data entry</span></button><button class="sn-i" type="button" data-tab="settings" onclick="go('settings')" title="Books settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="sn-label">Books settings</span></button><div class="sn-spacer"></div><button class="sn-i" type="button" onclick="toggleTheme()" title="Light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sn-label">Light or dark</span></button><button class="sn-i" type="button" onclick="accountSheet()" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="sn-label">Account</span></button></aside>
+<aside id="sidenav" aria-label="Main menu"><div class="sn-top"><button class="sn-burger" type="button" onclick="toggleNav()" title="Collapse or expand menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="sn-brand" href="./PDFTools.html"><span class="lg"><svg viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></span><span>Penwise</span></a></div><a class="sn-i sn-cta" href="./PDFTools.html#scan" title="Scan a document"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="sn-label">Scan a document</span></a><div class="sn-h">Docs</div><a class="sn-i" href="./PDFTools.html" title="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sn-label">Home</span></a><a class="sn-i" href="./PDFTools.html#tools" title="All tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sn-label">All tools</span></a><a class="sn-i" href="./PDFTools.html#files" title="My Files"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sn-label">My Files</span></a><a class="sn-i" href="./PDFTools.html#letterhead" title="Letterheads"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg><span class="sn-label">Letterheads</span></a><div class="sn-h">Books</div><button class="sn-i sn-books" type="button" data-tab="dashboard" onclick="go('dashboard')" title="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="sn-label">Overview</span></button><button class="sn-i" type="button" data-tab="bank" onclick="go('bank')" title="Bank"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg><span class="sn-label">Bank</span></button><button class="sn-i" type="button" data-tab="invoices" onclick="go('invoices')" title="Invoices"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="sn-label">Invoices</span></button><button class="sn-i" type="button" data-tab="reconcile" onclick="go('reconcile')" title="Reconcile"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span class="sn-label">Reconcile</span></button><button class="sn-i" type="button" data-tab="reports" onclick="go('reports')" title="Reports"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><span class="sn-label">Reports</span></button><button class="sn-i" type="button" data-tab="dataentry" onclick="go('dataentry')" title="Data entry"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="sn-label">Data entry</span></button><button class="sn-i" type="button" data-tab="settings" onclick="go('settings')" title="Books settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="sn-label">Books settings</span></button><div class="sn-spacer"></div><button class="sn-i" type="button" onclick="toggleTheme()" title="Light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sn-label">Light or dark</span></button><button class="sn-i" type="button" onclick="accountSheet()" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="sn-label">Account</span></button></aside>
 <script>
-function toggleNav(){document.body.classList.toggle('nav-collapsed');try{localStorage.setItem('kalamu-nav',document.body.classList.contains('nav-collapsed')?'collapsed':'open')}catch(e){}}
-try{if(localStorage.getItem('kalamu-nav')==='collapsed')document.body.classList.add('nav-collapsed')}catch(e){}
+function toggleNav(){document.body.classList.toggle('nav-collapsed');try{localStorage.setItem('penwise-nav',document.body.classList.contains('nav-collapsed')?'collapsed':'open')}catch(e){}}
+try{if(localStorage.getItem('penwise-nav')==='collapsed')document.body.classList.add('nav-collapsed')}catch(e){}
 </script>
 <div id="hdr" style="display:none">
   <div class="appbar">
@@ -303,13 +303,17 @@ const PERSONAL_ACCOUNTS = [
   ['Debt repayments','expense'],['Bank charges','expense'],['Gifts & donations','expense'],['Other spending','expense'],
   ['Savings & investments','asset'],['Transfer between accounts','transfer']
 ];
-const defaultAccounts = kind => (kind === 'personal' ? PERSONAL_ACCOUNTS : BUSINESS_ACCOUNTS).map(([name,type]) => ({name,type}));
+const defaultAccounts = (kind, currency) => (kind === 'personal' ? PERSONAL_ACCOUNTS : BUSINESS_ACCOUNTS).map(([name,type]) => ({name,type}))
+  .map(a => currency && currency !== 'ZAR' ? {...a, name: a.name.replace('VAT paid to / refunded by SARS', 'Tax paid to / refunded by tax authority').replace('PAYE & UIF paid to SARS', 'Payroll taxes paid')} : a);
 const KINDS = {personal:'Personal / household', business:'Small business', shop:'Shop / retail', company:'Company'};
 const ROLES = {owner:'Owner', admin:'Admin', bookkeeper:'Bookkeeper', viewer:'View only'};
 const TYPES = {income:'Income',expense:'Expense',asset:'Asset',liability:'Liability',equity:'Owner / equity',transfer:'Transfer'};
-const VAT = {S:'Standard (15%)',Z:'Zero-rated',E:'Exempt',N:'No VAT'};
+
 const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
-const VOICE_LANGS = {'en-ZA':'English (South Africa)','en-NG':'English (Nigeria)','en-GB':'English (UK)','en-US':'English (US)','af-ZA':'Afrikaans','zu-ZA':'isiZulu','xh-ZA':'isiXhosa','st-ZA':'Sesotho','fr-FR':'French'};
+const VOICE_LANGS = {'en-US':'English (US)','en-GB':'English (UK)','en-AU':'English (Australia)','en-CA':'English (Canada)','en-IN':'English (India)','en-NG':'English (Nigeria)','en-KE':'English (Kenya)','en-ZA':'English (South Africa)',
+  'es-ES':'Español (España)','es-MX':'Español (México)','pt-BR':'Português (Brasil)','pt-PT':'Português (Portugal)','fr-FR':'Français','de-DE':'Deutsch','it-IT':'Italiano','nl-NL':'Nederlands',
+  'ar-SA':'العربية','hi-IN':'हिन्दी','sw-KE':'Kiswahili','yo-NG':'Yorùbá','ha-NG':'Hausa','af-ZA':'Afrikaans','zu-ZA':'isiZulu','xh-ZA':'isiXhosa','st-ZA':'Sesotho','zh-CN':'中文 (普通话)','ja-JP':'日本語','id-ID':'Bahasa Indonesia','tr-TR':'Türkçe'};
+const defaultVoiceLang = () => { const l = navigator.language || 'en-US'; if (VOICE_LANGS[l]) return l; const b = Object.keys(VOICE_LANGS).find(k => k.split('-')[0] === l.split('-')[0]); return b || 'en-US'; };
 
 const el = id => document.getElementById(id);
 const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
@@ -317,11 +321,22 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const cents = n => Math.round((Number(n) || 0) * 100);
 const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
-function money(n){
-  const c = cents(n), a = Math.abs(c);
-  const s = Math.floor(a/100).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + '.' + String(a%100).padStart(2,'0');
-  return (c < 0 ? '-' : '') + 'R ' + s;
+/* Currency: every workspace has its own (ISO 4217 code); amounts are stored to 2 decimals */
+const _curCache = {};
+function curInfo(code){
+  code = code || (typeof state !== 'undefined' && state.cur && state.cur.currency) || 'USD';
+  if (_curCache[code]) return _curCache[code];
+  let sym = code, dec = 2;
+  try { const f = new Intl.NumberFormat('en', {style:'currency', currency:code, currencyDisplay:'narrowSymbol'});
+        sym = (f.formatToParts(1).find(p => p.type === 'currency') || {}).value || code; dec = f.resolvedOptions().maximumFractionDigits; } catch(e){}
+  return _curCache[code] = {code, sym, dec: Math.min(dec, 2), sep: code === 'ZAR' ? ' ' : ',', gap: /[A-Za-z.]$/.test(sym) ? ' ' : ''};
 }
+function money(n, code){
+  const ci = curInfo(code), c = cents(n), a = Math.abs(c);
+  const whole = Math.floor(a/100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ci.sep);
+  return (c < 0 ? '-' : '') + ci.sym + ci.gap + whole + (ci.dec ? '.' + String(a%100).padStart(2,'0') : '');
+}
+const sayMoney = n => money(n).replace(/\.00$/, '');
 const moneyC = c => money(c/100);
 const cls = n => cents(n) < 0 ? 'neg' : (cents(n) > 0 ? 'pos' : '');
 const pref = (k, d) => { try { const v = localStorage.getItem('bookdesk.pref.' + k); return v === null ? d : v; } catch(e){ return d; } };
@@ -333,12 +348,32 @@ const canEdit = () => !!state.cur && state.cur.role !== 'viewer';
 const isAdmin = () => !!state.cur && ['owner','admin'].includes(state.cur.role);
 const acctType = name => (state.accounts.find(a => a.name === name) || {}).type || '';
 const bankName = id => (client().banks.find(b => b.id === id) || {}).name || '—';
-const vatRate = () => 15;
+const CURRENCY_TAX = {ZAR:['VAT',15],NGN:['VAT',7.5],KES:['VAT',16],GHS:['VAT',15],UGX:['VAT',18],TZS:['VAT',18],RWF:['VAT',18],ZMW:['VAT',16],BWP:['VAT',14],NAD:['VAT',15],
+  GBP:['VAT',20],EUR:['VAT',20],INR:['GST',18],AUD:['GST',10],NZD:['GST',15],CAD:['GST',5],SGD:['GST',9],AED:['VAT',5],SAR:['VAT',15],USD:['Sales tax',0]};
+const REGION_CURRENCY = {ZA:'ZAR',NG:'NGN',KE:'KES',GH:'GHS',UG:'UGX',TZ:'TZS',RW:'RWF',ZM:'ZMW',BW:'BWP',NA:'NAD',GB:'GBP',IE:'EUR',DE:'EUR',FR:'EUR',ES:'EUR',IT:'EUR',NL:'EUR',PT:'EUR',BE:'EUR',AT:'EUR',FI:'EUR',GR:'EUR',
+  IN:'INR',AU:'AUD',NZ:'NZD',CA:'CAD',SG:'SGD',AE:'AED',SA:'SAR',US:'USD'};
+const guessCurrency = () => { const r = ((navigator.language || 'en-US').split('-')[1] || '').toUpperCase(); return REGION_CURRENCY[r] || 'USD'; };
+const taxDefaults = code => CURRENCY_TAX[code] || ['VAT', 15];
+const vatRate = () => (state.cur && state.cur.taxRate != null) ? Number(state.cur.taxRate) : 15;
+const taxName = () => (state.cur && state.cur.taxName) || 'VAT';
+const vatLabels = () => ({S:`Standard (${vatRate()}%)`, Z:'Zero-rated', E:'Exempt', N:'No tax'});
+let _currencyOptions = null;
+function currencyOptions(sel){
+  if (!_currencyOptions){
+    let codes = []; try { codes = Intl.supportedValuesOf('currency'); } catch(e){}
+    if (!codes.length) codes = Object.keys(CURRENCY_TAX).concat(['BRL','CNY','JPY','MXN','EGP','MAD','XOF','XAF']);
+    let dn = null; try { dn = new Intl.DisplayNames(['en'], {type:'currency'}); } catch(e){}
+    _currencyOptions = codes.map(c => [c, (dn ? dn.of(c) : c)]).sort((a,b) => a[1].localeCompare(b[1]));
+  }
+  const top = ['USD','EUR','GBP','ZAR','NGN','KES','GHS','INR','AUD','CAD'];
+  const opt = ([c,n]) => `<option value="${c}" ${c===sel?'selected':''}>${esc(n)} (${c})</option>`;
+  return `<optgroup label="Common">${_currencyOptions.filter(x => top.includes(x[0])).sort((a,b) => top.indexOf(a[0]) - top.indexOf(b[0])).map(opt).join('')}</optgroup><optgroup label="All currencies">${_currencyOptions.map(opt).join('')}</optgroup>`;
+}
 function vatAmt(amount, code){ return code === 'S' ? r2(Math.abs(amount) * vatRate() / (100 + vatRate())) : 0; }
 const sortTx = (a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.seq||0) - (b.seq||0);
 
 
-/* ================= Icons (same line style as Kalamu Docs) ================= */
+/* ================= Icons (same line style as Penwise Docs) ================= */
 const ICONS = {
   home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   bank:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/>',
@@ -411,7 +446,7 @@ const api = {
 
 /* ================= Workspace loading and cloud sync ================= */
 let synced = {}, syncedOrg = '', saveTimer = null, saving = false, dirty = false, viewerWarned = false;
-function orgSettings(c){ return {vatRegistered:!!c.vatRegistered, accounts:c.accounts, deFields:c.dataEntry.fields, deInstructions:c.dataEntry.instructions, seq:c.seq||0}; }
+function orgSettings(c){ return {vatRegistered:!!c.vatRegistered, accounts:c.accounts, deFields:c.dataEntry.fields, deInstructions:c.dataEntry.instructions, seq:c.seq||0, currency:c.currency, taxName:c.taxName, taxRate:c.taxRate}; }
 function orgSettingsJSON(c){ return JSON.stringify({name:c.name, settings:orgSettings(c)}); }
 function snapshot(c){
   const m = {};
@@ -424,8 +459,8 @@ function snapshot(c){
 }
 function buildOrg(org, role, recs){
   const s = org.settings || {};
-  const c = {id:org.id, name:org.name, kind:org.kind, role, vatRegistered:!!s.vatRegistered,
-    accounts: Array.isArray(s.accounts) && s.accounts.length ? s.accounts : defaultAccounts(org.kind),
+  const c = {id:org.id, name:org.name, kind:org.kind, role, vatRegistered:!!s.vatRegistered, currency: s.currency || 'ZAR', taxName: s.taxName || 'VAT', taxRate: s.taxRate != null ? Number(s.taxRate) : 15,
+    accounts: Array.isArray(s.accounts) && s.accounts.length ? s.accounts : defaultAccounts(org.kind, s.currency || 'ZAR'),
     dataEntry:{fields: s.deFields || 'Date, Name, Description, Amount', instructions: s.deInstructions || '', rows:[]},
     seq: s.seq || 0, banks:[], txns:[], invoices:[], rules:[], recs:[]};
   const lists = {bank:c.banks, txn:c.txns, invoice:c.invoices, rule:c.rules, rec:c.recs};
@@ -457,7 +492,7 @@ async function openOrg(id){
   const c = buildOrg(org, meta.role, recs);
   state.cur = c; state.accounts = c.accounts; state.loadedAt = Date.now();
   synced = {}; const snap = snapshot(c); for (const k in snap) synced[k] = snap[k].data;
-  syncedOrg = JSON.stringify({name:org.name, settings:Object.assign({vatRegistered:false, accounts:[], deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0}, org.settings || {})});
+  syncedOrg = JSON.stringify({name:org.name, settings:Object.assign({vatRegistered:false, accounts:[], deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0, currency:'ZAR', taxName:'VAT', taxRate:15}, org.settings || {})});
   if (!c.banks.length && canEdit()) c.banks.push({id:uid(), name: c.kind === 'personal' ? 'Main account' : 'Main bank account'});
   if (!canEdit()) syncedOrg = orgSettingsJSON(c); else syncedOrg = syncedOrg === orgSettingsJSON(c) ? syncedOrg : '__changed__';
   setPref('lastOrg', id);
@@ -763,7 +798,7 @@ function accOptions(sel, withBlank){
   }
   return h;
 }
-const vatOptions = sel => Object.entries(VAT).map(([k,v]) => `<option value="${k}" ${k===sel?'selected':''}>${esc(v)}</option>`).join('');
+const vatOptions = sel => Object.entries(vatLabels()).map(([k,v]) => `<option value="${k}" ${k===sel?'selected':''}>${esc(v)}</option>`).join('');
 const bankOptions = sel => client().banks.map(b => `<option value="${b.id}" ${b.id===sel?'selected':''}>${esc(b.name)}</option>`).join('');
 function monthRange(offset){ const d = new Date(); const s = new Date(Date.UTC(d.getFullYear(), d.getMonth() + offset, 1)); const e = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth()+1, 0)); return [s.toISOString().slice(0,10), e.toISOString().slice(0,10)]; }
 function taxYear(){ const d = new Date(); const y = d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1; const ly = (y+1)%4===0 && ((y+1)%100!==0 || (y+1)%400===0); return [y + '-03-01', (y+1) + '-02-' + (ly ? '29' : '28')]; }
@@ -774,7 +809,7 @@ function showAuth(mode, msg){
   el('hdr').style.display = 'none'; el('mic').style.display = 'none';
   const titles = {in:'Sign in', up:'Create your account', forgot:'Reset your password', newpw:'Choose a new password'};
   el('main').innerHTML = `<div class="auth">
-    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Kalamu Books</h1>
+    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Penwise Books</h1>
       <p class="muted" style="margin:0">Bookkeeping with AI and voice, for households, shops and businesses.</p></div>
     <div class="card">
       <h2>${titles[mode]}</h2>
@@ -788,7 +823,7 @@ function showAuth(mode, msg){
       </p>
     </div>
     <p class="small" style="text-align:center;margin:14px 0 0"><a href="./privacy.html">Privacy policy</a> · <a href="./delete-account.html">Delete an account</a></p>
-    <div class="privacy-note">Your books are kept in a secure online account, so you can use them on any device and share them with your team or bookkeeper. Kalamu Docs (your PDF tools) still works only on this device. Documents go to the AI only when you choose to read them.</div>
+    <div class="privacy-note">Your books are kept in a secure online account, so you can use them on any device and share them with your team or bookkeeper. Penwise Docs (your PDF tools) still works only on this device. Documents go to the AI only when you choose to read them.</div>
   </div>`;
 }
 async function authGo(mode){
@@ -835,35 +870,43 @@ async function afterLogin(){
 
 /* ================= Workspaces ================= */
 function kindPicker(sel){
-  return `<div class="grid">${Object.entries({personal:'Track my own money: salary, groceries, debit orders.', business:'A small business or freelancer: invoices, VAT, reports.', shop:'A shop or retailer: daily sales, stock purchases, suppliers.', company:'A company with a team: roles, approvals, many bank accounts.'}).map(([k,v]) =>
-    `<button type="button" class="kind ${k===sel?'on':''}" onclick="document.querySelectorAll('.kind').forEach(x=>x.classList.remove('on'));this.classList.add('on');el('wsKind').value='${k}';el('wsVatRow').style.display='${k==='personal'?'none':'flex'}'"><b>${KINDS[k]}</b><div class="muted small">${v}</div></button>`).join('')}</div>
+  return `<div class="grid">${Object.entries({personal:'Track my own money: salary, groceries, debit orders.', business:'A small business or freelancer: invoices, tax, reports.', shop:'A shop or retailer: daily sales, stock purchases, suppliers.', company:'A company with a team: roles, approvals, many bank accounts.'}).map(([k,v]) =>
+    `<button type="button" class="kind ${k===sel?'on':''}" onclick="document.querySelectorAll('.kind').forEach(x=>x.classList.remove('on'));this.classList.add('on');el('wsKind').value='${k}';el('wsVatRow').style.display='${k==='personal'?'none':'block'}'"><b>${KINDS[k]}</b><div class="muted small">${v}</div></button>`).join('')}</div>
     <input type="hidden" id="wsKind" value="${sel}">`;
 }
 function renderOnboarding(){
   el('hdr').style.display = 'none'; el('mic').style.display = 'none';
   el('main').innerHTML = `<div style="max-width:720px;margin:28px auto">
-    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Welcome to Kalamu Books</h1>
+    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Welcome to Penwise Books</h1>
       <p class="muted" style="margin:0">Create your first workspace. You can add more later, for example one per business or client.</p></div>
     <div class="card">
     <label>Name<input id="wsName" placeholder="e.g. Thabo's Plumbing or My household"></label>
     <h3 style="margin-top:16px">What is it for?</h3>${kindPicker('business')}
-    <label class="inline" id="wsVatRow" style="margin-top:14px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
+    <label style="margin-top:14px">Currency<select id="wsCur" onchange="wsCurChanged()">${currencyOptions(guessCurrency())}</select></label>
+    <div id="wsVatRow" style="margin-top:14px"><label class="inline"><input type="checkbox" id="wsVat" onchange="el('wsTaxRow').style.display=this.checked?'grid':'none'"> Registered for a sales tax (VAT, GST…)</label>
+      <div class="formgrid" id="wsTaxRow" style="display:none;margin:10px 0 0"><label>Tax name<input id="wsTaxName"></label><label>Standard rate (%)<input id="wsTaxRate" inputmode="decimal"></label></div></div>
     <div class="row" style="margin-top:16px"><button class="primary" onclick="createWorkspace()">Create workspace</button><div class="spacer"></div><button onclick="signOut()">Sign out</button></div>
     </div><p class="muted small" style="text-align:center">Invited by someone? Ask them to invite the email you signed in with; their workspace appears here automatically.</p></div>`;
+  wsCurChanged();
 }
+function wsCurChanged(){ const [n, r] = taxDefaults(el('wsCur').value); el('wsTaxName').value = n; el('wsTaxRate').value = r; }
 function newWorkspace(){
   showModal(`<h2>New workspace</h2>
     <label>Name<input id="wsName" placeholder="Business or person's name"></label>
     <h3 style="margin-top:14px">What is it for?</h3>${kindPicker('business')}
-    <label class="inline" id="wsVatRow" style="margin-top:12px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
+    <label style="margin-top:14px">Currency<select id="wsCur" onchange="wsCurChanged()">${currencyOptions(guessCurrency())}</select></label>
+    <div id="wsVatRow" style="margin-top:14px"><label class="inline"><input type="checkbox" id="wsVat" onchange="el('wsTaxRow').style.display=this.checked?'grid':'none'"> Registered for a sales tax (VAT, GST…)</label>
+      <div class="formgrid" id="wsTaxRow" style="display:none;margin:10px 0 0"><label>Tax name<input id="wsTaxName"></label><label>Standard rate (%)<input id="wsTaxRate" inputmode="decimal"></label></div></div>
     <div class="row" style="margin-top:14px"><button class="primary" onclick="createWorkspace()">Create</button><button onclick="closeModal()">Cancel</button></div>`);
+  wsCurChanged();
 }
 async function createWorkspace(){
   const name = el('wsName').value.trim(), kind = el('wsKind').value, vat = kind !== 'personal' && el('wsVat').checked;
+  const currency = el('wsCur').value || 'USD', taxNm = (el('wsTaxName').value || 'VAT').trim().slice(0, 20), taxRt = parseAmount(el('wsTaxRate').value);
   if (!name) return toast('Enter a name.');
   try {
     await flushNow();
-    const id = await api.rpc('bd_create_org', {p_name:name, p_kind:kind, p_settings:{vatRegistered:vat, accounts:defaultAccounts(kind), deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0}});
+    const id = await api.rpc('bd_create_org', {p_name:name, p_kind:kind, p_settings:{vatRegistered:vat, accounts:defaultAccounts(kind, currency), deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0, currency, taxName:taxNm, taxRate: taxRt != null && taxRt >= 0 && taxRt < 100 ? taxRt : taxDefaults(currency)[1]}});
     await loadOrgs(); closeModal(); state.ui.tab = 'dashboard'; await openOrg(id); toast('Workspace created: ' + name); offerCapture();
   } catch(e){ toast('Could not create workspace: ' + e.message); }
 }
@@ -889,10 +932,10 @@ function workspaceSheet(){
 }
 function accountSheet(){
   const email = api.session && api.session.user ? api.session.user.email : '';
-  showModal(`<h3 style="overflow:hidden;text-overflow:ellipsis">${esc(email)}</h3><p class="muted small" style="margin:0 0 10px">Signed in to Kalamu Books</p>
+  showModal(`<h3 style="overflow:hidden;text-overflow:ellipsis">${esc(email)}</h3><p class="muted small" style="margin:0 0 10px">Signed in to Penwise Books</p>
     <button class="menu-item" onclick="closeModal();toggleTheme()">${icon('sun')}Light or dark theme</button>
     <button class="menu-item" onclick="closeModal();go('settings')">${icon('gear')}Workspace settings and team</button>
-    <a class="menu-item" href="./PDFTools.html" style="text-decoration:none">${icon('file')}Kalamu Docs: PDF tools and scanner</a>
+    <a class="menu-item" href="./PDFTools.html" style="text-decoration:none">${icon('file')}Penwise Docs: PDF tools and scanner</a>
     <a class="menu-item" href="./privacy.html" style="text-decoration:none">${icon('file')}Privacy policy</a>
     <button class="menu-item" onclick="closeModal();signOut()">${icon('logout')}Sign out</button>
     <button class="menu-item danger" onclick="deleteAccountFlow()">${icon('trash')}Delete my account</button>`);
@@ -912,7 +955,7 @@ function bankMore(){
     <button class="menu-item" ${ro} onclick="closeModal();addBank()">${icon('plus')}<span><b>Add a bank account</b><span class="mi-sub">Cheque, savings, credit card…</span></span></button>
     <button class="menu-item" onclick="closeModal();exportBank('xero')">${icon('file')}<span><b>Export for Xero</b></span></button>
     <button class="menu-item" onclick="closeModal();exportBank('sage')">${icon('file')}<span><b>Export for Sage</b></span></button>
-    <button class="menu-item" onclick="closeModal();exportBank('full')">${icon('table')}<span><b>Export categorised CSV</b><span class="mi-sub">With accounts, VAT and matched invoices</span></span></button>`);
+    <button class="menu-item" onclick="closeModal();exportBank('full')">${icon('table')}<span><b>Export categorised CSV</b><span class="mi-sub">With accounts, tax and matched invoices</span></span></button>`);
 }
 function invMore(){
   const ro = !canEdit() ? 'disabled' : '';
@@ -928,11 +971,11 @@ async function deleteAccountFlow(){
   catch(e){ return showModal(`<h3>Delete my account</h3><div class="notice n-bad">${esc(e.message)}</div><button onclick="closeModal()">Close</button>`); }
   const list = a => a.length ? '<ul>' + a.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>' : '<p class="muted small">None</p>';
   showModal(`<h3>Delete my account</h3>
-    <p>This permanently deletes your Kalamu Books data. It cannot be undone, so export anything you want to keep first (Books settings → Export workspace).</p>
+    <p>This permanently deletes your Penwise Books data. It cannot be undone, so export anything you want to keep first (Books settings → Export workspace).</p>
     <h3 style="margin-top:14px">Workspaces that will be deleted</h3>${list(p.owned)}
     ${p.shared_owned.length ? `<div class="notice n-warn">These are shared with other people and will be deleted for them too: ${p.shared_owned.map(esc).join(', ')}.</div>` : ''}
     <h3 style="margin-top:14px">Workspaces you will leave</h3>${list(p.joined)}
-    <p class="muted small">${p.login_deleted ? 'Your login (email and password) will be deleted too.' : 'Your login is also used by Ace, so it is kept; only your Books data is deleted.'} Documents in Kalamu Docs are stored on your device and are not affected.</p>
+    <p class="muted small">${p.login_deleted ? 'Your login (email and password) will be deleted too.' : 'Your login is also used by Ace, so it is kept; only your Books data is deleted.'} Documents in Penwise Docs are stored on your device and are not affected.</p>
     <label style="margin-top:12px">Type DELETE to confirm<input id="delConfirm" autocomplete="off"></label>
     <div class="row" style="margin-top:14px"><button class="primary" style="background:var(--danger);border-color:var(--danger)" onclick="deleteAccountNow()">Delete permanently</button><button onclick="closeModal()">Cancel</button></div>`);
 }
@@ -966,8 +1009,8 @@ function renderDashboard(){
   if (c.txns.length && !uncat) steps.push(`See this month's report — <a href="#" onclick="go('reports');return false">Reports</a>`);
   const [mf, mt] = monthRange(0); const r = buildReport(mf, mt);
   const personal = c.kind === 'personal';
-  const month = new Date().toLocaleDateString('en-ZA', {month:'long', year:'numeric'});
-  const examples = ['I paid Engen 450 rand for fuel today', 'Invoice Thabo Plumbing 2 500 for geyser repairs, due in 30 days', 'How much did we spend on fuel this month?', 'Show transactions that need an account'];
+  const month = new Date().toLocaleDateString(undefined, {month:'long', year:'numeric'});
+  const examples = [`I paid Shell ${sayMoney(45)} for fuel today`, `Invoice Maria Lopez ${sayMoney(250)} for geyser repairs, due in 30 days`, 'How much did we spend on fuel this month?', 'Show transactions that need an account'];
   el('main').innerHTML = `
   <div class="qa">
     <button onclick="openAssistant(true)"><span class="hi" style="background:var(--c-books)">${icon('mic')}</span>Speak an entry</button>
@@ -976,7 +1019,7 @@ function renderDashboard(){
     <button onclick="go('reports')"><span class="hi" style="background:var(--c-organize)">${icon('chart')}</span>Reports</button>
   </div>
   <div class="card">
-    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex:1">${esc(month)}</h2><span class="muted small">${esc(KINDS[c.kind]||'')}${c.vatRegistered?' · VAT registered':''}</span></div>
+    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex:1">${esc(month)}</h2><span class="muted small">${esc(KINDS[c.kind]||'')}${c.vatRegistered?' · ' + esc(taxName()) + ' registered':''}</span></div>
     <div class="grid stats ${personal?'s4':'s3'}">
       <div class="stat"><small>${personal?'Money in':'Income'}</small><b class="pos">${moneyC(r.incomeC)}</b></div>
       <div class="stat"><small>${personal?'Spending':'Expenses'}</small><b class="neg">${moneyC(r.expenseC)}</b></div>
@@ -1029,7 +1072,7 @@ function renderBank(){
       <button class="small" ${ro} onclick="bulkSet()">Set account</button>
       <button class="small danger" ${ro} onclick="bulkDelete()">Delete</button>
     </div>
-    ${rows.length ? `<div class="tablewrap"><table class="txt"><thead><tr><th><input type="checkbox" title="Select all" onclick="document.querySelectorAll('.txsel').forEach(x=>x.checked=this.checked);updBulk()"></th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th><th>VAT</th><th>Invoice</th><th></th></tr></thead><tbody>
+    ${rows.length ? `<div class="tablewrap"><table class="txt"><thead><tr><th><input type="checkbox" title="Select all" onclick="document.querySelectorAll('.txsel').forEach(x=>x.checked=this.checked);updBulk()"></th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th><th>${esc(taxName())}</th><th>Invoice</th><th></th></tr></thead><tbody>
       ${rows.map(t => `<tr>
         <td><input type="checkbox" class="txsel" value="${t.id}" onchange="updBulk()"></td>
         <td style="white-space:nowrap">${t.date}</td>
@@ -1095,7 +1138,7 @@ function exportBank(kind){
   const base = fileSafe(c.name) + '_' + fileSafe(bankName(view.bankId));
   if (kind === 'xero') download(base + '_xero.csv', toCSV([['Date','Amount','Payee','Description','Reference'], ...tx.map(t => [dmy(t.date), t.amount.toFixed(2), '', t.desc, t.account || ''])]));
   else if (kind === 'sage') download(base + '_sage.csv', toCSV([['Date','Description','Amount'], ...tx.map(t => [dmy(t.date), t.desc, t.amount.toFixed(2)])]));
-  else download(base + '_categorised.csv', toCSV([['Date','Bank account','Description','Amount','Account','Account type','VAT code','VAT amount','Amount excl VAT','Matched invoice','Note'],
+  else download(base + '_categorised.csv', toCSV([['Date','Bank account','Description','Amount (' + c.currency + ')','Account','Account type','Tax code','Tax amount','Amount excl tax','Matched invoice','Note'],
     ...tx.map(t => { const v = c.vatRegistered ? vatAmt(t.amount, t.vat) * Math.sign(t.amount) : 0; const inv = c.invoices.find(i => i.id === t.invoiceId);
       return [t.date, bankName(t.bankId), t.desc, t.amount.toFixed(2), t.account || 'Uncategorised', TYPES[acctType(t.account)] || '', t.vat, v.toFixed(2), r2(t.amount - v).toFixed(2), inv ? (inv.party + ' ' + (inv.number||'')).trim() : '', t.note || '']; })]));
 }
@@ -1154,7 +1197,7 @@ async function aiStatementFiles(files){
       const text = await askClaude([block, {type:'text', text:
 `Extract every transaction from this bank statement. Return ONLY valid JSON, no other text, in this shape:
 {"period_from":"YYYY-MM-DD","period_to":"YYYY-MM-DD","opening_balance":number,"closing_balance":number,"transactions":[{"date":"YYYY-MM-DD","description":"text","amount":number,"balance":number or null}]}
-Rules: amount is negative for money out (debits, fees, payments) and positive for money in. Keep the statement's order. Include every transaction line, including bank fees. Do not include "balance brought forward" or "opening balance" lines as transactions. Numbers without currency symbols or thousands separators. Use null when a value is not shown. Dates in this statement are day-first unless clearly otherwise.`}], 16000, 'statement');
+Rules: amount is negative for money out (debits, fees, payments) and positive for money in. Keep the statement's order. Include every transaction line, including bank fees. Do not include "balance brought forward" or "opening balance" lines as transactions. Numbers without currency symbols or thousands separators. Use null when a value is not shown. Dates in this statement are ${client().currency === 'USD' ? 'month-first' : 'day-first'} unless clearly otherwise.`}], 16000, 'statement');
       const j = parseJSON(text);
       const list = (j.transactions || []).map(t => ({date: parseDate(t.date), desc: String(t.description||'').trim(), amount: Number(t.amount), balance: t.balance==null ? null : Number(t.balance)})).filter(t => t.date && !isNaN(t.amount));
       aiStmt = {list, opening: j.opening_balance, closing: j.closing_balance, from: parseDate(j.period_from) || (list[0]||{}).date, to: parseDate(j.period_to) || (list[list.length-1]||{}).date, bankId: view.bankId, name: files[0].name};
@@ -1202,14 +1245,14 @@ function renderInvoices(){
     <div class="filters">
       <select onchange="view.invType=this.value;renderInvoices()"><option value="all">Purchases and sales</option><option value="purchase" ${view.invType==='purchase'?'selected':''}>Purchases (suppliers)</option><option value="sales" ${view.invType==='sales'?'selected':''}>Sales (customers)</option></select>
       <select onchange="view.invStatus=this.value;renderInvoices()"><option value="all">Any status</option><option value="unpaid" ${view.invStatus==='unpaid'?'selected':''}>Unpaid</option><option value="paid" ${view.invStatus==='paid'?'selected':''}>Paid</option><option value="review" ${view.invStatus==='review'?'selected':''}>Needs checking</option></select>
-      <div class="spacer"></div><span class="muted">${rows.length} shown · total ${moneyC(totC)} · VAT ${moneyC(vatC)}</span>
+      <div class="spacer"></div><span class="muted">${rows.length} shown · total ${moneyC(totC)} · ${esc(taxName())} ${moneyC(vatC)}</span>
     </div>
-    ${rows.length ? `<div class="tablewrap"><table class="invt"><thead><tr><th>Date</th><th>Type</th><th>Supplier / customer</th><th>Number</th><th>Account</th><th class="num">Total</th><th class="num">VAT</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.length ? `<div class="tablewrap"><table class="invt"><thead><tr><th>Date</th><th>Type</th><th>Supplier / customer</th><th>Number</th><th>Account</th><th class="num">Total</th><th class="num">${esc(taxName())}</th><th>Status</th><th></th></tr></thead><tbody>
     ${rows.map(i => `<tr><td style="white-space:nowrap">${esc(i.date)}</td><td>${i.type==='sales'?'Sale':'Purchase'}</td><td>${esc(i.party)}${i.description?`<div class="muted small">${esc(i.description)}</div>`:''}</td><td>${esc(i.number)}</td><td>${esc(i.account||'')}</td>
       <td class="num">${money(i.total)}</td><td class="num">${money(i.vat)}</td>
       <td>${i.needsReview?'<span class="badge b-warn">Check</span> ':''}${i.status==='paid'?'<span class="badge b-good">Paid</span>':'<span class="badge b-bad">Unpaid</span>'}${i.dueDate && i.status!=='paid' && i.dueDate < today() ? ' <span class="badge b-bad">Overdue</span>' : ''}${i.source==='voice'?' <span class="badge b-info">Voice</span>':''}</td>
       <td><button class="small" onclick="editInvoice('${i.id}')">${i.needsReview?'Review':(canEdit()?'Edit':'View')}</button></td></tr>`).join('')}
-    </tbody></table></div>` : emptyState('receipt', 'No invoices yet', 'Read supplier invoices or receipts with AI (scans from Kalamu Docs work too), add one manually, or say “Invoice Thabo 2 500 for repairs”.')}
+    </tbody></table></div>` : emptyState('receipt', 'No invoices yet', 'Read supplier invoices or receipts with AI (scans from Penwise Docs work too), add one manually, or say “Invoice Thabo 2 500 for repairs”.')}
   </div>`;
 }
 function editInvoice(id){
@@ -1223,8 +1266,8 @@ function editInvoice(id){
       <label>Invoice number<input id="iNum" value="${esc(i.number||'')}"></label>
       <label>Invoice date<input type="date" id="iDate" value="${esc(i.date||'')}"></label>
       <label>Due date<input type="date" id="iDue" value="${esc(i.dueDate||'')}"></label>
-      <label>Total incl. VAT<input id="iTotal" value="${i.total===''?'':esc(i.total)}"></label>
-      <label>VAT amount <span><input id="iVat" value="${esc(i.vat)}" style="width:110px"> <button class="small" type="button" onclick="el('iVat').value=(r2((parseAmount(el('iTotal').value)||0)*vatRate()/(100+vatRate()))).toFixed(2)">Calc ${vatRate()}%</button></span></label>
+      <label>Total incl. ${esc(taxName())}<input id="iTotal" value="${i.total===''?'':esc(i.total)}"></label>
+      <label>${esc(taxName())} amount <span><input id="iVat" value="${esc(i.vat)}" style="width:110px"> <button class="small" type="button" onclick="el('iVat').value=(r2((parseAmount(el('iTotal').value)||0)*vatRate()/(100+vatRate()))).toFixed(2)">Calc ${vatRate()}%</button></span></label>
       <label>Account<select id="iAcc">${accOptions(i.account)}</select></label>
       <label>Status<select id="iStatus"><option value="unpaid" ${i.status!=='paid'?'selected':''}>Unpaid</option><option value="paid" ${i.status==='paid'?'selected':''}>Paid</option></select></label>
     </div>
@@ -1238,7 +1281,7 @@ function saveInvoice(id){
              total:parseAmount(el('iTotal').value), vat:parseAmount(el('iVat').value) || 0, account:el('iAcc').value, status:el('iStatus').value, description:el('iDesc').value.trim()};
   if (!v.party || v.total === null || !v.date) return alert('Enter at least the supplier/customer, date and total.');
   v.total = r2(Math.abs(v.total)); v.vat = r2(Math.abs(v.vat));
-  if (cents(v.vat) > cents(v.total)) return alert('VAT cannot be more than the total.');
+  if (cents(v.vat) > cents(v.total)) return alert('Tax cannot be more than the total.');
   const dup = v.number && c.invoices.find(x => x.id !== id && x.type === v.type && String(x.number||'').toLowerCase() === v.number.toLowerCase() && String(x.party||'').toLowerCase() === v.party.toLowerCase());
   if (dup && !confirm('An invoice ' + v.number + ' from ' + v.party + ' already exists. Save anyway?')) return;
   if (id) Object.assign(c.invoices.find(x => x.id === id), v, {needsReview:false});
@@ -1249,7 +1292,7 @@ function unlinkInvoice(id){ const c = client(), i = c.invoices.find(x => x.id ==
 function deleteInvoice(id){ if (!confirm('Delete this invoice?')) return; const c = client(); const i = c.invoices.find(x => x.id === id); const t = c.txns.find(x => x.id === i.txnId); if (t) t.invoiceId = ''; c.invoices = c.invoices.filter(x => x.id !== id); save(); closeModal(); render(); }
 function exportInvoices(){
   const c = client(); if (!c.invoices.length) return toast('No invoices to export.');
-  download(fileSafe(c.name) + '_invoices.csv', toCSV([['Type','Date','Due date','Supplier/customer','Invoice number','Description','Account','Total incl VAT','VAT','Total excl VAT','Status'],
+  download(fileSafe(c.name) + '_invoices.csv', toCSV([['Type','Date','Due date','Supplier/customer','Invoice number','Description','Account','Total incl tax (' + c.currency + ')','Tax','Total excl tax','Status'],
     ...c.invoices.slice().sort((a,b) => (a.date||'') < (b.date||'') ? -1 : 1).map(i => [i.type==='sales'?'Sale':'Purchase', i.date, i.dueDate||'', i.party, i.number, i.description||'', i.account||'', Number(i.total).toFixed(2), Number(i.vat).toFixed(2), r2(i.total - i.vat).toFixed(2), i.status])]));
 }
 function readInvoicesAI(){ pickDocs(true, 'Choose invoices or receipts', aiInvoiceFiles); }
@@ -1260,9 +1303,9 @@ async function aiInvoiceFiles(files){
       try {
         const block = await fileToBlock(files[k]);
         const text = await askClaude([block, {type:'text', text:
-`This is an invoice, tax invoice, receipt or credit note for "${c.name}" in South Africa. Return ONLY valid JSON, no other text:
+`This is an invoice, tax invoice, receipt or credit note for "${c.name}" (the business works in ${c.currency}). Return ONLY valid JSON, no other text:
 {"type":"purchase" or "sales","party":"the other business's name","number":"invoice number","date":"YYYY-MM-DD","due_date":"YYYY-MM-DD or empty","total":number,"vat":number,"description":"short summary of what was bought or sold","account":"one name from the list"}
-"type" is "sales" only if ${c.name} issued the document; otherwise "purchase". "total" includes VAT. "vat" is the VAT shown, or 0 if none. Numbers without currency symbols. For a credit note, still give positive numbers and start the description with "Credit note:". Account list: ${state.accounts.map(a => a.name).join('; ')}`}], 2000, 'invoice');
+"type" is "sales" only if ${c.name} issued the document; otherwise "purchase". "total" includes tax. "vat" is the tax shown (VAT, GST or sales tax), or 0 if none. Numbers without currency symbols. For a credit note, still give positive numbers and start the description with "Credit note:". Account list: ${state.accounts.map(a => a.name).join('; ')}`}], 2000, 'invoice');
         const j = parseJSON(text);
         const acc = state.accounts.find(a => a.name === j.account) ? j.account : '';
         const jType = j.type === 'sales' ? 'sales' : 'purchase', jParty = String(j.party||'').trim().toLowerCase(), jNum = String(j.number||'').trim().toLowerCase();
@@ -1307,7 +1350,7 @@ function renderReconcile(){
       <tr><td>Statement closing balance</td><td class="num">${money(parseAmount(view.recClose))}</td></tr>
       <tr class="total"><td>Difference</td><td class="num ${r.diffC?'neg':'pos'}">${moneyC(r.diffC)}</td></tr>
     </tbody></table>
-    ${r.diffC === 0 ? '<div class="notice n-good"><b>Balanced.</b> Every rand on the statement is in the books for this period.</div>'
+    ${r.diffC === 0 ? '<div class="notice n-good"><b>Balanced.</b> Every line on the statement is in the books for this period.</div>'
       : `<div class="notice n-bad"><b>Not balanced.</b> ${r.diffC > 0 ? 'The statement has ' + moneyC(r.diffC) + ' more than the books: look for missing money in, or money out recorded too high.' : 'The books have ' + moneyC(-r.diffC) + ' more than the statement: look for missing money out (often bank fees), or duplicated money in.'}</div>`}
     <h3 style="margin-top:14px">Checks</h3>
     <ul>
@@ -1353,7 +1396,7 @@ function renderReports(){
     <div class="spacer"></div><button onclick="window.print()">Print / save PDF</button><button onclick="exportReport()">Export CSV</button></div></div>
   <div class="card">
     <h2>${esc(c.name)} — ${personal ? 'money in and out' : 'income statement'}</h2>
-    <p class="muted" style="margin-top:-6px">${view.repFrom==='0000-01-01'?'All dates':esc(view.repFrom)+' to '+esc(view.repTo)} · from bank transactions (cash basis)${c.vatRegistered?' · amounts exclude VAT':''}</p>
+    <p class="muted" style="margin-top:-6px">${view.repFrom==='0000-01-01'?'All dates':esc(view.repFrom)+' to '+esc(view.repTo)} · from bank transactions (cash basis)${c.vatRegistered?' · amounts exclude ' + esc(taxName()):''}</p>
     ${r.uncat ? `<div class="notice n-warn">${r.uncat.count} transaction(s) totalling ${moneyC(r.uncat.grossC)} have no account yet and are left out. <a href="#" onclick="view.filter='uncat';go('bank');return false">Categorise them</a> for a complete report.</div>` : ''}
     <table style="max-width:640px"><tbody>
       <tr><td colspan="2"><b>${personal?'Money in':'Income'}</b></td></tr>${r.income.map(line).join('') || '<tr><td class="muted" colspan="2">None</td></tr>'}
@@ -1364,11 +1407,11 @@ function renderReports(){
     </tbody></table>
     ${r.other.length ? `<h3 style="margin-top:16px">Other money movements (not ${personal?'spending':'profit or loss'})</h3><table style="max-width:640px"><tbody>${r.other.map(a => `<tr><td>${esc(a.name)} <span class="muted small">${esc(TYPES[a.type]||'')}</span></td><td class="num ${cls(a.grossC/100)}">${moneyC(a.grossC)}</td></tr>`).join('')}</tbody></table>` : ''}
   </div>
-  ${c.vatRegistered ? `<div class="card"><h3>VAT estimate (cash basis)</h3><table style="max-width:640px"><tbody>
-    <tr><td>VAT on money received (output)</td><td class="num">${moneyC(r.outVatC)}</td></tr>
-    <tr><td>VAT on money paid (input)</td><td class="num">${moneyC(r.inVatC)}</td></tr>
-    <tr class="total"><td>${r.netVatC >= 0 ? 'Estimated VAT payable to SARS' : 'Estimated VAT refund from SARS'}</td><td class="num">${moneyC(Math.abs(r.netVatC))}</td></tr></tbody></table>
-    <p class="muted small">Estimate from bank lines marked "Standard". A registered tax practitioner prepares and submits the VAT201.</p></div>` : ''}
+  ${c.vatRegistered ? `<div class="card"><h3>${esc(taxName())} estimate (cash basis)</h3><table style="max-width:640px"><tbody>
+    <tr><td>${esc(taxName())} on money received (output)</td><td class="num">${moneyC(r.outVatC)}</td></tr>
+    <tr><td>${esc(taxName())} on money paid (input)</td><td class="num">${moneyC(r.inVatC)}</td></tr>
+    <tr class="total"><td>${r.netVatC >= 0 ? 'Estimated ' + esc(taxName()) + ' payable' : 'Estimated ' + esc(taxName()) + ' refund'}</td><td class="num">${moneyC(Math.abs(r.netVatC))}</td></tr></tbody></table>
+    <p class="muted small">Estimate from bank lines marked "Standard". Your accountant or tax practitioner prepares and files the return.</p></div>` : ''}
   ${!personal ? `<div class="card"><h3>Unpaid invoices (today)</h3>
     <div class="grid" style="max-width:640px"><div class="stat"><small>Customers owe the business</small><b>${moneyC(r.debtorsC)}</b></div><div class="stat"><small>The business owes suppliers</small><b>${moneyC(r.creditorsC)}</b></div></div>
     ${r.unpaid.length ? `<table style="margin-top:10px"><thead><tr><th>Type</th><th>Name</th><th>Number</th><th>Date</th><th>Due</th><th class="num">Total</th></tr></thead><tbody>${r.unpaid.slice().sort((a,b)=>(a.dueDate||a.date)<(b.dueDate||b.date)?-1:1).map(i => `<tr><td>${i.type==='sales'?'Customer':'Supplier'}</td><td>${esc(i.party)}</td><td>${esc(i.number)}</td><td>${esc(i.date)}</td><td>${esc(i.dueDate||'')}${i.dueDate && i.dueDate < today() ? ' <span class="badge b-bad">Overdue</span>':''}</td><td class="num">${money(i.total)}</td></tr>`).join('')}</tbody></table>` : ''}
@@ -1378,11 +1421,11 @@ function renderReports(){
 }
 function exportReport(){
   const c = client(), r = buildReport(view.repFrom, view.repTo);
-  const rows = [['Section','Account','Amount (ZAR)'], ...r.income.map(a => ['Income', a.name, (a.netC/100).toFixed(2)]), ['Income','Total income',(r.incomeC/100).toFixed(2)],
+  const rows = [['Section','Account','Amount (' + c.currency + ')'], ...r.income.map(a => ['Income', a.name, (a.netC/100).toFixed(2)]), ['Income','Total income',(r.incomeC/100).toFixed(2)],
     ...r.expense.map(a => ['Expenses', a.name, (a.netC/100).toFixed(2)]), ['Expenses','Total expenses',(r.expenseC/100).toFixed(2)], ['Result', r.profitC>=0?'Net profit':'Net loss', (r.profitC/100).toFixed(2)],
     ...r.other.map(a => ['Other movements', a.name, (a.grossC/100).toFixed(2)])];
   if (r.uncat) rows.push(['Not included','Uncategorised', (r.uncat.grossC/100).toFixed(2)]);
-  if (c.vatRegistered) rows.push(['VAT','Output VAT',(r.outVatC/100).toFixed(2)],['VAT','Input VAT',(r.inVatC/100).toFixed(2)],['VAT','Net VAT payable (negative = refund)',(r.netVatC/100).toFixed(2)]);
+  if (c.vatRegistered){ const t = taxName(); rows.push(['Tax','Output ' + t,(r.outVatC/100).toFixed(2)],['Tax','Input ' + t,(r.inVatC/100).toFixed(2)],['Tax','Net ' + t + ' payable (negative = refund)',(r.netVatC/100).toFixed(2)]); }
   download(fileSafe(c.name) + '_report_' + view.repFrom + '_' + view.repTo + '.csv', toCSV(rows));
 }
 async function aiSummary(){
@@ -1394,8 +1437,8 @@ async function aiSummary(){
   toast('Writing summary…', true);
   try {
     view.aiSummary = (await askClaude([{type:'text', text:
-`Write a short summary for the owner of these South African ${c.kind === 'personal' ? 'household finances' : 'business finances'}, using only these figures (amounts in rand): ${JSON.stringify(data)}
-Format: 4-6 short plain-English lines covering money in, the biggest costs, the result, ${c.kind === 'personal' ? '' : 'unpaid invoices on both sides, '}and one practical point to watch. Write amounts like R 12 345. Do not invent figures. No headings, no markdown.`}], 800, 'summary')).trim();
+`Write a short summary for the owner of these ${c.kind === 'personal' ? 'household finances' : 'business finances'}, using only these figures (amounts in ${c.currency}): ${JSON.stringify(data)}
+Format: 4-6 short plain-English lines covering money in, the biggest costs, the result, ${c.kind === 'personal' ? '' : 'unpaid invoices on both sides, '}and one practical point to watch. Write amounts like ${sayMoney(12345)}. Do not invent figures. No headings, no markdown.`}], 800, 'summary')).trim();
     hideToast(); renderReports();
   } catch(e){ toast(e.message); }
 }
@@ -1408,7 +1451,7 @@ function renderDataEntry(){
   <div class="card"><h2>Data entry</h2>
     <p class="muted" style="margin-top:-6px">Turn forms, lists, scanned pages or photos into a clean table. Choose the columns, then let AI read the documents, or tap the microphone and say a row. You can edit any cell.</p>
     <label>Columns (comma separated)<input ${ro} value="${esc(d.fields)}" onchange="client().dataEntry.fields=this.value;save();renderDataEntry()"></label>
-    <label style="margin-top:10px">Extra instructions (optional)<input ${ro} value="${esc(d.instructions)}" placeholder="e.g. one row per learner; amounts in rand; skip crossed-out lines" onchange="client().dataEntry.instructions=this.value;save()"></label>
+    <label style="margin-top:10px">Extra instructions (optional)<input ${ro} value="${esc(d.instructions)}" placeholder="e.g. one row per learner; amounts as numbers; skip crossed-out lines" onchange="client().dataEntry.instructions=this.value;save()"></label>
     <div class="row" style="margin-top:12px"><button class="primary" ${ro} onclick="deExtract()">Read documents with AI</button><button ${ro} onclick="deAddRow()">Add empty row</button>
       <div class="spacer"></div><button onclick="deCopy()">Copy for Excel</button><button onclick="deExport()">Export CSV</button><button class="danger" ${ro} onclick="deClear()">Clear table</button></div>
   </div>
@@ -1450,9 +1493,9 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recog = null, listening = false, pendingActions = [];
 function openAssistant(listen){
   if (!state.cur) return;
-  const lang = pref('voiceLang', 'en-ZA');
+  const lang = pref('voiceLang', defaultVoiceLang());
   showModal(`<h2>What would you like to do?</h2>
-    <p class="muted small" style="margin-top:-6px">e.g. "I paid Engen 450 rand for fuel today" · "Invoice Thabo Plumbing 2 500 for geyser repairs due in 30 days" · "How much did we spend on fuel this month?"</p>
+    <p class="muted small" style="margin-top:-6px">e.g. “I paid Shell ${esc(sayMoney(45))} for fuel today” · “Invoice Maria Lopez ${esc(sayMoney(250))} for repairs due in 30 days” · “How much did we spend on fuel this month?”</p>
     <textarea id="cmdText" rows="3" placeholder="${SR ? 'Listening… or type here' : 'Type what you want to do'}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runCommand();}"></textarea>
     <div class="row" style="margin-top:8px">
       ${SR ? `<button id="micBtn" onclick="toggleListen()">Start speaking</button>
@@ -1466,7 +1509,7 @@ function openAssistant(listen){
 function stopListening(){ if (recog){ try { recog.onend = null; recog.abort(); } catch(e){} } recog = null; listening = false; el('mic').classList.remove('listening'); }
 function toggleListen(){
   if (listening){ if (recog) recog.stop(); return; }
-  recog = new SR(); recog.lang = pref('voiceLang', 'en-ZA'); recog.interimResults = true; recog.continuous = false;
+  recog = new SR(); recog.lang = pref('voiceLang', defaultVoiceLang()); recog.interimResults = true; recog.continuous = false;
   const base = el('cmdText').value.trim();
   recog.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; if (el('cmdText')) el('cmdText').value = (base ? base + ' ' : '') + t; };
   recog.onerror = e => { const msg = {'not-allowed':'Allow microphone access for this site to use voice.','service-not-allowed':'Allow microphone access for this site to use voice.','audio-capture':'No microphone was found. Plug one in or type instead.','network':'Voice needs an internet connection. You can type instead.'}[e.error]; if (msg) toast(msg); else if (!['no-speech','aborted'].includes(e.error)) toast('Voice did not work (' + e.error + '). You can type instead.'); };
@@ -1475,12 +1518,12 @@ function toggleListen(){
   try { recog.start(); listening = true; el('mic').classList.add('listening'); const b = el('micBtn'); if (b) b.textContent = 'Stop'; } catch(e){ listening = false; }
 }
 function commandPrompt(ctx, said){
-  return `You are the assistant inside Kalamu Books, a bookkeeping app used in South Africa (currency: rand). Turn the user's request into app actions.
+  return `You are the assistant inside Penwise Books, a bookkeeping app. This workspace's currency is ${ctx.currency}; its sales tax is ${ctx.tax_name}. Turn the user's request into app actions.
 Context: ${JSON.stringify(ctx)}
 The user said: ${JSON.stringify(said)}
 
 Return ONLY valid JSON: {"actions":[...],"say":"one short sentence to speak back"}
-Action types (use only these; amounts are plain numbers in rand):
+Action types (use only these; amounts are plain numbers in the workspace currency, whatever currency word or symbol the user says):
 {"type":"add_transaction","date":"YYYY-MM-DD","description":"who/what","amount":number (NEGATIVE for money paid out, positive for money received),"account":"exact name from accounts or empty","bank":"exact bank account name or empty"}
 {"type":"add_invoice","invoice_type":"sales" (we bill a customer) or "purchase" (a supplier bills us),"party":"name","number":"or empty","date":"YYYY-MM-DD","due_date":"YYYY-MM-DD or empty","total":number incl VAT,"vat":number or null if not stated,"description":"what for","account":"exact name or empty","status":"unpaid" or "paid"}
 {"type":"mark_paid","invoice_id":"id from unpaid_invoices"}
@@ -1495,7 +1538,7 @@ async function runCommand(){
   stopListening();
   const out = el('cmdOut'); out.innerHTML = '<p class="muted">Working it out…</p>';
   const c = client();
-  const ctx = {today: today(), weekday: new Date().toLocaleDateString('en-ZA', {weekday:'long'}), name: c.name, workspace_type: c.kind, vat_registered: c.vatRegistered, screen: state.ui.tab,
+  const ctx = {today: today(), weekday: new Date().toLocaleDateString('en-US', {weekday:'long'}), name: c.name, workspace_type: c.kind, currency: c.currency, tax_name: c.taxName, tax_rate: c.taxRate, vat_registered: c.vatRegistered, screen: state.ui.tab,
     accounts: state.accounts.map(a => a.name + ' (' + a.type + ')'), bank_accounts: c.banks.map(b => b.name),
     known_names: [...new Set(c.invoices.map(i => i.party).filter(Boolean))].slice(0, 40),
     unpaid_invoices: c.invoices.filter(i => i.status !== 'paid').slice(0, 60).map(i => ({id:i.id, type:i.type, party:i.party, number:i.number, total:i.total, date:i.date})),
@@ -1533,7 +1576,7 @@ function confirmActions(){
 }
 function speak(text){
   if (!text || pref('speak', '1') !== '1' || !window.speechSynthesis) return;
-  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/R (\d)/g, 'R$1').replace(/(\d) (\d{3})/g, '$1$2')); u.lang = pref('voiceLang', 'en-ZA'); speechSynthesis.speak(u); } catch(e){}
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/(\d)[ ,](\d{3})/g, '$1$2')); u.lang = pref('voiceLang', defaultVoiceLang()); speechSynthesis.speak(u); } catch(e){}
 }
 const findAccount = name => { if (!name) return ''; const n = String(name).toLowerCase(); const a = state.accounts.find(x => x.name.toLowerCase() === n) || state.accounts.find(x => x.name.toLowerCase().startsWith(n)); return a ? a.name : ''; };
 const findBank = name => { const c = client(); if (!name) return (c.banks.find(b => b.id === view.bankId) || c.banks[0] || {}).id; const n = String(name).toLowerCase(); const b = c.banks.find(x => x.name.toLowerCase() === n) || c.banks.find(x => x.name.toLowerCase().includes(n)); return (b || c.banks[0] || {}).id; };
@@ -1558,7 +1601,7 @@ function describeAction(a){
   const c = client();
   if (a.type === 'add_transaction') return `${a.amount < 0 ? 'Money out' : 'Money in'}: ${money(Math.abs(a.amount))} · ${a.description} · ${a.date} · ${a.account || 'no account yet'} · ${bankName(a.bankId)}`;
   if (a.type === 'add_invoice'){ const vat = a.vat != null ? a.vat : (c.vatRegistered ? r2(a.total * vatRate() / (100 + vatRate())) : 0);
-    return `${a.invoiceType === 'sales' ? 'Invoice to customer' : 'Supplier invoice from'} ${a.party}: ${money(a.total)}${vat ? ' (VAT ' + money(vat) + ')' : ''} · ${a.description || ''} · dated ${a.date}${a.dueDate ? ' · due ' + a.dueDate : ''} · ${a.status}`; }
+    return `${a.invoiceType === 'sales' ? 'Invoice to customer' : 'Supplier invoice from'} ${a.party}: ${money(a.total)}${vat ? ' (' + taxName() + ' ' + money(vat) + ')' : ''} · ${a.description || ''} · dated ${a.date}${a.dueDate ? ' · due ' + a.dueDate : ''} · ${a.status}`; }
   if (a.type === 'mark_paid'){ const i = c.invoices.find(x => x.id === a.invoiceId); return `Mark as paid: ${i.party} ${i.number || ''} ${money(i.total)}`; }
   if (a.type === 'add_rule') return `New rule: descriptions containing "${a.match}" go to ${a.account}`;
   if (a.type === 'add_data_row') return 'New data row: ' + Object.entries(a.values).map(([k,v]) => k + ': ' + v).join(' · ');
@@ -1600,10 +1643,10 @@ function answerQuestion(a){
     case 'income_on_account': { const x = r.income.find(e => e.name === a.account); return `Received for ${a.account || 'income'} ${period}: ${moneyC(x ? x.netC : r.incomeC)}.`; }
     case 'customers_owe': { const u = c.invoices.filter(i => i.type === 'sales' && i.status !== 'paid'); return `Customers owe ${moneyC(r.debtorsC)} on ${u.length} unpaid invoice(s)${u.length ? ', mostly ' + u.slice().sort((x,y) => y.total - x.total).slice(0,3).map(i => i.party).join(', ') : ''}.`; }
     case 'owed_to_suppliers': { const u = c.invoices.filter(i => i.type !== 'sales' && i.status !== 'paid'); return `You owe suppliers ${moneyC(r.creditorsC)} on ${u.length} unpaid invoice(s).`; }
-    case 'vat': return c.vatRegistered ? `Estimated VAT ${r.netVatC >= 0 ? 'payable' : 'refund'} ${period}: ${moneyC(Math.abs(r.netVatC))}.` : 'This workspace is not set as VAT registered.';
+    case 'vat': return c.vatRegistered ? `Estimated ${taxName()} ${r.netVatC >= 0 ? 'payable' : 'refund'} ${period}: ${moneyC(Math.abs(r.netVatC))}.` : `This workspace is not set as registered for ${taxName()}.`;
     case 'uncategorised': return `${c.txns.filter(t => !t.account).length} transaction(s) still need an account.`;
     case 'bank_balance': { const id = findBank(a.bank); const t = c.txns.filter(x => x.bankId === id && x.balance != null).sort(sortTx).pop(); return t ? `Last known balance of ${bankName(id)}: ${money(t.balance)} on ${t.date}.` : `No statement balance is known yet for ${bankName(id)}.`; }
-    default: return 'I can answer questions about income, spending, profit, unpaid invoices, VAT and balances.';
+    default: return 'I can answer questions about income, spending, profit, unpaid invoices, tax and balances.';
   }
 }
 
@@ -1613,8 +1656,16 @@ function renderSettings(){
   el('main').innerHTML = `
   <div class="card"><h2>Workspace: ${esc(c.name)}</h2>
     <p class="muted" style="margin-top:-6px">${esc(KINDS[c.kind])} · your role: ${ROLES[c.role]}</p>
-    <div class="row"><button ${ra} onclick="renameClient()">Rename</button>${c.kind!=='personal'?`<label class="inline"><input type="checkbox" ${ra} ${c.vatRegistered?'checked':''} onchange="client().vatRegistered=this.checked;save()"> Registered for VAT</label>`:''}
+    <div class="row"><button ${ra} onclick="renameClient()">Rename</button>${c.kind!=='personal'?`<label class="inline"><input type="checkbox" ${ra} ${c.vatRegistered?'checked':''} onchange="client().vatRegistered=this.checked;save();renderSettings()"> Registered for ${esc(taxName())}</label>`:''}
     <div class="spacer"></div>${c.role === 'owner' ? '<button class="danger" onclick="deleteWorkspace()">Delete workspace</button>' : '<button class="danger" onclick="leaveWorkspace()">Leave workspace</button>'}</div>
+  </div>
+  <div class="card"><h2>Currency and tax</h2>
+    <div class="formgrid">
+      <label>Currency<select ${ra} onchange="setCurrency(this.value)">${currencyOptions(c.currency)}</select></label>
+      <label>Tax name<input ${ra} value="${esc(c.taxName)}" maxlength="20" onchange="client().taxName=this.value.trim()||'VAT';save();render()"></label>
+      <label>Standard tax rate (%)<input ${ra} value="${esc(c.taxRate)}" inputmode="decimal" onchange="const v=parseAmount(this.value);if(v!=null&&v>=0&&v<100){client().taxRate=v;save();render()}else{toast('Enter a rate between 0 and 99.')}"></label>
+    </div>
+    <p class="muted small" style="margin:0">Amounts are shown as ${esc(money(1234.5))}. Changing the currency changes how amounts are shown and read; it does not convert existing amounts. Tax defaults are suggestions; check your country's current rate.</p>
   </div>
   <div class="card"><h2>Team</h2><div id="teamBox"><p class="muted">Loading…</p></div></div>
   <div class="card"><h2>Bank accounts</h2>
@@ -1622,7 +1673,7 @@ function renderSettings(){
     <button class="small" ${ro} style="margin-top:8px" onclick="addBank()">+ Bank account</button>
     <h3 style="margin-top:16px">Categorising rules</h3>
     <p class="muted small" style="margin-top:-6px">If a description contains the text, the transaction gets that account. The first matching rule wins.</p>
-    ${c.rules.length ? `<table><thead><tr><th>Description contains</th><th>Money</th><th>Account</th><th>VAT</th><th></th></tr></thead><tbody>${c.rules.map(r => `<tr><td>${esc(r.match)}</td><td>${r.direction==='in'?'In':r.direction==='out'?'Out':'Any'}</td><td>${esc(r.account)}</td><td>${esc(VAT[r.vat]||'')}</td><td style="text-align:right"><button class="small danger" ${ro} onclick="deleteRule('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No rules yet. Use the Rule button on any categorised bank transaction, add one here, or say "always put Engen under fuel".</p>'}
+    ${c.rules.length ? `<table><thead><tr><th>Description contains</th><th>Money</th><th>Account</th><th>${esc(taxName())}</th><th></th></tr></thead><tbody>${c.rules.map(r => `<tr><td>${esc(r.match)}</td><td>${r.direction==='in'?'In':r.direction==='out'?'Out':'Any'}</td><td>${esc(r.account)}</td><td>${esc(vatLabels()[r.vat]||'')}</td><td style="text-align:right"><button class="small danger" ${ro} onclick="deleteRule('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No rules yet. Use the Rule button on any categorised bank transaction, add one here, or say "always put Engen under fuel".</p>'}
     <div class="row" style="margin-top:8px"><input id="rMatch" ${ro} placeholder="Description contains…"><select id="rDir" ${ro}><option value="">In or out</option><option value="in">Money in</option><option value="out">Money out</option></select><select id="rAcc" ${ro}>${accOptions('')}</select><select id="rVat" ${ro}>${vatOptions(c.vatRegistered?'S':'N')}</select><button ${ro} onclick="addRule()">Add rule</button></div>
   </div>
   <div class="card"><h2>Chart of accounts</h2>${admin ? '' : '<p class="muted small">Only owners and admins can change the accounts.</p>'}
@@ -1632,7 +1683,7 @@ function renderSettings(){
   <div class="card"><h2>Voice</h2>
     <div class="row"><label class="inline"><input type="checkbox" ${pref('confirmVoice','1')==='1'?'checked':''} onchange="setPref('confirmVoice',this.checked?'1':'0')"> Ask me to confirm before voice commands change anything</label></div>
     <div class="row" style="margin-top:6px"><label class="inline"><input type="checkbox" ${pref('speak','1')==='1'?'checked':''} onchange="setPref('speak',this.checked?'1':'0')"> Speak answers out loud</label></div>
-    <label style="margin-top:10px;max-width:280px">Language I speak<select onchange="setPref('voiceLang',this.value)">${Object.entries(VOICE_LANGS).map(([k,v]) => `<option value="${k}" ${k===pref('voiceLang','en-ZA')?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label style="margin-top:10px;max-width:280px">Language I speak<select onchange="setPref('voiceLang',this.value)">${Object.entries(VOICE_LANGS).map(([k,v]) => `<option value="${k}" ${k===pref('voiceLang',defaultVoiceLang())?'selected':''}>${v}</option>`).join('')}</select></label>
     <p class="muted small">${SR ? 'Voice is available in this browser.' : 'This browser does not support voice input. Use Chrome, Edge or Safari, or type commands instead.'} These settings apply on this device.</p>
   </div>
   ${admin ? `<div class="card"><h2>AI usage this month</h2><div id="usageBox" class="muted">Loading…</div></div>` : ''}
@@ -1656,7 +1707,7 @@ async function loadTeam(){
       ${invites.map(i => `<tr><td>${esc(i.email)} <span class="badge b-warn">Invited</span></td><td>${ROLES[i.role]}</td><td style="text-align:right"><button class="small danger" onclick="cancelInvite('${i.id}')">Cancel</button></td></tr>`).join('')}
     </tbody></table>
     ${isAdmin() ? `<div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="Email address" style="min-width:240px"><select id="invRole"><option value="bookkeeper">Bookkeeper — can add and edit</option><option value="viewer">View only — reports and lists</option><option value="admin">Admin — also manages team and settings</option></select><button class="primary" onclick="invite()">Invite</button></div>
-      <p class="muted small">Then tell them to create a Kalamu account with that email at ${esc(location.origin + location.pathname)}. The workspace appears for them as soon as they sign in.</p>` : ''}`;
+      <p class="muted small">Then tell them to create a Penwise account with that email at ${esc(location.origin + location.pathname)}. The workspace appears for them as soon as they sign in.</p>` : ''}`;
   } catch(e){ box.innerHTML = `<p class="neg">Could not load the team: ${esc(e.message)}</p>`; }
 }
 async function invite(){
@@ -1677,6 +1728,13 @@ async function loadUsage(){
     if (el('usageBox')) el('usageBox').innerHTML = rows.length ? `${rows.length} AI request(s): ` + Object.entries(by).map(([k,v]) => esc(k) + ' ' + v).join(' · ') : 'No AI requests yet this month.';
   } catch(e){ box.textContent = 'Could not load usage.'; }
 }
+function setCurrency(code){
+  const c = client(); if (!code || code === c.currency) return;
+  const [n, r] = taxDefaults(code);
+  const switchTax = !c.vatRegistered || confirm(`Also change the tax to ${n} at ${r}%?`);
+  c.currency = code; if (switchTax){ c.taxName = n; c.taxRate = r; }
+  save(); render(); toast('Currency set to ' + code + '.');
+}
 function renameClient(){ const n = prompt('New name:', client().name); if (n && n.trim()){ client().name = n.trim(); save(); render(); } }
 async function deleteWorkspace(){
   const c = client(); if (prompt('Type DELETE to permanently remove ' + c.name + ' and all its data for everyone:') !== 'DELETE') return;
@@ -1696,7 +1754,7 @@ function deleteAccount(i){ const a = state.accounts[i], c = client(); const used
 function exportWorkspace(){
   const c = client();
   const data = {format:'bookdesk-workspace', version:1, exported:new Date().toISOString(), name:c.name, kind:c.kind, settings:orgSettings(c), records: Object.values(snapshot(c)).map(r => ({id:r.id, kind:r.kind, data:JSON.parse(r.data)}))};
-  download('Kalamu-Books-' + fileSafe(c.name) + '-' + today() + '.json', JSON.stringify(data, null, 1), 'application/json');
+  download('Penwise-Books-' + fileSafe(c.name) + '-' + today() + '.json', JSON.stringify(data, null, 1), 'application/json');
 }
 function importBackup(){
   pickFiles('.json,application/json', false, async files => {
@@ -1707,7 +1765,7 @@ function importBackup(){
         window._offline = data.clients;
         return showModal(`<h2>Import from the offline app</h2><p>Choose which client to copy into <b>${esc(client().name)}</b>:</p>${data.clients.map((x,i) => `<div class="row" style="margin:6px 0"><button onclick="importOfflineClient(${i})">${esc(x.name)}</button><span class="muted small">${(x.txns||[]).length} transactions · ${(x.invoices||[]).length} invoices</span></div>`).join('')}<button onclick="closeModal()">Cancel</button>`);
       }
-      throw new Error('This is not a Kalamu Books file.');
+      throw new Error('This is not a Penwise Books file.');
     } catch(e){ toast('Could not import: ' + e.message); }
   });
 }
@@ -1733,7 +1791,7 @@ function mergeIntoWorkspace(recs, from){
 }
 
 
-/* ================= Kalamu Docs integration ================= */
+/* ================= Penwise Docs integration ================= */
 function applyTheme(){
   let v = 'dark'; try { v = localStorage.getItem('pdftools-theme') || 'dark'; } catch(e){}
   const light = v === 'light' || (v === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
@@ -1746,7 +1804,7 @@ try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', app
 window.addEventListener('storage', e => { if (e.key === 'pdftools-theme') applyTheme(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-// Read-only access to Kalamu Docs' "My Files" (same site, same browser)
+// Read-only access to Penwise Docs' "My Files" (same site, same browser)
 const MYFILES = {
   _db: null,
   db(){ return this._db || (this._db = new Promise((res, rej) => { const r = indexedDB.open('pdftools-library', 1);
@@ -1763,10 +1821,10 @@ async function pickDocs(multiple, title, cb){
   _pick = {multiple, cb, sel: new Set()};
   showModal(`<h2>${esc(title)}</h2>
     <div class="row"><button class="primary" onclick="pickDevice()">From this device or camera</button><div class="spacer"></div><button onclick="closeModal()">Cancel</button></div>
-    <h3 style="margin-top:16px">From My Files <span class="muted small">(scans and PDFs from Kalamu Docs)</span></h3>
+    <h3 style="margin-top:16px">From My Files <span class="muted small">(scans and PDFs from Penwise Docs)</span></h3>
     ${files.length ? `<div class="mf-list">${files.slice(0, 200).map(m => `<button class="mf-item" data-id="${esc(m.id)}" onclick="pickToggle(this)"><span class="mf-th">${m.thumb ? `<img src="${esc(m.thumb)}" alt="">` : esc((String(m.name).split('.').pop() || '').toUpperCase())}</span><span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name)}</b><span class="muted small">${new Date(m.modified || Date.now()).toLocaleDateString()}${m.pages ? ' · ' + m.pages + ' page(s)' : ''}</span></span></button>`).join('')}</div>
       ${multiple ? '<button class="primary" id="pickUse" disabled onclick="pickUse()">Use selected</button>' : ''}`
-    : `<p class="muted">Nothing here yet. Scan a receipt or invoice in <a href="./PDFTools.html#scan">Kalamu Docs → Scan</a>; it appears here automatically.</p>`}`);
+    : `<p class="muted">Nothing here yet. Scan a receipt or invoice in <a href="./PDFTools.html#scan">Penwise Docs → Scan</a>; it appears here automatically.</p>`}`);
 }
 function pickDevice(){ const p = _pick; closeModal(); pickFiles('.pdf,image/*', p.multiple, p.cb); }
 function pickToggle(btn){
@@ -1780,7 +1838,7 @@ async function pickFinish(ids){
   const p = _pick; closeModal();
   try { const files = await Promise.all(ids.map(id => MYFILES.file(id))); p.cb(files); } catch(e){ toast(e.message); }
 }
-// A file sent from Kalamu Docs ("Add to Books")
+// A file sent from Penwise Docs ("Add to Books")
 function captureFromHash(){
   const m = location.hash.match(/^#capture=([\w-]+)/);
   if (m){ try { sessionStorage.setItem('bd.capture', m[1]); } catch(e){} history.replaceState(null, '', location.pathname + location.search); }
@@ -1811,7 +1869,7 @@ async function offerCapture(){
     <label>Workspace${orgPicker()}</label>
     <p class="muted">What kind of document is it?</p>
     <div class="grid">
-      <button class="kind" onclick="runCapture('invoice')"><b>Invoice or receipt</b><div class="muted small">Read supplier, amount and VAT, then match it to a bank payment.</div></button>
+      <button class="kind" onclick="runCapture('invoice')"><b>Invoice or receipt</b><div class="muted small">Read supplier, amount and tax, then match it to a bank payment.</div></button>
       <button class="kind" onclick="runCapture('statement')"><b>Bank statement</b><div class="muted small">Read every transaction and check the balances.</div></button>
       <button class="kind" onclick="runCapture('data')"><b>Form or list</b><div class="muted small">Turn it into rows in Data entry.</div></button>
     </div>
@@ -1832,7 +1890,7 @@ async function runCapture(kind){
 /* ================= Start ================= */
 async function start(){
   if (!/^https:\/\//.test(SUPABASE_URL)){
-    el('main').innerHTML = '<div class="card auth"><h2>Kalamu Books is not connected yet</h2><p>Set SUPABASE_URL and SUPABASE_KEY at the top of this file.</p></div>';
+    el('main').innerHTML = '<div class="card auth"><h2>Penwise Books is not connected yet</h2><p>Set SUPABASE_URL and SUPABASE_KEY at the top of this file.</p></div>';
     return;
   }
   api.loadSession();

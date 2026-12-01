@@ -1,8 +1,8 @@
 {
-  "packageId": "com.abdullahmuhy.kalamu",
+  "packageId": "com.abdullahmuhy.penwise",
   "host": "abdullahmuhy-pixel.github.io",
-  "name": "Kalamu: Docs & Books",
-  "launcherName": "Kalamu",
+  "name": "Penwise: Docs & Books",
+  "launcherName": "Penwise",
   "display": "standalone",
   "orientation": "default",
   "themeColor": "#0E1014",
