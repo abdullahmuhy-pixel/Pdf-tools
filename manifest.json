@@ -28,7 +28,36 @@
       "purpose": "any maskable"
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "./store/screenshots/phone-1.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kalamu Docs home: scanner, PDF tools and Books"
+    },
+    {
+      "src": "./store/screenshots/phone-2.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Kalamu Books overview"
+    },
+    {
+      "src": "./store/screenshots/phone-5.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Voice entries with confirmation"
+    },
+    {
+      "src": "./store/screenshots/wide-1.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Bank transactions on a laptop"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Scan document",
@@ -68,5 +97,10 @@
   ],
   "launch_handler": {
     "client_mode": "focus-existing"
-  }
+  },
+  "id": "./PDFTools.html",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ]
 }

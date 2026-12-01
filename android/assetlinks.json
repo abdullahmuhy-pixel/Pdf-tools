@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.abdullahmuhy.kalamu",
+      "sha256_cert_fingerprints": [
+        "E7:9D:C1:57:68:69:EC:E8:B9:87:6E:37:58:2C:44:39:21:60:E8:A8:C7:15:95:2B:9F:39:FD:86:9A:70:3F:C2"
+      ]
+    }
+  }
+]

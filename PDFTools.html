@@ -3585,7 +3585,7 @@ function openSettings(){
     <div class="settings-row"><div class="sr-t"><b>Download results automatically</b><span>Also save each result to your Downloads folder</span></div><label class="toggle"><input type="checkbox" id="st-auto" ${auto?'checked':''}><span class="toggle-slider"></span></label></div>
     <div class="settings-row"><div class="sr-t"><b>Install app</b><span>Add to home screen and use offline</span></div><button class="btn btn-ghost" id="st-install" style="padding:8px 14px!important">Install</button></div>
     <div class="settings-row"><div class="sr-t"><b>Clear My Files</b><span>Delete every stored document</span></div><button class="btn btn-ghost" id="st-clear" style="padding:8px 14px!important;color:var(--danger)!important">Clear</button></div>
-    <div class="settings-row"><div class="sr-t"><b>About</b><span>Kalamu: Docs and Books · open source · MIT licence</span></div></div>`);
+    <div class="settings-row"><div class="sr-t"><b>About</b><span>Kalamu: Docs and Books · open source · MIT licence · <a href="./privacy.html" style="color:var(--accent)">Privacy policy</a></span></div></div>`);
   s.querySelectorAll('#st-theme button').forEach(b=>{b.classList.toggle('on',b.dataset.v===theme);b.onclick=()=>{setTheme(b.dataset.v);s.querySelectorAll('#st-theme button').forEach(x=>x.classList.toggle('on',x===b));};});
   s.querySelector('#st-auto').onchange=e=>localStorage.setItem('pdftools-autodl',e.target.checked?'1':'0');
   s.querySelector('#st-install').onclick=()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();}else toast(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share → Add to Home Screen':'Use your browser menu → Install app');};

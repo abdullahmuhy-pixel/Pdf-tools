@@ -1,0 +1,75 @@
+{
+  "packageId": "com.abdullahmuhy.kalamu",
+  "host": "abdullahmuhy-pixel.github.io",
+  "name": "Kalamu: Docs & Books",
+  "launcherName": "Kalamu",
+  "display": "standalone",
+  "orientation": "default",
+  "themeColor": "#0E1014",
+  "themeColorDark": "#0E1014",
+  "navigationColor": "#0E1014",
+  "navigationColorDark": "#0E1014",
+  "navigationDividerColor": "#0E1014",
+  "navigationDividerColorDark": "#0E1014",
+  "backgroundColor": "#0E1014",
+  "enableNotifications": false,
+  "startUrl": "/Pdf-tools/PDFTools.html",
+  "fullScopeUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/",
+  "iconUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-512.png",
+  "maskableIconUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-512.png",
+  "webManifestUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/manifest.json",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "kalamu"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "appVersion": "1.0.0",
+  "shortcuts": [
+    {
+      "name": "Scan document",
+      "shortName": "Scan",
+      "url": "/Pdf-tools/PDFTools.html#scan",
+      "chosenIconUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-192.png"
+    },
+    {
+      "name": "My Files",
+      "shortName": "Files",
+      "url": "/Pdf-tools/PDFTools.html#files",
+      "chosenIconUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-192.png"
+    },
+    {
+      "name": "Books",
+      "shortName": "Books",
+      "url": "/Pdf-tools/books.html",
+      "chosenIconUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "minSdkVersion": 21,
+  "fingerprints": [
+    {
+      "name": "Upload key",
+      "value": "E7:9D:C1:57:68:69:EC:E8:B9:87:6E:37:58:2C:44:39:21:60:E8:A8:C7:15:95:2B:9F:39:FD:86:9A:70:3F:C2"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "fileHandlers": [
+    {
+      "actionUrl": "https://abdullahmuhy-pixel.github.io/Pdf-tools/PDFTools.html",
+      "mimeTypes": [
+        "application/pdf"
+      ]
+    }
+  ]
+}

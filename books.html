@@ -355,6 +355,7 @@ const ICONS = {
   file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
   book:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/>',
   more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>',
   spark:'<path d="M12 3l1.9 4.8L19 9.7l-4 3.4 1.2 5.2L12 15.6 7.8 18.3 9 13.1 5 9.7l5.1-1.9z"/>'
 };
 const icon = (n, st) => `<svg class="ic" viewBox="0 0 24 24"${st ? ` style="${st}"` : ''}>${ICONS[n] || ''}</svg>`;
@@ -786,6 +787,7 @@ function showAuth(mode, msg){
         ${mode === 'up' || mode === 'forgot' ? `<a href="#" onclick="showAuth('in');return false">Back to sign in</a>` : ''}
       </p>
     </div>
+    <p class="small" style="text-align:center;margin:14px 0 0"><a href="./privacy.html">Privacy policy</a> · <a href="./delete-account.html">Delete an account</a></p>
     <div class="privacy-note">Your books are kept in a secure online account, so you can use them on any device and share them with your team or bookkeeper. Kalamu Docs (your PDF tools) still works only on this device. Documents go to the AI only when you choose to read them.</div>
   </div>`;
 }
@@ -891,7 +893,9 @@ function accountSheet(){
     <button class="menu-item" onclick="closeModal();toggleTheme()">${icon('sun')}Light or dark theme</button>
     <button class="menu-item" onclick="closeModal();go('settings')">${icon('gear')}Workspace settings and team</button>
     <a class="menu-item" href="./PDFTools.html" style="text-decoration:none">${icon('file')}Kalamu Docs: PDF tools and scanner</a>
-    <button class="menu-item danger" onclick="closeModal();signOut()">${icon('logout')}Sign out</button>`);
+    <a class="menu-item" href="./privacy.html" style="text-decoration:none">${icon('file')}Privacy policy</a>
+    <button class="menu-item" onclick="closeModal();signOut()">${icon('logout')}Sign out</button>
+    <button class="menu-item danger" onclick="deleteAccountFlow()">${icon('trash')}Delete my account</button>`);
 }
 function importChooser(){
   if (!needEdit()) return;
@@ -917,6 +921,30 @@ function invMore(){
     <button class="menu-item" onclick="closeModal();exportInvoices()">${icon('table')}<span><b>Export CSV</b></span></button>`);
 }
 function updBulk(){ const n = document.querySelectorAll('.txsel:checked').length, b = el('bulkbar'); if (!b) return; b.style.display = n ? 'flex' : 'none'; el('bulkCount').textContent = n + ' selected'; }
+async function deleteAccountFlow(){
+  showModal('<h3>Delete my account</h3><p class="muted">Checking what would be deleted…</p>');
+  let p;
+  try { await flushNow(); p = await api.fn('bookdesk-delete-account', {preview:true}); }
+  catch(e){ return showModal(`<h3>Delete my account</h3><div class="notice n-bad">${esc(e.message)}</div><button onclick="closeModal()">Close</button>`); }
+  const list = a => a.length ? '<ul>' + a.map(n => `<li>${esc(n)}</li>`).join('') + '</ul>' : '<p class="muted small">None</p>';
+  showModal(`<h3>Delete my account</h3>
+    <p>This permanently deletes your Kalamu Books data. It cannot be undone, so export anything you want to keep first (Books settings → Export workspace).</p>
+    <h3 style="margin-top:14px">Workspaces that will be deleted</h3>${list(p.owned)}
+    ${p.shared_owned.length ? `<div class="notice n-warn">These are shared with other people and will be deleted for them too: ${p.shared_owned.map(esc).join(', ')}.</div>` : ''}
+    <h3 style="margin-top:14px">Workspaces you will leave</h3>${list(p.joined)}
+    <p class="muted small">${p.login_deleted ? 'Your login (email and password) will be deleted too.' : 'Your login is also used by Ace, so it is kept; only your Books data is deleted.'} Documents in Kalamu Docs are stored on your device and are not affected.</p>
+    <label style="margin-top:12px">Type DELETE to confirm<input id="delConfirm" autocomplete="off"></label>
+    <div class="row" style="margin-top:14px"><button class="primary" style="background:var(--danger);border-color:var(--danger)" onclick="deleteAccountNow()">Delete permanently</button><button onclick="closeModal()">Cancel</button></div>`);
+}
+async function deleteAccountNow(){
+  if ((el('delConfirm').value || '').trim() !== 'DELETE') return toast('Type DELETE in capitals to confirm.');
+  try {
+    const r = await api.fn('bookdesk-delete-account', {confirm:'DELETE'});
+    dirty = false; clearTimeout(saveTimer);
+    api.store(null); state.cur = null; state.orgs = []; closeModal();
+    showAuth('in', r.login_deleted ? 'Your account and Books data have been deleted.' : 'Your Books data has been deleted.');
+  } catch(e){ toast(e.message); }
+}
 function tryCommand(text){ openAssistant(false); const t = el('cmdText'); if (t){ t.value = text; t.focus(); } }
 function render(){
   if (!state.cur) return;

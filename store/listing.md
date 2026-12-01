@@ -1,0 +1,67 @@
+# Google Play store listing: Kalamu
+
+Copy each field into Play Console → **Grow users → Store presence → Main store listing**.
+
+## App name (max 30 characters, 20 used)
+```
+Kalamu: Docs & Books
+```
+
+## Short description (max 80 characters, 64 used)
+```
+Scan, edit and sign PDFs, and keep your books with AI and voice.
+```
+
+## Full description (max 4000 characters, 1952 used)
+```
+Kalamu (Swahili for “pen”) brings your documents and your books together in one app.
+
+KALAMU DOCS: YOUR DOCUMENTS, ON YOUR DEVICE
+• Document scanner: automatic edge detection, perspective correction, and clean colour or black-and-white filters
+• PDF editor: fill forms, sign, add text, images and stamps, and edit existing text
+• Letterheads and letters: design a company letterhead or upload yours, then write letters on it
+• PDF reader: fast scrolling, search, night mode, highlighter and pen
+• 38 PDF tools: merge, split, compress, rotate, OCR, convert Word and images, watermark, page numbers, redact and more
+• My Files keeps every scan and result in one place
+Your documents are processed on your device and never uploaded. Works offline.
+
+KALAMU BOOKS: BOOKKEEPING WITH AI AND VOICE
+• Bank statements: import the CSV from your bank, or let AI read a PDF or photo of the statement and check the balances
+• Invoices and receipts: snap or upload them; AI reads the supplier, amount and VAT, and matches them to bank payments
+• Just say it: “I paid Engen 450 rand for fuel today” or “Invoice Thabo 2 500 for repairs, due in 30 days”. Kalamu shows the entry for you to confirm.
+• Rules remember which account each supplier goes to
+• Reconcile to the cent, with checks for missing lines and duplicates
+• Reports: income statement, VAT estimate, unpaid invoices, and a plain-English summary
+• Exports for Xero and Sage
+• Workspaces for a household, a shop, a small business or a company, with team roles: Owner, Admin, Bookkeeper and View only
+
+BUILT FOR EVERY SCREEN
+Kalamu adapts to your phone, tablet, laptop or desktop.
+
+PRIVACY
+No ads and no tracking. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose to read them. You can export your books or delete your account at any time.
+
+Kalamu is not a tax practitioner. VAT figures are estimates to help you and your accountant.
+```
+
+## Graphics (all in this folder)
+| Play field | File | Size |
+| --- | --- | --- |
+| App icon | `icon-512.png` | 512 × 512 |
+| Feature graphic | `feature-graphic.png` | 1024 × 500 |
+| Phone screenshots (2–8) | `screenshots/phone-1.png` … `phone-6.png` | 1080 × 1920 |
+| 7-inch and 10-inch tablet screenshots | `screenshots/tablet-1.png` … `tablet-3.png` | 1600 × 2560 |
+
+Screenshots use demo data (a sample plumbing business), as is normal for store listings.
+
+## Other settings
+- **App or game:** App · **Free or paid:** Free
+- **Category:** Business (Productivity also fits)
+- **Tags:** Business, Productivity, Finance, Office
+- **Contact details:** your email (required, shown publicly on the store page). Website: `https://abdullahmuhy-pixel.github.io/Pdf-tools/`
+- **Privacy policy:** `https://abdullahmuhy-pixel.github.io/Pdf-tools/privacy.html`
+- **Ads:** No ads
+- **Target audience:** 18 and over
+- **Content rating questionnaire:** category *Utility, productivity, communication or other*; answer **No** to violence, sexual content, language, controlled substances, gambling and user-to-user communication. Users can share workspaces only with people they invite.
+- **Financial features declaration:** the app offers bookkeeping and budgeting tools. It does not move money, give loans, trade securities or crypto, or offer insurance.
+- **Government apps:** No · **News app:** No · **Health:** No
