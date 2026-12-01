@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e1014">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Bookkeeping — PDF Tools</title>
+<style>
+:root{--bg:#0e1014;--card:#171a20;--card2:#1f232b;--ink:#eef1f6;--muted:#a2aab8;--line:#2a2f39;--line2:#3a404c;--accent:#f0563a;--accent-ink:#fff;--accent-weak:rgba(240,86,58,.14);--good:#22c55e;--good-weak:rgba(34,197,94,.13);--bad:#f87171;--bad-weak:rgba(239,68,68,.14);--warn:#f59e0b;--warn-weak:rgba(245,158,11,.14);--info:#7aa7ff;--info-weak:rgba(59,130,246,.15);--edit:#2a2410;--scrim:rgba(0,0,0,.6);color-scheme:dark}
+body.light{--bg:#f4f5f8;--card:#fff;--card2:#f1f3f6;--ink:#12151b;--muted:#525b69;--line:#e2e5ea;--line2:#c9ced6;--accent-weak:rgba(240,86,58,.1);--good:#15803d;--good-weak:#e6f4ea;--bad:#c62828;--bad-weak:#fdecea;--warn:#8a5a00;--warn-weak:#fff6dd;--info:#1d4ed8;--info-weak:#e8f0fe;--edit:#fffbea;--scrim:rgba(20,25,35,.45);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 20px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px;margin-right:6px}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:2px;padding:0 14px;overflow-x:auto}
+nav button{border:0;border-radius:0;background:none!important;padding:10px 12px;font:inherit;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+main{max-width:1240px;margin:0 auto;padding:20px 20px 100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:18px;margin:0 0 12px} h3{font-size:15px;margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}
+.stat b{display:block;font-size:20px}
+.stat small{color:var(--muted)}
+button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:var(--line2)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+button.danger{color:var(--bad)}
+button.small{padding:2px 7px;font-size:12px}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{width:100%}
+label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+label.inline{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:600;background:var(--card2);position:sticky;top:0;z-index:1}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--line)}
+.neg{color:var(--bad)} .pos{color:var(--good)}
+.tablewrap{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
+td select{max-width:200px;padding:3px 5px}
+.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.b-good{background:var(--good-weak);color:var(--good)} .b-bad{background:var(--bad-weak);color:var(--bad)} .b-warn{background:var(--warn-weak);color:var(--warn)} .b-info{background:var(--info-weak);color:var(--info)}
+.muted{color:var(--muted)} .spacer{flex:1} .small{font-size:12px}
+.notice{padding:10px 12px;border-radius:8px;margin:8px 0}
+.n-good{background:var(--good-weak)} .n-bad{background:var(--bad-weak)} .n-warn{background:var(--warn-weak)} .n-info{background:var(--info-weak)}
+#modal{position:fixed;inset:0;background:var(--scrim);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:20}
+#modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:860px;width:100%;padding:20px}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:500;padding:9px 16px;border-radius:8px;display:none;z-index:30;max-width:90vw}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+td[contenteditable]{background:var(--edit);min-width:80px}
+ol.steps li{margin-bottom:4px}
+.auth{max-width:400px;margin:60px auto}
+.auth input{width:100%}
+#mic{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--accent);border:0;color:#fff;box-shadow:0 8px 22px rgba(240,86,58,.4);display:none;align-items:center;justify-content:center;z-index:15}
+#mic svg{width:28px;height:28px}
+.listening{animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}70%{box-shadow:0 0 0 14px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
+.action{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--card2)}
+.kind{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card2);text-align:left;color:var(--ink)}
+.kind.on{border-color:var(--accent);background:var(--accent-weak)}
+/* PDF Tools integration */
+.backlink{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+.backlink:hover{color:var(--ink)}
+.mf-list{max-height:52vh;overflow:auto;display:grid;gap:8px;margin:10px 0}
+.mf-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card2);text-align:left;width:100%}
+.mf-item.sel{border-color:var(--accent);background:var(--accent-weak)}
+.mf-th{width:40px;height:52px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:10px;font-weight:800;color:#64748b}
+.mf-th img{width:100%;height:100%;object-fit:cover}
+.privacy-note{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+@media (max-width:700px){main{padding:10px 10px 100px}.grid{grid-template-columns:1fr 1fr}.stat b{font-size:17px}.bar{padding:8px 10px}.formgrid{grid-template-columns:1fr}#modal{padding:10px}}
+@media print{header,.noprint,nav,button,#mic{display:none!important} body{background:#fff} .card{border:0;padding:0} main{padding:0} .tablewrap{max-height:none;border:0}}
+</style>
+</head>
+<body>
+<header id="hdr" style="display:none">
+  <div class="bar">
+    <a class="backlink" href="./PDFTools.html" title="Back to PDF Tools">&#8592; PDF Tools</a>
+    <div class="brand">Book<span>Desk</span></div>
+    <label class="inline">Workspace <select id="clientSel" onchange="switchClient(this.value)"></select></label>
+    <button class="small" onclick="newWorkspace()">+ New workspace</button>
+    <span id="roleBadge"></span>
+    <div class="spacer"></div>
+    <span id="saveState" class="muted small"></span>
+    <button class="small" onclick="toggleTheme()" title="Light or dark">&#9680;</button>
+    <span id="userBox" class="small muted"></span>
+    <button class="small" onclick="signOut()">Sign out</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<button id="mic" title="Speak or type a command" onclick="openAssistant(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" hidden>
+
+<script>
+'use strict';
+/* ================= Configuration ================= */
+const SUPABASE_URL = 'https://xovychuglovhvdapbmvu.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_L28a0SrvPDg0cnTFTaKuoA_oKRErJkM';
+
+/* ================= Core data ================= */
+const BUSINESS_ACCOUNTS = [
+  ['Sales','income'],['Other income','income'],['Interest received','income'],
+  ['Cost of sales','expense'],['Advertising & marketing','expense'],['Bank charges','expense'],['Fuel & travel','expense'],
+  ['Rent','expense'],['Salaries & wages','expense'],['Telephone & internet','expense'],['Water & electricity','expense'],
+  ['Repairs & maintenance','expense'],['Stationery & printing','expense'],['Insurance','expense'],['Accounting & legal fees','expense'],
+  ['Software & subscriptions','expense'],['Meals & entertainment','expense'],['Interest paid','expense'],['General expenses','expense'],
+  ['Equipment & assets','asset'],['Loans','liability'],['VAT paid to / refunded by SARS','liability'],['PAYE & UIF paid to SARS','liability'],
+  ['Owner contributions','equity'],['Owner drawings','equity'],['Transfer between accounts','transfer']
+];
+const PERSONAL_ACCOUNTS = [
+  ['Salary','income'],['Side income','income'],['Other income','income'],
+  ['Groceries','expense'],['Rent / bond','expense'],['Transport & fuel','expense'],['Electricity & water','expense'],['Airtime & data','expense'],
+  ['School fees','expense'],['Medical','expense'],['Insurance','expense'],['Clothing','expense'],['Eating out & entertainment','expense'],
+  ['Debt repayments','expense'],['Bank charges','expense'],['Gifts & donations','expense'],['Other spending','expense'],
+  ['Savings & investments','asset'],['Transfer between accounts','transfer']
+];
+const defaultAccounts = kind => (kind === 'personal' ? PERSONAL_ACCOUNTS : BUSINESS_ACCOUNTS).map(([name,type]) => ({name,type}));
+const KINDS = {personal:'Personal / household', business:'Small business', shop:'Shop / retail', company:'Company'};
+const ROLES = {owner:'Owner', admin:'Admin', bookkeeper:'Bookkeeper', viewer:'View only'};
+const TYPES = {income:'Income',expense:'Expense',asset:'Asset',liability:'Liability',equity:'Owner / equity',transfer:'Transfer'};
+const VAT = {S:'Standard (15%)',Z:'Zero-rated',E:'Exempt',N:'No VAT'};
+const MONTHS = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+const VOICE_LANGS = {'en-ZA':'English (South Africa)','en-NG':'English (Nigeria)','en-GB':'English (UK)','en-US':'English (US)','af-ZA':'Afrikaans','zu-ZA':'isiZulu','xh-ZA':'isiXhosa','st-ZA':'Sesotho','fr-FR':'French'};
+
+const el = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cents = n => Math.round((Number(n) || 0) * 100);
+const r2 = n => Math.round((Number(n) || 0) * 100) / 100;
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); };
+function money(n){
+  const c = cents(n), a = Math.abs(c);
+  const s = Math.floor(a/100).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ') + '.' + String(a%100).padStart(2,'0');
+  return (c < 0 ? '-' : '') + 'R ' + s;
+}
+const moneyC = c => money(c/100);
+const cls = n => cents(n) < 0 ? 'neg' : (cents(n) > 0 ? 'pos' : '');
+const pref = (k, d) => { try { const v = localStorage.getItem('bookdesk.pref.' + k); return v === null ? d : v; } catch(e){ return d; } };
+const setPref = (k, v) => { try { localStorage.setItem('bookdesk.pref.' + k, v); } catch(e){} };
+
+const state = {orgs:[], cur:null, accounts:[], ui:{tab: pref('tab','dashboard')}, loadedAt:0};
+const client = () => state.cur;
+const canEdit = () => !!state.cur && state.cur.role !== 'viewer';
+const isAdmin = () => !!state.cur && ['owner','admin'].includes(state.cur.role);
+const acctType = name => (state.accounts.find(a => a.name === name) || {}).type || '';
+const bankName = id => (client().banks.find(b => b.id === id) || {}).name || '—';
+const vatRate = () => 15;
+function vatAmt(amount, code){ return code === 'S' ? r2(Math.abs(amount) * vatRate() / (100 + vatRate())) : 0; }
+const sortTx = (a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.seq||0) - (b.seq||0);
+
+/* ================= Supabase (plain HTTPS, no SDK) ================= */
+const appUrl = () => location.origin + location.pathname;
+const api = {
+  session: null,
+  loadSession(){ try { this.session = JSON.parse(localStorage.getItem('bookdesk.session')); } catch(e){ this.session = null; } },
+  store(s){ this.session = s; try { if (s) localStorage.setItem('bookdesk.session', JSON.stringify(s)); else localStorage.removeItem('bookdesk.session'); } catch(e){} },
+  withExp(j){ return {access_token:j.access_token, refresh_token:j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now()/1000) + (j.expires_in || 3600), user:j.user}; },
+  async auth(path, body, method, token){
+    let r;
+    try { r = await fetch(SUPABASE_URL + '/auth/v1/' + path, {method: method || 'POST', headers: Object.assign({apikey:SUPABASE_KEY, 'content-type':'application/json'}, token ? {Authorization:'Bearer ' + token} : {}), body: body ? JSON.stringify(body) : undefined}); }
+    catch(e){ throw new Error('Cannot reach the server. Check your internet connection.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.msg || j.error_description || j.message || ('Sign-in error ' + r.status));
+    return j;
+  },
+  async signIn(email, password){ this.store(this.withExp(await this.auth('token?grant_type=password', {email, password}))); },
+  async signUp(email, password){ const j = await this.auth('signup?redirect_to=' + encodeURIComponent(appUrl()), {email, password}); if (j.access_token){ this.store(this.withExp(j)); return 'in'; } return 'confirm'; },
+  async recover(email){ await this.auth('recover?redirect_to=' + encodeURIComponent(appUrl()), {email}); },
+  async token(){
+    if (!this.session) throw new Error('Please sign in.');
+    if (Date.now()/1000 > (this.session.expires_at || 0) - 60){
+      try { this.store(this.withExp(await this.auth('token?grant_type=refresh_token', {refresh_token:this.session.refresh_token}))); }
+      catch(e){ this.store(null); showAuth('in', 'Your session ended. Please sign in again.'); throw e; }
+    }
+    return this.session.access_token;
+  },
+  async rest(method, path, body, prefer){
+    const h = {apikey:SUPABASE_KEY, Authorization:'Bearer ' + await this.token(), 'content-type':'application/json'};
+    if (prefer) h.Prefer = prefer;
+    let r;
+    try { r = await fetch(SUPABASE_URL + '/rest/v1/' + path, {method, headers:h, body: body === undefined ? undefined : JSON.stringify(body)}); }
+    catch(e){ throw new Error('offline'); }
+    const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch(e){}
+    if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('Server error ' + r.status));
+    return j;
+  },
+  rpc(fn, args){ return this.rest('POST', 'rpc/' + fn, args || {}); },
+  async fn(name, body){
+    let r;
+    try { r = await fetch(SUPABASE_URL + '/functions/v1/' + name, {method:'POST', headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + await this.token(), 'content-type':'application/json'}, body:JSON.stringify(body)}); }
+    catch(e){ throw new Error('Could not reach the AI service. Check your internet connection.'); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || j.message || ('AI service error ' + r.status));
+    return j;
+  }
+};
+
+/* ================= Workspace loading and cloud sync ================= */
+let synced = {}, syncedOrg = '', saveTimer = null, saving = false, dirty = false, viewerWarned = false;
+function orgSettings(c){ return {vatRegistered:!!c.vatRegistered, accounts:c.accounts, deFields:c.dataEntry.fields, deInstructions:c.dataEntry.instructions, seq:c.seq||0}; }
+function orgSettingsJSON(c){ return JSON.stringify({name:c.name, settings:orgSettings(c)}); }
+function snapshot(c){
+  const m = {};
+  const add = (kind, arr, idKey) => arr.forEach(x => {
+    const id = x[idKey || 'id']; const data = Object.assign({}, x); delete data[idKey || 'id'];
+    m[kind + ':' + id] = {kind, id, data: JSON.stringify(data)};
+  });
+  add('bank', c.banks); add('txn', c.txns); add('invoice', c.invoices); add('rule', c.rules); add('rec', c.recs); add('datarow', c.dataEntry.rows, '__id');
+  return m;
+}
+function buildOrg(org, role, recs){
+  const s = org.settings || {};
+  const c = {id:org.id, name:org.name, kind:org.kind, role, vatRegistered:!!s.vatRegistered,
+    accounts: Array.isArray(s.accounts) && s.accounts.length ? s.accounts : defaultAccounts(org.kind),
+    dataEntry:{fields: s.deFields || 'Date, Name, Description, Amount', instructions: s.deInstructions || '', rows:[]},
+    seq: s.seq || 0, banks:[], txns:[], invoices:[], rules:[], recs:[]};
+  const lists = {bank:c.banks, txn:c.txns, invoice:c.invoices, rule:c.rules, rec:c.recs};
+  for (const r of recs){
+    if (r.kind === 'datarow') c.dataEntry.rows.push(Object.assign({}, r.data, {__id:r.id}));
+    else if (lists[r.kind]) lists[r.kind].push(Object.assign({}, r.data, {id:r.id}));
+  }
+  c.dataEntry.rows.sort((a,b) => (a.__n||0) - (b.__n||0));
+  c.seq = Math.max(c.seq, ...c.txns.map(t => t.seq || 0), 0);
+  return c;
+}
+async function fetchAll(orgId){
+  let out = [], from = 0;
+  for (;;){
+    const rows = await api.rest('GET', `bd_records?org_id=eq.${orgId}&select=id,kind,data&order=id&offset=${from}&limit=1000`);
+    out = out.concat(rows || []); if (!rows || rows.length < 1000) break; from += 1000;
+  }
+  return out;
+}
+async function loadOrgs(){
+  const rows = await api.rest('GET', `bd_members?user_id=eq.${api.session.user.id}&select=role,bd_orgs(id,name,kind)`);
+  state.orgs = (rows || []).filter(r => r.bd_orgs).map(r => Object.assign({}, r.bd_orgs, {role:r.role})).sort((a,b) => a.name.localeCompare(b.name));
+}
+async function openOrg(id){
+  el('main').innerHTML = '<div class="empty">Loading workspace…</div>';
+  const meta = state.orgs.find(o => o.id === id);
+  const [org] = await api.rest('GET', `bd_orgs?id=eq.${id}&select=id,name,kind,settings`);
+  const recs = await fetchAll(id);
+  const c = buildOrg(org, meta.role, recs);
+  state.cur = c; state.accounts = c.accounts; state.loadedAt = Date.now();
+  synced = {}; const snap = snapshot(c); for (const k in snap) synced[k] = snap[k].data;
+  syncedOrg = JSON.stringify({name:org.name, settings:Object.assign({vatRegistered:false, accounts:[], deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0}, org.settings || {})});
+  if (!c.banks.length && canEdit()) c.banks.push({id:uid(), name: c.kind === 'personal' ? 'Main account' : 'Main bank account'});
+  if (!canEdit()) syncedOrg = orgSettingsJSON(c); else syncedOrg = syncedOrg === orgSettingsJSON(c) ? syncedOrg : '__changed__';
+  setPref('lastOrg', id);
+  Object.assign(view, {bankId:'', filter:'all', search:'', recBank:'', recFrom:'', recTo:'', recOpen:'', recClose:'', aiSummary:''});
+  render();
+  if (canEdit() && (syncedOrg === '__changed__' || Object.keys(snapshot(c)).length !== Object.keys(synced).length)) save();
+}
+function setStatus(t){ const s = el('saveState'); if (s) s.textContent = t; }
+function save(){
+  if (!state.cur) return;
+  dirty = true; setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 500);
+}
+async function flush(){
+  clearTimeout(saveTimer);
+  if (saving){ saveTimer = setTimeout(flush, 400); return; }
+  const c = client(); if (!c || !dirty) return;
+  if (!canEdit()){
+    dirty = false; setStatus('View only');
+    if (!viewerWarned){ viewerWarned = true; toast('You have view-only access here, so changes are not saved.'); }
+    return openOrg(c.id);
+  }
+  saving = true; dirty = false;
+  const orgId = c.id;
+  try {
+    const snap = snapshot(c), ups = [], dels = [];
+    for (const k in snap) if (synced[k] !== snap[k].data) ups.push({org_id:orgId, id:snap[k].id, kind:snap[k].kind, data:JSON.parse(snap[k].data)});
+    for (const k in synced) if (!snap[k]) dels.push(k.slice(k.indexOf(':') + 1));
+    for (let i = 0; i < ups.length; i += 500) await api.rest('POST', 'bd_records?on_conflict=org_id,id', ups.slice(i, i+500), 'resolution=merge-duplicates,return=minimal');
+    for (let i = 0; i < dels.length; i += 100) await api.rest('DELETE', `bd_records?org_id=eq.${orgId}&id=in.(${dels.slice(i, i+100).map(encodeURIComponent).join(',')})`);
+    const os = orgSettingsJSON(c);
+    if (os !== syncedOrg && isAdminOrEditorForSettings()) await api.rest('PATCH', `bd_orgs?id=eq.${orgId}`, JSON.parse(os), 'return=minimal');
+    if (client() && client().id === orgId){
+      synced = {}; for (const k in snap) synced[k] = snap[k].data;
+      syncedOrg = os;
+      const o = state.orgs.find(x => x.id === orgId); if (o && o.name !== c.name){ o.name = c.name; renderHeader(); }
+    }
+    setStatus(dirty ? 'Saving…' : 'Saved · ' + new Date().toLocaleTimeString());
+  } catch(e){
+    dirty = true;
+    setStatus(e.message === 'offline' ? 'Offline — will save when back online' : 'Not saved: ' + e.message + ' — retrying');
+    saveTimer = setTimeout(flush, 5000);
+  } finally { saving = false; }
+  if (dirty) saveTimer = setTimeout(flush, 500);
+}
+// Workspace settings (name, VAT, accounts) are changed by owners/admins; bookkeepers' setting edits stay local.
+function isAdminOrEditorForSettings(){ return isAdmin(); }
+async function flushNow(){ for (let i = 0; i < 40 && (dirty || saving); i++){ if (!saving) await flush(); else await new Promise(r => setTimeout(r, 150)); } }
+window.addEventListener('beforeunload', e => { if (dirty || saving){ e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('online', () => { if (dirty) flush(); });
+window.addEventListener('focus', () => { if (state.cur && !dirty && !saving && el('modal').style.display !== 'flex' && Date.now() - state.loadedAt > 120000) openOrg(state.cur.id).catch(() => {}); });
+
+/* ================= Parsing ================= */
+function parseDate(v, monthFirst){
+  if (v == null) return null;
+  const s = String(v).trim().replace(/^"|"$/g,'');
+  if (!s) return null;
+  const ok = (y,mo,d) => { y=+y; mo=+mo; d=+d; if (y < 100) y += 2000; if (mo<1||mo>12||d<1||d>31) return null;
+    const dt = new Date(Date.UTC(y,mo-1,d)); if (dt.getUTCMonth() !== mo-1) return null;
+    return y + '-' + String(mo).padStart(2,'0') + '-' + String(d).padStart(2,'0'); };
+  let m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))) return ok(m[1],m[2],m[3]);
+  if ((m = s.match(/^(\d{4})(\d{2})(\d{2})$/))) return ok(m[1],m[2],m[3]);
+  if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/))) return monthFirst ? ok(m[3],m[1],m[2]) : ok(m[3],m[2],m[1]);
+  if ((m = s.match(/^(\d{1,2})[\s\-]+([A-Za-z]{3})[A-Za-z]*\.?[\s\-,]+(\d{2,4})/))) { const i = MONTHS.indexOf(m[2].toLowerCase()); return i < 0 ? null : ok(m[3], i+1, m[1]); }
+  if ((m = s.match(/^([A-Za-z]{3})[A-Za-z]*\.?\s+(\d{1,2}),?\s+(\d{4})/))) { const i = MONTHS.indexOf(m[1].toLowerCase()); return i < 0 ? null : ok(m[3], i+1, m[2]); }
+  return null;
+}
+function guessMonthFirst(values){
+  let dayFirst = 0, monFirst = 0;
+  for (const v of values){ const m = String(v||'').trim().match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{2,4}/); if (!m) continue;
+    if (+m[1] > 12) dayFirst++; if (+m[2] > 12) monFirst++; }
+  return monFirst > dayFirst;
+}
+function parseAmount(v){
+  if (v == null) return null;
+  if (typeof v === 'number') return isFinite(v) ? v : null;
+  let s = String(v).trim(); if (!s) return null;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1,-1); }
+  if (/dr$/i.test(s)) { neg = !neg; s = s.replace(/dr$/i,''); } else s = s.replace(/cr$/i,'');
+  s = s.replace(/[R$£€\s ]/g,'');
+  if (/-$/.test(s)) { neg = !neg; s = s.slice(0,-1); }
+  if (s.startsWith('-')) { neg = !neg; s = s.slice(1); } else if (s.startsWith('+')) s = s.slice(1);
+  if (/^\d{1,3}(\.\d{3})+,\d{1,2}$/.test(s) || /^\d+,\d{1,2}$/.test(s)) s = s.replace(/\./g,'').replace(',','.');
+  else s = s.replace(/,/g,'');
+  if (!/^(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  const n = parseFloat(s);
+  return neg ? -n : n;
+}
+function parseCSV(text){
+  text = text.replace(/^﻿/,'');
+  const head = text.split(/\r?\n/).slice(0,8).join('\n');
+  const delim = [',',';','\t'].map(d => [d, head.split(d).length]).sort((a,b) => b[1]-a[1])[0][0];
+  const rows = []; let row = [], f = '', q = false;
+  for (let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if (q){ if (ch === '"'){ if (text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === delim){ row.push(f); f = ''; }
+    else if (ch === '\n' || ch === '\r'){ if (ch === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += ch;
+  }
+  if (f !== '' || row.length){ row.push(f); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+function guessHeader(rows){
+  for (let i = 0; i < Math.min(rows.length, 30); i++){
+    const r = rows[i].map(c => String(c).toLowerCase());
+    if (r.some(c => /date/.test(c)) && r.some(c => /amount|debit|credit|value|money|withdraw|deposit/.test(c))) return i;
+  }
+  return -1;
+}
+function guessCols(rows, h){
+  const data = rows.slice(h+1, h+60);
+  const n = Math.max(0, ...data.map(r => r.length));
+  const hdr = h >= 0 ? rows[h].map(c => String(c).toLowerCase().trim()) : [];
+  const find = re => hdr.findIndex(c => re.test(c));
+  const m = {date:find(/date/), desc:find(/desc|narr|detail|particular|payee|memo|transaction/), amount:find(/amount|value|^amt/),
+             debit:find(/debit|withdraw|money out|paid out/), credit:find(/credit|deposit|money in|paid in/), balance:find(/balance/)};
+  if (m.amount >= 0 && m.amount === m.balance) m.amount = -1;
+  if (m.date < 0) for (let c = 0; c < n; c++){ if (data.filter(r => parseDate(r[c])).length >= data.length*0.6){ m.date = c; break; } }
+  if (m.amount < 0 && m.debit < 0 && m.credit < 0){
+    const nums = [];
+    for (let c = 0; c < n; c++){ if (c === m.date || c === m.balance) continue; if (data.filter(r => parseAmount(r[c]) !== null).length >= data.length*0.6) nums.push(c); }
+    if (nums.length){ m.amount = nums[0]; if (nums.length > 1 && m.balance < 0) m.balance = nums[nums.length-1]; }
+  }
+  if (m.desc < 0 || m.desc === m.date){
+    let best = -1, bl = 0;
+    for (let c = 0; c < n; c++){ if ([m.date,m.amount,m.debit,m.credit,m.balance].includes(c)) continue;
+      const l = data.reduce((t,r) => t + String(r[c]||'').length, 0); if (l > bl){ bl = l; best = c; } }
+    m.desc = best;
+  }
+  return m;
+}
+function rowsFromMapping(rows, h, m, monthFirst){
+  const out = [];
+  for (const r of rows.slice(h+1)){
+    const date = m.date >= 0 ? parseDate(r[m.date], monthFirst) : null;
+    if (!date) continue;
+    let amt;
+    if (m.amount >= 0) amt = parseAmount(r[m.amount]);
+    else {
+      const d = m.debit >= 0 ? parseAmount(r[m.debit]) : null, c = m.credit >= 0 ? parseAmount(r[m.credit]) : null;
+      if (d === null && c === null) continue;
+      amt = Math.abs(c || 0) - Math.abs(d || 0);
+    }
+    if (amt === null || isNaN(amt)) continue;
+    const bal = m.balance >= 0 ? parseAmount(r[m.balance]) : null;
+    out.push({date, desc: m.desc >= 0 ? String(r[m.desc] || '').trim().replace(/\s+/g,' ') : '', amount: r2(amt), balance: bal === null ? null : r2(bal)});
+  }
+  return out;
+}
+
+/* ================= Bookkeeping logic ================= */
+const txKey = t => t.date + '|' + cents(t.amount) + '|' + String(t.desc||'').toLowerCase().replace(/\s+/g,' ').trim();
+function importTxns(bankId, list){
+  const c = client();
+  if (list.length > 1 && list[0].date > list[list.length-1].date) list = list.slice().reverse();
+  const have = {};
+  c.txns.filter(t => t.bankId === bankId).forEach(t => { const k = txKey(t); have[k] = (have[k]||0) + 1; });
+  let added = 0, skipped = 0;
+  for (const t of list){
+    const k = txKey(t);
+    if (have[k]){ have[k]--; skipped++; continue; }
+    c.seq = (c.seq||0) + 1;
+    c.txns.push({id:uid(), bankId, date:t.date, desc:t.desc||'', amount:r2(t.amount), balance:(t.balance==null||isNaN(t.balance))?null:r2(t.balance),
+                 account:'', vat:'N', invoiceId:'', note:'', seq:c.seq});
+    added++;
+  }
+  const ruled = applyRules();
+  save();
+  return {added, skipped, ruled};
+}
+function defaultVat(account){ return client().vatRegistered && ['income','expense','asset'].includes(acctType(account)) ? 'S' : 'N'; }
+function applyRules(){
+  const c = client(); let n = 0;
+  c.txns.forEach(t => {
+    if (t.account) return;
+    const d = String(t.desc).toLowerCase();
+    const r = c.rules.find(r => r.match && d.includes(String(r.match).toLowerCase()) && (!r.direction || (r.direction === 'in' ? t.amount > 0 : t.amount < 0)));
+    if (r){ t.account = r.account; t.vat = r.vat || defaultVat(r.account); n++; }
+  });
+  return n;
+}
+function autoMatch(){
+  const c = client(); let n = 0;
+  const used = new Set(c.invoices.map(i => i.txnId).filter(Boolean));
+  c.invoices.filter(i => i.status !== 'paid' && !i.txnId).sort((a,b) => (a.date||'') < (b.date||'') ? -1 : 1).forEach(inv => {
+    const target = inv.type === 'sales' ? cents(inv.total) : -cents(inv.total);
+    const d0 = Date.parse(inv.date || '1970-01-01');
+    const cands = c.txns.filter(t => !used.has(t.id) && !t.invoiceId && cents(t.amount) === target)
+      .map(t => ({t, diff:(Date.parse(t.date) - d0) / 864e5})).filter(x => x.diff >= -7 && x.diff <= 120)
+      .sort((a,b) => Math.abs(a.diff) - Math.abs(b.diff));
+    if (cands.length){
+      const t = cands[0].t; used.add(t.id); t.invoiceId = inv.id; inv.txnId = t.id; inv.status = 'paid';
+      if (!t.account && inv.account){ t.account = inv.account; t.vat = cents(inv.vat) > 0 ? 'S' : 'N'; }
+      n++;
+    }
+  });
+  save(); return n;
+}
+function reconCalc(bankId, from, to, opening, closing){
+  const c = client();
+  const tx = c.txns.filter(t => t.bankId === bankId && (!from || t.date >= from) && (!to || t.date <= to)).sort(sortTx);
+  const inC = tx.filter(t => t.amount > 0).reduce((s,t) => s + cents(t.amount), 0);
+  const outC = tx.filter(t => t.amount < 0).reduce((s,t) => s + cents(t.amount), 0);
+  const calcC = cents(opening) + inC + outC;
+  const diffC = cents(closing) - calcC;
+  const breaks = []; let prev = null;
+  for (const t of tx){
+    if (t.balance != null && prev && cents(prev.balance) + cents(t.amount) !== cents(t.balance))
+      breaks.push({prev, t, gapC: cents(t.balance) - cents(prev.balance) - cents(t.amount)});
+    prev = t.balance != null ? t : null;
+  }
+  const groups = {}; tx.forEach(t => { const k = txKey(t); (groups[k] = groups[k] || []).push(t); });
+  const dups = Object.values(groups).filter(g => g.length > 1);
+  const uncat = tx.filter(t => !t.account);
+  return {tx, inC, outC, calcC, diffC, breaks, dups, uncat};
+}
+function balancesFromTxns(bankId, from, to){
+  const tx = client().txns.filter(t => t.bankId === bankId && (!from || t.date >= from) && (!to || t.date <= to)).sort(sortTx);
+  const first = tx.find(t => t.balance != null), last = [...tx].reverse().find(t => t.balance != null);
+  if (!first || first !== tx[0] || last !== tx[tx.length-1]) return null;
+  return {opening: r2(first.balance - first.amount), closing: r2(last.balance)};
+}
+function buildReport(from, to){
+  const c = client();
+  const tx = c.txns.filter(t => (!from || t.date >= from) && (!to || t.date <= to));
+  const acc = {}; let outVatC = 0, inVatC = 0;
+  tx.forEach(t => {
+    const key = t.account || 'Uncategorised';
+    const type = t.account ? (acctType(t.account) || 'expense') : 'uncategorised';
+    const vS = c.vatRegistered ? Math.sign(t.amount) * cents(vatAmt(t.amount, t.vat)) : 0;
+    if (vS > 0) outVatC += vS; else inVatC -= vS;
+    const a = acc[key] = acc[key] || {name:key, type, netC:0, grossC:0, count:0};
+    a.netC += cents(t.amount) - vS; a.grossC += cents(t.amount); a.count++;
+  });
+  const list = Object.values(acc);
+  const income = list.filter(a => a.type === 'income').sort((a,b) => b.netC - a.netC);
+  const expense = list.filter(a => a.type === 'expense').map(a => Object.assign({}, a, {netC:-a.netC})).sort((a,b) => b.netC - a.netC);
+  const other = list.filter(a => !['income','expense','uncategorised'].includes(a.type));
+  const uncat = list.find(a => a.type === 'uncategorised');
+  const incomeC = income.reduce((s,a) => s + a.netC, 0), expenseC = expense.reduce((s,a) => s + a.netC, 0);
+  const unpaid = c.invoices.filter(i => i.status !== 'paid');
+  const debtorsC = unpaid.filter(i => i.type === 'sales').reduce((s,i) => s + cents(i.total), 0);
+  const creditorsC = unpaid.filter(i => i.type !== 'sales').reduce((s,i) => s + cents(i.total), 0);
+  return {count:tx.length, income, expense, other, uncat, incomeC, expenseC, profitC: incomeC - expenseC, outVatC, inVatC, netVatC: outVatC - inVatC, debtorsC, creditorsC, unpaid};
+}
+
+/* ================= AI ================= */
+async function askClaude(content, maxTokens, task){
+  const c = client(); if (!c) throw new Error('Open a workspace first.');
+  const j = await api.fn('bookdesk-ai', {org_id:c.id, content, max_tokens:maxTokens || 8000, task:task || 'general'});
+  if (j.stop_reason === 'max_tokens') throw new Error('The document was too long to read in one go. Split the PDF into smaller parts (e.g. one month each) and try again.');
+  return j.text || '';
+}
+function parseJSON(text){
+  let t = String(text).trim().replace(/^```(?:json)?\s*/i,'').replace(/```\s*$/,'');
+  const s = t.search(/[\[{]/); if (s > 0) t = t.slice(s);
+  const e = Math.max(t.lastIndexOf('}'), t.lastIndexOf(']')); if (e >= 0) t = t.slice(0, e+1);
+  return JSON.parse(t);
+}
+function fileToBlock(file){
+  return new Promise((res, rej) => {
+    if (file.size > 20 * 1024 * 1024) return rej(new Error(file.name + ' is larger than 20 MB.'));
+    const r = new FileReader();
+    r.onload = () => {
+      const data = String(r.result).split(',')[1]; const t = file.type || '';
+      if (t === 'application/pdf' || /\.pdf$/i.test(file.name)) res({type:'document', source:{type:'base64', media_type:'application/pdf', data}});
+      else if (/^image\/(jpeg|png|gif|webp)$/.test(t)) res({type:'image', source:{type:'base64', media_type:t, data}});
+      else rej(new Error(file.name + ': use a PDF, JPG, PNG or WEBP file.'));
+    };
+    r.onerror = () => rej(r.error); r.readAsDataURL(file);
+  });
+}
+const readText = file => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsText(file); });
+
+/* ================= UI helpers ================= */
+let toastTimer;
+function toast(msg, sticky){ const t = el('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastTimer); if (!sticky) toastTimer = setTimeout(() => t.style.display = 'none', 4200); }
+const hideToast = () => { el('toast').style.display = 'none'; };
+function showModal(html){ el('modalBox').innerHTML = html; el('modal').style.display = 'flex'; }
+function closeModal(){ if (typeof stopListening === 'function') stopListening(); el('modal').style.display = 'none'; el('modalBox').innerHTML = ''; }
+function pickFiles(accept, multiple, cb){
+  const f = el('fileIn'); f.accept = accept; f.multiple = !!multiple;
+  f.onchange = () => { const files = [...f.files]; f.value = ''; if (files.length) cb(files); };
+  f.click();
+}
+function download(name, text, mime){
+  const blob = new Blob([text], {type: mime || 'text/csv'}); const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const csvCell = v => { const s = String(v ?? ''); return /[",\n;\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+const toCSV = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+const dmy = d => d ? d.slice(8,10) + '/' + d.slice(5,7) + '/' + d.slice(0,4) : '';
+const fileSafe = s => String(s).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-') || 'workspace';
+function accOptions(sel, withBlank){
+  let h = withBlank !== false ? `<option value="">— choose account —</option>` : '';
+  for (const type of Object.keys(TYPES)){
+    const accs = state.accounts.filter(a => a.type === type); if (!accs.length) continue;
+    h += `<optgroup label="${esc(TYPES[type])}">` + accs.map(a => `<option ${a.name===sel?'selected':''}>${esc(a.name)}</option>`).join('') + '</optgroup>';
+  }
+  return h;
+}
+const vatOptions = sel => Object.entries(VAT).map(([k,v]) => `<option value="${k}" ${k===sel?'selected':''}>${esc(v)}</option>`).join('');
+const bankOptions = sel => client().banks.map(b => `<option value="${b.id}" ${b.id===sel?'selected':''}>${esc(b.name)}</option>`).join('');
+function monthRange(offset){ const d = new Date(); const s = new Date(Date.UTC(d.getFullYear(), d.getMonth() + offset, 1)); const e = new Date(Date.UTC(s.getUTCFullYear(), s.getUTCMonth()+1, 0)); return [s.toISOString().slice(0,10), e.toISOString().slice(0,10)]; }
+function taxYear(){ const d = new Date(); const y = d.getMonth() >= 2 ? d.getFullYear() : d.getFullYear() - 1; const ly = (y+1)%4===0 && ((y+1)%100!==0 || (y+1)%400===0); return [y + '-03-01', (y+1) + '-02-' + (ly ? '29' : '28')]; }
+function needEdit(){ if (canEdit()) return true; toast('You have view-only access to this workspace.'); return false; }
+
+/* ================= Auth screens ================= */
+function showAuth(mode, msg){
+  el('hdr').style.display = 'none'; el('mic').style.display = 'none';
+  const titles = {in:'Sign in to BookDesk', up:'Create your BookDesk account', forgot:'Reset your password', newpw:'Choose a new password'};
+  el('main').innerHTML = `<div class="auth card">
+    <div class="brand" style="font-size:22px;margin-bottom:6px">Book<span>Desk</span></div>
+    <p class="muted" style="margin-top:0">Bookkeeping with AI and voice, for individuals, shops and companies. Part of <a href="./PDFTools.html">PDF Tools</a>.</p>
+    <h2>${titles[mode]}</h2>
+    ${msg ? `<div class="notice n-info">${esc(msg)}</div>` : ''}
+    ${mode !== 'newpw' ? `<label>Email<input id="aEmail" type="email" autocomplete="email"></label>` : ''}
+    ${mode !== 'forgot' ? `<label style="margin-top:10px">${mode==='newpw'?'New password':'Password'}<input id="aPw" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" onkeydown="if(event.key==='Enter')authGo('${mode}')"></label>` : ''}
+    <div class="row" style="margin-top:14px"><button class="primary" id="authBtn" onclick="authGo('${mode}')">${{in:'Sign in',up:'Create account',forgot:'Send reset link',newpw:'Save password'}[mode]}</button></div>
+    <p class="small" style="margin-top:14px">
+      ${mode === 'in' ? `New here? <a href="#" onclick="showAuth('up');return false">Create an account</a> · <a href="#" onclick="showAuth('forgot');return false">Forgot password?</a>` : ''}
+      ${mode === 'up' || mode === 'forgot' ? `<a href="#" onclick="showAuth('in');return false">Back to sign in</a>` : ''}
+    </p>
+    <div class="privacy-note">Bookkeeping keeps your books in a secure online account so you can use them on any device and share them with your team or bookkeeper. Your PDF tools still work only on this device. Documents are sent to the AI only when you choose to read them.</div>
+    <p class="small" style="margin-top:12px"><a href="./PDFTools.html">&#8592; Back to PDF Tools</a></p></div>`;
+}
+async function authGo(mode){
+  const email = el('aEmail') ? el('aEmail').value.trim() : '', pw = el('aPw') ? el('aPw').value : '';
+  const btn = el('authBtn'); btn.disabled = true;
+  try {
+    if (mode === 'in'){ await api.signIn(email, pw); await afterLogin(); }
+    else if (mode === 'up'){
+      if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
+      const r = await api.signUp(email, pw);
+      if (r === 'in') await afterLogin(); else showAuth('in', 'Check your email and click the confirmation link, then sign in.');
+    }
+    else if (mode === 'forgot'){ await api.recover(email); showAuth('in', 'If that email has an account, a reset link is on its way.'); }
+    else if (mode === 'newpw'){
+      if (pw.length < 8) throw new Error('Use a password of at least 8 characters.');
+      await api.auth('user', {password:pw}, 'PUT', await api.token()); toast('Password saved.'); await afterLogin();
+    }
+  } catch(e){ toast(e.message); if (btn) btn.disabled = false; }
+}
+async function handleRedirect(){
+  if (!location.hash.includes('access_token=')) return null;
+  const p = new URLSearchParams(location.hash.slice(1));
+  history.replaceState(null, '', location.pathname + location.search);
+  const s = {access_token:p.get('access_token'), refresh_token:p.get('refresh_token'), expires_at:Number(p.get('expires_at')) || Math.floor(Date.now()/1000) + Number(p.get('expires_in') || 3600)};
+  try { s.user = await api.auth('user', null, 'GET', s.access_token); } catch(e){ return null; }
+  api.store(s);
+  return p.get('type');
+}
+async function signOut(){
+  await flushNow();
+  try { await api.auth('logout', {}, 'POST', api.session && api.session.access_token); } catch(e){}
+  api.store(null); state.cur = null; state.orgs = []; showAuth('in', 'You are signed out.');
+}
+async function afterLogin(){
+  el('main').innerHTML = '<div class="empty">Loading…</div>';
+  try { await api.rpc('bd_accept_invites'); } catch(e){}
+  await loadOrgs();
+  if (!state.orgs.length) return renderOnboarding();
+  const last = pref('lastOrg');
+  await openOrg(state.orgs.find(o => o.id === last) ? last : state.orgs[0].id);
+  offerCapture();
+}
+
+/* ================= Workspaces ================= */
+function kindPicker(sel){
+  return `<div class="grid">${Object.entries({personal:'Track my own money: salary, groceries, debit orders.', business:'A small business or freelancer: invoices, VAT, reports.', shop:'A shop or retailer: daily sales, stock purchases, suppliers.', company:'A company with a team: roles, approvals, many bank accounts.'}).map(([k,v]) =>
+    `<button type="button" class="kind ${k===sel?'on':''}" onclick="document.querySelectorAll('.kind').forEach(x=>x.classList.remove('on'));this.classList.add('on');el('wsKind').value='${k}';el('wsVatRow').style.display='${k==='personal'?'none':'flex'}'"><b>${KINDS[k]}</b><div class="muted small">${v}</div></button>`).join('')}</div>
+    <input type="hidden" id="wsKind" value="${sel}">`;
+}
+function renderOnboarding(){
+  el('hdr').style.display = 'none'; el('mic').style.display = 'none';
+  el('main').innerHTML = `<div class="card" style="max-width:720px;margin:40px auto">
+    <h2>Welcome to BookDesk</h2>
+    <p class="muted">Create your first workspace. You can add more later, for example one per business or client.</p>
+    <label>Name<input id="wsName" placeholder="e.g. Thabo's Plumbing or My household"></label>
+    <h3 style="margin-top:14px">What is it for?</h3>${kindPicker('business')}
+    <label class="inline" id="wsVatRow" style="margin-top:12px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
+    <div class="row" style="margin-top:14px"><button class="primary" onclick="createWorkspace()">Create workspace</button><div class="spacer"></div><button onclick="signOut()">Sign out</button></div>
+    <p class="muted small">Invited by someone? Ask them to invite the email you signed in with; their workspace appears here automatically.</p></div>`;
+}
+function newWorkspace(){
+  showModal(`<h2>New workspace</h2>
+    <label>Name<input id="wsName" placeholder="Business or person's name"></label>
+    <h3 style="margin-top:14px">What is it for?</h3>${kindPicker('business')}
+    <label class="inline" id="wsVatRow" style="margin-top:12px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
+    <div class="row" style="margin-top:14px"><button class="primary" onclick="createWorkspace()">Create</button><button onclick="closeModal()">Cancel</button></div>`);
+}
+async function createWorkspace(){
+  const name = el('wsName').value.trim(), kind = el('wsKind').value, vat = kind !== 'personal' && el('wsVat').checked;
+  if (!name) return toast('Enter a name.');
+  try {
+    await flushNow();
+    const id = await api.rpc('bd_create_org', {p_name:name, p_kind:kind, p_settings:{vatRegistered:vat, accounts:defaultAccounts(kind), deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0}});
+    await loadOrgs(); closeModal(); state.ui.tab = 'dashboard'; await openOrg(id); toast('Workspace created: ' + name); offerCapture();
+  } catch(e){ toast('Could not create workspace: ' + e.message); }
+}
+async function switchClient(id){ await flushNow(); try { await openOrg(id); } catch(e){ toast(e.message); } }
+
+/* ================= Navigation ================= */
+const TABS = [['dashboard','Dashboard'],['bank','Bank transactions'],['invoices','Invoices'],['reconcile','Reconcile'],['reports','Reports'],['dataentry','Data entry'],['settings','Settings']];
+const view = {bankId:'', filter:'all', search:'', invType:'all', invStatus:'all', recBank:'', recFrom:'', recTo:'', recOpen:'', recClose:'', repFrom:'', repTo:'', aiSummary:''};
+function go(tab){ state.ui.tab = tab; setPref('tab', tab); render(); window.scrollTo(0,0); }
+function renderHeader(){
+  el('hdr').style.display = ''; el('mic').style.display = 'flex';
+  el('clientSel').innerHTML = state.orgs.map(o => `<option value="${o.id}" ${state.cur && o.id===state.cur.id?'selected':''}>${esc(o.name)}</option>`).join('');
+  el('roleBadge').innerHTML = state.cur ? `<span class="badge ${state.cur.role==='viewer'?'b-warn':'b-info'}">${ROLES[state.cur.role]}</span> <span class="badge b-info">${esc(KINDS[state.cur.kind]||'')}</span>` : '';
+  el('userBox').textContent = api.session && api.session.user ? api.session.user.email : '';
+  el('nav').innerHTML = TABS.map(([k,v]) => `<button class="${state.ui.tab===k?'on':''}" onclick="go('${k}')">${v}</button>`).join('');
+}
+function render(){
+  if (!state.cur) return;
+  renderHeader();
+  const fn = {dashboard:renderDashboard, bank:renderBank, invoices:renderInvoices, reconcile:renderReconcile, reports:renderReports, dataentry:renderDataEntry, settings:renderSettings}[state.ui.tab] || renderDashboard;
+  fn();
+}
+
+/* ================= Dashboard ================= */
+function renderDashboard(){
+  const c = client();
+  const uncat = c.txns.filter(t => !t.account).length, review = c.invoices.filter(i => i.needsReview).length;
+  const lastRec = c.recs.slice().sort((a,b) => (a.to||'') < (b.to||'') ? 1 : -1)[0];
+  const steps = [];
+  if (!c.txns.length) steps.push(`Import a bank statement — <a href="#" onclick="go('bank');return false">Bank transactions</a>, or tap the microphone and say what you spent`);
+  if (uncat) steps.push(`${uncat} transaction(s) need an account — <a href="#" onclick="view.filter='uncat';go('bank');return false">categorise them</a>`);
+  if (review) steps.push(`${review} AI-read invoice(s) need checking — <a href="#" onclick="view.invStatus='review';go('invoices');return false">review them</a>`);
+  if (c.txns.length && (!lastRec || cents(lastRec.diff) !== 0)) steps.push(`Reconcile to the bank statement — <a href="#" onclick="go('reconcile');return false">Reconcile</a>`);
+  if (c.txns.length && !uncat) steps.push(`See this month's report — <a href="#" onclick="go('reports');return false">Reports</a>`);
+  const [mf, mt] = monthRange(0); const r = buildReport(mf, mt);
+  el('main').innerHTML = `
+  <div class="card"><h2>${esc(c.name)}</h2>
+    <div class="grid">
+      <div class="stat"><small>${c.kind==='personal'?'Money in this month':'Income this month'}</small><b class="pos">${moneyC(r.incomeC)}</b></div>
+      <div class="stat"><small>${c.kind==='personal'?'Spending this month':'Expenses this month'}</small><b class="neg">${moneyC(r.expenseC)}</b></div>
+      <div class="stat"><small>${c.kind==='personal'?'Left over':'Profit this month'}</small><b class="${r.profitC<0?'neg':''}">${moneyC(r.profitC)}</b></div>
+      <div class="stat"><small>Need an account</small><b class="${uncat?'neg':''}">${uncat}</b></div>
+      ${c.kind!=='personal' ? `<div class="stat"><small>Customers owe</small><b>${moneyC(r.debtorsC)}</b></div><div class="stat"><small>Owed to suppliers</small><b>${moneyC(r.creditorsC)}</b></div>` : ''}
+    </div>
+    <h3 style="margin-top:16px">Next steps</h3>
+    ${steps.length ? '<ol class="steps">' + steps.map(s => `<li>${s}</li>`).join('') + '</ol>' : '<p class="pos">All caught up.</p>'}
+  </div>
+  <div class="card"><h3>Talk to BookDesk</h3>
+    <p class="muted" style="margin-top:-4px">Tap the microphone (bottom right) and speak, or type. For example:</p>
+    <ul class="muted"><li>"I paid Engen 450 rand for fuel today"</li><li>"Invoice Thabo Plumbing 2 500 for geyser repairs, due in 30 days"</li><li>"Sold goods for 1 200 cash this morning"</li><li>"How much did we spend on fuel this month?"</li><li>"Mark the Makro invoice as paid"</li><li>"Show transactions that need an account"</li></ul>
+  </div>
+  ${state.orgs.length > 1 ? `<div class="card"><h3>Your workspaces</h3><table><thead><tr><th>Workspace</th><th>Type</th><th>Your role</th><th></th></tr></thead><tbody>
+    ${state.orgs.map(o => `<tr><td>${esc(o.name)}</td><td>${esc(KINDS[o.kind]||'')}</td><td>${ROLES[o.role]}</td><td>${o.id===c.id?'<span class="badge b-info">Open</span>':`<button class="small" onclick="switchClient('${o.id}')">Open</button>`}</td></tr>`).join('')}
+  </tbody></table></div>` : ''}`;
+}
+
+/* ================= Bank ================= */
+function renderBank(){
+  const c = client();
+  if (!c.banks.length) c.banks.push({id:uid(), name:'Main bank account'});
+  if (!c.banks.find(b => b.id === view.bankId)) view.bankId = c.banks[0].id;
+  const prevScroll = document.querySelector('.tablewrap') ? document.querySelector('.tablewrap').scrollTop : 0;
+  const all = c.txns.filter(t => t.bankId === view.bankId).sort(sortTx);
+  const months = [...new Set(all.map(t => t.date.slice(0,7)))].sort().reverse();
+  const q = view.search.toLowerCase();
+  const rows = all.filter(t => (view.filter === 'all' || (view.filter === 'uncat' ? !t.account : t.date.startsWith(view.filter))) && (!q || t.desc.toLowerCase().includes(q) || (t.account||'').toLowerCase().includes(q)));
+  const uncat = all.filter(t => !t.account).length;
+  const inv = id => c.invoices.find(i => i.id === id);
+  const ro = !canEdit() ? 'disabled' : '';
+  el('main').innerHTML = `
+  <div class="card">
+    <div class="row"><h2 style="margin:0">Bank transactions</h2><div class="spacer"></div>
+      <label class="inline">Account <select onchange="view.bankId=this.value;renderBank()">${bankOptions(view.bankId)}</select></label>
+      <button class="small" ${ro} onclick="addBank()">+ Bank account</button></div>
+    <div class="row" style="margin-top:12px">
+      <button class="primary" ${ro} onclick="importCSV()">Import CSV</button>
+      <button ${ro} onclick="importAIStatement()">Read PDF / photo statement with AI</button>
+      <button ${ro} onclick="addTxnManual()">Add transaction</button>
+      <button ${ro} onclick="runRules()">Apply rules</button>
+      <button ${ro} onclick="runMatch()">Match invoices</button>
+      <div class="spacer"></div>
+      <button onclick="exportBank('xero')">Export for Xero</button>
+      <button onclick="exportBank('sage')">Export for Sage</button>
+      <button onclick="exportBank('full')">Export categorised CSV</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <select onchange="view.filter=this.value;renderBank()">
+        <option value="all">All (${all.length})</option><option value="uncat" ${view.filter==='uncat'?'selected':''}>Needs an account (${uncat})</option>
+        ${months.map(m => `<option value="${m}" ${view.filter===m?'selected':''}>${m}</option>`).join('')}
+      </select>
+      <input type="search" placeholder="Search description or account" value="${esc(view.search)}" oninput="view.search=this.value;clearTimeout(window._st);window._st=setTimeout(()=>{renderBank();const s=document.querySelector('input[type=search]');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length);}},300)" style="min-width:220px">
+      <div class="spacer"></div>
+      <span class="muted small">Selected:</span>
+      <select id="bulkAcc">${accOptions('')}</select>
+      <button class="small" ${ro} onclick="bulkSet()">Set account</button>
+      <button class="small danger" ${ro} onclick="bulkDelete()">Delete</button>
+    </div>
+    ${rows.length ? `<div class="tablewrap"><table><thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('.txsel').forEach(x=>x.checked=this.checked)"></th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th><th>VAT</th><th>Invoice</th><th></th></tr></thead><tbody>
+      ${rows.map(t => `<tr>
+        <td><input type="checkbox" class="txsel" value="${t.id}"></td>
+        <td style="white-space:nowrap">${t.date}</td>
+        <td>${esc(t.desc)}${t.note?`<div class="muted small">${esc(t.note)}</div>`:''}</td>
+        <td class="num ${cls(t.amount)}">${money(t.amount)}</td>
+        <td class="num muted">${t.balance==null?'':money(t.balance)}</td>
+        <td><select ${ro} onchange="setTxAcc('${t.id}',this.value)" style="${t.account?'':'border-color:var(--bad)'}">${accOptions(t.account)}</select></td>
+        <td><select ${ro} onchange="setTxVat('${t.id}',this.value)">${vatOptions(t.vat)}</select></td>
+        <td>${t.invoiceId && inv(t.invoiceId) ? `<span class="badge b-good">${esc(inv(t.invoiceId).number || inv(t.invoiceId).party)}</span>` : ''}</td>
+        <td style="white-space:nowrap"><button class="small" ${ro} title="Remember this account for similar transactions" onclick="makeRule('${t.id}')">Rule</button> <button class="small" ${ro} onclick="editTxn('${t.id}')">Edit</button></td>
+      </tr>`).join('')}</tbody></table></div>`
+      : `<div class="empty">No transactions here yet. Import a CSV from the bank, read a PDF statement with AI, or tap the microphone and say what you spent.</div>`}
+  </div>`;
+  const w = document.querySelector('.tablewrap'); if (w) w.scrollTop = prevScroll;
+}
+function addBank(){ if (!needEdit()) return; const n = prompt('Name of the bank account (e.g. FNB Business Cheque):'); if (!n || !n.trim()) return; const b = {id:uid(), name:n.trim()}; client().banks.push(b); view.bankId = b.id; save(); render(); }
+function setTxAcc(id, val){ const t = client().txns.find(x => x.id === id); if (!t) return; t.account = val; t.vat = val ? (t.vat !== 'N' ? t.vat : defaultVat(val)) : 'N'; save(); renderBank(); }
+function setTxVat(id, val){ const t = client().txns.find(x => x.id === id); if (!t) return; t.vat = val; save(); }
+function runRules(){ const n = applyRules(); save(); renderBank(); toast(n ? n + ' transaction(s) categorised by your rules.' : 'No uncategorised transactions matched a rule.'); }
+function runMatch(){ const n = autoMatch(); render(); toast(n ? n + ' invoice(s) matched to bank payments.' : 'No new matches found (amounts must match exactly).'); }
+function selectedIds(){ return [...document.querySelectorAll('.txsel:checked')].map(x => x.value); }
+function bulkSet(){ const ids = selectedIds(), acc = el('bulkAcc').value; if (!ids.length) return toast('Tick some transactions first.'); if (!acc) return toast('Choose an account to apply.');
+  client().txns.forEach(t => { if (ids.includes(t.id)){ t.account = acc; t.vat = defaultVat(acc); } }); save(); renderBank(); toast(ids.length + ' transaction(s) updated.'); }
+function bulkDelete(){ const ids = selectedIds(); if (!ids.length) return toast('Tick some transactions first.'); if (!confirm('Delete ' + ids.length + ' transaction(s)?')) return;
+  const c = client(); c.txns = c.txns.filter(t => !ids.includes(t.id)); c.invoices.forEach(i => { if (ids.includes(i.txnId)){ i.txnId = ''; i.status = 'unpaid'; } }); save(); renderBank(); }
+function makeRule(id){
+  const c = client(), t = c.txns.find(x => x.id === id); if (!t) return;
+  if (!t.account) return toast('Choose an account for this transaction first, then click Rule.');
+  const words = t.desc.replace(/[^A-Za-z&\s]/g,' ').trim().split(/\s+/).filter(w => w.length > 2).slice(0,2).join(' ');
+  const match = prompt('Transactions whose description contains this text will go to "' + t.account + '":', words || t.desc); if (!match || !match.trim()) return;
+  c.rules.push({id:uid(), match:match.trim(), account:t.account, vat:t.vat, direction: t.amount > 0 ? 'in' : 'out'});
+  const n = applyRules(); save(); renderBank(); toast('Rule saved. ' + n + ' more transaction(s) categorised.');
+}
+function txnForm(t){
+  return `<div class="formgrid">
+    <label>Date<input type="date" id="fDate" value="${esc(t.date||today())}"></label>
+    <label>Amount (negative = money out)<input id="fAmt" value="${t.amount==null?'':t.amount}"></label>
+    <label>Bank account<select id="fBank">${bankOptions(t.bankId||view.bankId)}</select></label>
+  </div>
+  <label>Description<input id="fDesc" value="${esc(t.desc||'')}"></label>
+  <label style="margin-top:10px">Note (optional)<input id="fNote" value="${esc(t.note||'')}"></label>`;
+}
+function addTxnManual(){
+  if (!view.bankId) view.bankId = client().banks[0].id;
+  showModal(`<h2>Add transaction</h2>${txnForm({})}<div class="row" style="margin-top:14px"><button class="primary" onclick="saveTxn('')">Save</button><button onclick="closeModal()">Cancel</button></div>`);
+}
+function editTxn(id){
+  const t = client().txns.find(x => x.id === id); if (!t) return;
+  showModal(`<h2>Edit transaction</h2>${txnForm(t)}<div class="row" style="margin-top:14px"><button class="primary" onclick="saveTxn('${id}')">Save</button><button onclick="closeModal()">Cancel</button><div class="spacer"></div><button class="danger" onclick="deleteTxn('${id}')">Delete</button></div>`);
+}
+function saveTxn(id){
+  const date = el('fDate').value, amt = parseAmount(el('fAmt').value), desc = el('fDesc').value.trim();
+  if (!date || amt === null) return alert('Enter a date and an amount.');
+  const c = client();
+  if (id){ const t = c.txns.find(x => x.id === id); Object.assign(t, {date, amount:r2(amt), desc, note:el('fNote').value.trim(), bankId:el('fBank').value}); }
+  else { c.seq++; c.txns.push({id:uid(), bankId:el('fBank').value, date, desc, amount:r2(amt), balance:null, account:'', vat:'N', invoiceId:'', note:el('fNote').value.trim(), seq:c.seq}); applyRules(); }
+  save(); closeModal(); render();
+}
+function deleteTxn(id){ if (!confirm('Delete this transaction?')) return; const c = client(); c.txns = c.txns.filter(t => t.id !== id); c.invoices.forEach(i => { if (i.txnId === id){ i.txnId = ''; i.status = 'unpaid'; } }); save(); closeModal(); render(); }
+function exportBank(kind){
+  const c = client(); const tx = c.txns.filter(t => t.bankId === view.bankId).sort(sortTx);
+  if (!tx.length) return toast('No transactions to export for this account.');
+  const base = fileSafe(c.name) + '_' + fileSafe(bankName(view.bankId));
+  if (kind === 'xero') download(base + '_xero.csv', toCSV([['Date','Amount','Payee','Description','Reference'], ...tx.map(t => [dmy(t.date), t.amount.toFixed(2), '', t.desc, t.account || ''])]));
+  else if (kind === 'sage') download(base + '_sage.csv', toCSV([['Date','Description','Amount'], ...tx.map(t => [dmy(t.date), t.desc, t.amount.toFixed(2)])]));
+  else download(base + '_categorised.csv', toCSV([['Date','Bank account','Description','Amount','Account','Account type','VAT code','VAT amount','Amount excl VAT','Matched invoice','Note'],
+    ...tx.map(t => { const v = c.vatRegistered ? vatAmt(t.amount, t.vat) * Math.sign(t.amount) : 0; const inv = c.invoices.find(i => i.id === t.invoiceId);
+      return [t.date, bankName(t.bankId), t.desc, t.amount.toFixed(2), t.account || 'Uncategorised', TYPES[acctType(t.account)] || '', t.vat, v.toFixed(2), r2(t.amount - v).toFixed(2), inv ? (inv.party + ' ' + (inv.number||'')).trim() : '', t.note || '']; })]));
+}
+
+/* ---- CSV import wizard ---- */
+let imp = null;
+function importCSV(){
+  pickFiles('.csv,.txt,text/csv', false, async files => {
+    try {
+      const rows = parseCSV(await readText(files[0]));
+      if (rows.length < 2) return toast('That file has no rows.');
+      const h = guessHeader(rows), m = guessCols(rows, h);
+      imp = {rows, h, m, monthFirst: guessMonthFirst(rows.slice(h+1, h+200).map(r => r[m.date])), bankId: view.bankId, name: files[0].name};
+      renderImport();
+    } catch(e){ toast('Could not read that file: ' + e.message); }
+  });
+}
+function renderImport(){
+  const {rows, h, m} = imp;
+  const n = Math.max(...rows.slice(Math.max(h,0), h+40).map(r => r.length));
+  const names = Array.from({length:n}, (_,i) => h >= 0 && String(rows[h][i]||'').trim() ? String(rows[h][i]).trim() : 'Column ' + (i+1));
+  const colSel = f => `<select onchange="imp.m.${f}=+this.value;renderImport()"><option value="-1">— none —</option>${names.map((nm,i) => `<option value="${i}" ${m[f]===i?'selected':''}>${esc(nm)}</option>`).join('')}</select>`;
+  const parsed = rowsFromMapping(rows, h, m, imp.monthFirst);
+  const totalC = parsed.reduce((s,t) => s + cents(t.amount), 0);
+  showModal(`<h2>Import ${esc(imp.name)}</h2>
+    <div class="formgrid">
+      <label>Into bank account<select onchange="imp.bankId=this.value">${bankOptions(imp.bankId)}</select></label>
+      <label>Header row<select onchange="imp.h=+this.value;imp.m=guessCols(imp.rows,imp.h);renderImport()"><option value="-1">No header row</option>${rows.slice(0,30).map((r,i) => `<option value="${i}" ${i===h?'selected':''}>Row ${i+1}: ${esc(r.join(' | ').slice(0,60))}</option>`).join('')}</select></label>
+      <label>Date order<select onchange="imp.monthFirst=this.value==='1';renderImport()"><option value="0" ${!imp.monthFirst?'selected':''}>Day first (31/01/2026)</option><option value="1" ${imp.monthFirst?'selected':''}>Month first (01/31/2026)</option></select></label>
+    </div>
+    <div class="formgrid">
+      <label>Date column${colSel('date')}</label><label>Description column${colSel('desc')}</label>
+      <label>Amount column (+in / −out)${colSel('amount')}</label><label>Balance column${colSel('balance')}</label>
+      <label>Or: money out (debit) column${colSel('debit')}</label><label>and money in (credit) column${colSel('credit')}</label>
+    </div>
+    ${m.amount >= 0 && (m.debit >= 0 || m.credit >= 0) ? '<p class="notice n-info small">The amount column is used; set it to "none" to use separate debit and credit columns.</p>' : ''}
+    <p><b>${parsed.length}</b> transactions found · net movement <b>${moneyC(totalC)}</b></p>
+    <div class="tablewrap" style="max-height:260px"><table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>
+      ${parsed.slice(0,12).map(t => `<tr><td>${t.date}</td><td>${esc(t.desc)}</td><td class="num ${cls(t.amount)}">${money(t.amount)}</td><td class="num">${t.balance==null?'':money(t.balance)}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Nothing recognised yet — check the column choices above.</td></tr>'}
+    </tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="primary" ${parsed.length?'':'disabled'} onclick="doImport()">Import ${parsed.length} transactions</button><button onclick="closeModal()">Cancel</button></div>`);
+}
+function doImport(){
+  const parsed = rowsFromMapping(imp.rows, imp.h, imp.m, imp.monthFirst);
+  const res = importTxns(imp.bankId, parsed); view.bankId = imp.bankId; closeModal(); render();
+  toast(`Imported ${res.added}. Skipped ${res.skipped} already in BookDesk. ${res.ruled} categorised by rules.`);
+}
+
+/* ---- AI statement ---- */
+let aiStmt = null;
+function importAIStatement(){ pickDocs(false, 'Choose a bank statement (PDF or photo)', aiStatementFiles); }
+async function aiStatementFiles(files){
+    toast('Reading ' + files[0].name + ' with AI… this can take a minute.', true);
+    try {
+      const block = await fileToBlock(files[0]);
+      const text = await askClaude([block, {type:'text', text:
+`Extract every transaction from this bank statement. Return ONLY valid JSON, no other text, in this shape:
+{"period_from":"YYYY-MM-DD","period_to":"YYYY-MM-DD","opening_balance":number,"closing_balance":number,"transactions":[{"date":"YYYY-MM-DD","description":"text","amount":number,"balance":number or null}]}
+Rules: amount is negative for money out (debits, fees, payments) and positive for money in. Keep the statement's order. Include every transaction line, including bank fees. Do not include "balance brought forward" or "opening balance" lines as transactions. Numbers without currency symbols or thousands separators. Use null when a value is not shown. Dates in this statement are day-first unless clearly otherwise.`}], 16000, 'statement');
+      const j = parseJSON(text);
+      const list = (j.transactions || []).map(t => ({date: parseDate(t.date), desc: String(t.description||'').trim(), amount: Number(t.amount), balance: t.balance==null ? null : Number(t.balance)})).filter(t => t.date && !isNaN(t.amount));
+      aiStmt = {list, opening: j.opening_balance, closing: j.closing_balance, from: parseDate(j.period_from) || (list[0]||{}).date, to: parseDate(j.period_to) || (list[list.length-1]||{}).date, bankId: view.bankId, name: files[0].name};
+      hideToast(); renderAIStmt();
+    } catch(e){ toast(e.message); }
+}
+function renderAIStmt(){
+  const s = aiStmt, sumC = s.list.reduce((t,x) => t + cents(x.amount), 0);
+  const hasBal = s.opening != null && s.closing != null && !isNaN(s.opening) && !isNaN(s.closing);
+  const diffC = hasBal ? cents(s.closing) - (cents(s.opening) + sumC) : null;
+  showModal(`<h2>AI read ${esc(s.name)}</h2>
+    <p>${s.list.length} transactions · ${s.from||'?'} to ${s.to||'?'}</p>
+    ${hasBal ? (diffC === 0 ? `<div class="notice n-good">Check passed: opening ${money(s.opening)} + transactions ${moneyC(sumC)} = closing ${money(s.closing)}.</div>`
+      : `<div class="notice n-bad">Check failed: opening ${money(s.opening)} + transactions ${moneyC(sumC)} = ${moneyC(cents(s.opening)+sumC)}, but the statement closes at ${money(s.closing)} (difference ${moneyC(diffC)}). Import, then compare with the statement in Reconcile and fix the lines that differ.</div>`)
+      : '<div class="notice n-warn">The opening or closing balance could not be read. Check the totals in Reconcile after importing.</div>'}
+    <label>Into bank account<select onchange="aiStmt.bankId=this.value">${bankOptions(s.bankId)}</select></label>
+    <div class="tablewrap" style="max-height:300px;margin-top:10px"><table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>
+    ${s.list.map(t => `<tr><td>${t.date}</td><td>${esc(t.desc)}</td><td class="num ${cls(t.amount)}">${money(t.amount)}</td><td class="num">${t.balance==null?'':money(t.balance)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="row" style="margin-top:14px"><button class="primary" ${s.list.length?'':'disabled'} onclick="doAIImport()">Import ${s.list.length} transactions</button><button onclick="closeModal()">Cancel</button></div>`);
+}
+function doAIImport(){
+  const s = aiStmt; const res = importTxns(s.bankId, s.list);
+  if (s.opening != null && s.closing != null){ view.recBank = s.bankId; view.recFrom = s.from || ''; view.recTo = s.to || ''; view.recOpen = s.opening; view.recClose = s.closing; }
+  view.bankId = s.bankId; closeModal(); render();
+  toast(`Imported ${res.added}. Skipped ${res.skipped} already in BookDesk. ${res.ruled} categorised by rules. Statement balances are filled in on Reconcile.`);
+}
+
+/* ================= Invoices ================= */
+function renderInvoices(){
+  const c = client(), ro = !canEdit() ? 'disabled' : '';
+  const rows = c.invoices.filter(i => (view.invType === 'all' || i.type === view.invType) &&
+      (view.invStatus === 'all' || (view.invStatus === 'review' ? i.needsReview : i.status === view.invStatus)))
+    .sort((a,b) => (a.date||'') < (b.date||'') ? 1 : -1);
+  const totC = rows.reduce((s,i) => s + cents(i.total), 0), vatC = rows.reduce((s,i) => s + cents(i.vat), 0);
+  el('main').innerHTML = `
+  <div class="card"><div class="row"><h2 style="margin:0">Invoices and receipts</h2><div class="spacer"></div>
+    <button class="primary" ${ro} onclick="readInvoicesAI()">Read invoices with AI (PDF / photos)</button>
+    <button ${ro} onclick="editInvoice('')">Add manually</button>
+    <button ${ro} onclick="runMatch()">Match to bank payments</button>
+    <button onclick="exportInvoices()">Export CSV</button></div>
+    <p class="muted small" style="margin:8px 0 0">On a phone, "Read invoices" lets you take a photo of the receipt. Select many files at once; each is saved as "Check" for your review.</p></div>
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <select onchange="view.invType=this.value;renderInvoices()"><option value="all">Purchases and sales</option><option value="purchase" ${view.invType==='purchase'?'selected':''}>Purchases (suppliers)</option><option value="sales" ${view.invType==='sales'?'selected':''}>Sales (customers)</option></select>
+      <select onchange="view.invStatus=this.value;renderInvoices()"><option value="all">Any status</option><option value="unpaid" ${view.invStatus==='unpaid'?'selected':''}>Unpaid</option><option value="paid" ${view.invStatus==='paid'?'selected':''}>Paid</option><option value="review" ${view.invStatus==='review'?'selected':''}>Needs checking</option></select>
+      <div class="spacer"></div><span class="muted">${rows.length} shown · total ${moneyC(totC)} · VAT ${moneyC(vatC)}</span>
+    </div>
+    ${rows.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Supplier / customer</th><th>Number</th><th>Account</th><th class="num">Total</th><th class="num">VAT</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.map(i => `<tr><td style="white-space:nowrap">${esc(i.date)}</td><td>${i.type==='sales'?'Sale':'Purchase'}</td><td>${esc(i.party)}${i.description?`<div class="muted small">${esc(i.description)}</div>`:''}</td><td>${esc(i.number)}</td><td>${esc(i.account||'')}</td>
+      <td class="num">${money(i.total)}</td><td class="num">${money(i.vat)}</td>
+      <td>${i.needsReview?'<span class="badge b-warn">Check</span> ':''}${i.status==='paid'?'<span class="badge b-good">Paid</span>':'<span class="badge b-bad">Unpaid</span>'}${i.dueDate && i.status!=='paid' && i.dueDate < today() ? ' <span class="badge b-bad">Overdue</span>' : ''}${i.source==='voice'?' <span class="badge b-info">Voice</span>':''}</td>
+      <td><button class="small" onclick="editInvoice('${i.id}')">${i.needsReview?'Review':(canEdit()?'Edit':'View')}</button></td></tr>`).join('')}
+    </tbody></table></div>` : `<div class="empty">No invoices yet. Read supplier invoices or receipts with AI, add one manually, or say "Invoice [customer] [amount] for [work]".</div>`}
+  </div>`;
+}
+function editInvoice(id){
+  const c = client(); const i = id ? c.invoices.find(x => x.id === id) : {type:'purchase', date:today(), status:'unpaid', vat:0, total:'', account:''};
+  const linked = i.txnId ? c.txns.find(t => t.id === i.txnId) : null;
+  showModal(`<h2>${id ? (i.needsReview ? 'Check AI-read invoice' : 'Invoice') : 'Add invoice'}</h2>
+    ${i.needsReview ? '<div class="notice n-warn">Compare every field with the document before saving.</div>' : ''}
+    <div class="formgrid">
+      <label>Type<select id="iType"><option value="purchase" ${i.type!=='sales'?'selected':''}>Purchase (from a supplier)</option><option value="sales" ${i.type==='sales'?'selected':''}>Sale (to a customer)</option></select></label>
+      <label>Supplier / customer<input id="iParty" value="${esc(i.party||'')}"></label>
+      <label>Invoice number<input id="iNum" value="${esc(i.number||'')}"></label>
+      <label>Invoice date<input type="date" id="iDate" value="${esc(i.date||'')}"></label>
+      <label>Due date<input type="date" id="iDue" value="${esc(i.dueDate||'')}"></label>
+      <label>Total incl. VAT<input id="iTotal" value="${i.total===''?'':esc(i.total)}"></label>
+      <label>VAT amount <span><input id="iVat" value="${esc(i.vat)}" style="width:110px"> <button class="small" type="button" onclick="el('iVat').value=(r2((parseAmount(el('iTotal').value)||0)*vatRate()/(100+vatRate()))).toFixed(2)">Calc ${vatRate()}%</button></span></label>
+      <label>Account<select id="iAcc">${accOptions(i.account)}</select></label>
+      <label>Status<select id="iStatus"><option value="unpaid" ${i.status!=='paid'?'selected':''}>Unpaid</option><option value="paid" ${i.status==='paid'?'selected':''}>Paid</option></select></label>
+    </div>
+    <label>Description<input id="iDesc" value="${esc(i.description||'')}"></label>
+    ${linked ? `<p class="small">Matched to bank payment: ${linked.date} · ${esc(linked.desc)} · ${money(linked.amount)} ${canEdit()?`<button class="small" onclick="unlinkInvoice('${id}')">Unmatch</button>`:''}</p>` : ''}
+    <div class="row" style="margin-top:14px">${canEdit()?`<button class="primary" onclick="saveInvoice('${id}')">Save</button>`:''}<button onclick="closeModal()">${canEdit()?'Cancel':'Close'}</button><div class="spacer"></div>${id && canEdit()?`<button class="danger" onclick="deleteInvoice('${id}')">Delete</button>`:''}</div>`);
+}
+function saveInvoice(id){
+  const c = client();
+  const v = {type:el('iType').value, party:el('iParty').value.trim(), number:el('iNum').value.trim(), date:el('iDate').value, dueDate:el('iDue').value,
+             total:parseAmount(el('iTotal').value), vat:parseAmount(el('iVat').value) || 0, account:el('iAcc').value, status:el('iStatus').value, description:el('iDesc').value.trim()};
+  if (!v.party || v.total === null || !v.date) return alert('Enter at least the supplier/customer, date and total.');
+  v.total = r2(Math.abs(v.total)); v.vat = r2(Math.abs(v.vat));
+  if (cents(v.vat) > cents(v.total)) return alert('VAT cannot be more than the total.');
+  const dup = v.number && c.invoices.find(x => x.id !== id && x.type === v.type && String(x.number||'').toLowerCase() === v.number.toLowerCase() && String(x.party||'').toLowerCase() === v.party.toLowerCase());
+  if (dup && !confirm('An invoice ' + v.number + ' from ' + v.party + ' already exists. Save anyway?')) return;
+  if (id) Object.assign(c.invoices.find(x => x.id === id), v, {needsReview:false});
+  else c.invoices.push(Object.assign({id:uid(), txnId:'', needsReview:false}, v));
+  save(); closeModal(); render();
+}
+function unlinkInvoice(id){ const c = client(), i = c.invoices.find(x => x.id === id); const t = c.txns.find(x => x.id === i.txnId); if (t) t.invoiceId = ''; i.txnId = ''; i.status = 'unpaid'; save(); editInvoice(id); }
+function deleteInvoice(id){ if (!confirm('Delete this invoice?')) return; const c = client(); const i = c.invoices.find(x => x.id === id); const t = c.txns.find(x => x.id === i.txnId); if (t) t.invoiceId = ''; c.invoices = c.invoices.filter(x => x.id !== id); save(); closeModal(); render(); }
+function exportInvoices(){
+  const c = client(); if (!c.invoices.length) return toast('No invoices to export.');
+  download(fileSafe(c.name) + '_invoices.csv', toCSV([['Type','Date','Due date','Supplier/customer','Invoice number','Description','Account','Total incl VAT','VAT','Total excl VAT','Status'],
+    ...c.invoices.slice().sort((a,b) => (a.date||'') < (b.date||'') ? -1 : 1).map(i => [i.type==='sales'?'Sale':'Purchase', i.date, i.dueDate||'', i.party, i.number, i.description||'', i.account||'', Number(i.total).toFixed(2), Number(i.vat).toFixed(2), r2(i.total - i.vat).toFixed(2), i.status])]));
+}
+function readInvoicesAI(){ pickDocs(true, 'Choose invoices or receipts', aiInvoiceFiles); }
+async function aiInvoiceFiles(files){
+    const c = client(); let ok = 0, failed = [], dups = [];
+    for (let k = 0; k < files.length; k++){
+      toast(`Reading ${k+1} of ${files.length}: ${files[k].name}…`, true);
+      try {
+        const block = await fileToBlock(files[k]);
+        const text = await askClaude([block, {type:'text', text:
+`This is an invoice, tax invoice, receipt or credit note for "${c.name}" in South Africa. Return ONLY valid JSON, no other text:
+{"type":"purchase" or "sales","party":"the other business's name","number":"invoice number","date":"YYYY-MM-DD","due_date":"YYYY-MM-DD or empty","total":number,"vat":number,"description":"short summary of what was bought or sold","account":"one name from the list"}
+"type" is "sales" only if ${c.name} issued the document; otherwise "purchase". "total" includes VAT. "vat" is the VAT shown, or 0 if none. Numbers without currency symbols. For a credit note, still give positive numbers and start the description with "Credit note:". Account list: ${state.accounts.map(a => a.name).join('; ')}`}], 2000, 'invoice');
+        const j = parseJSON(text);
+        const acc = state.accounts.find(a => a.name === j.account) ? j.account : '';
+        const jType = j.type === 'sales' ? 'sales' : 'purchase', jParty = String(j.party||'').trim().toLowerCase(), jNum = String(j.number||'').trim().toLowerCase();
+        if (jNum && c.invoices.some(x => x.type === jType && String(x.number||'').toLowerCase() === jNum && String(x.party||'').toLowerCase() === jParty)){ dups.push(files[k].name + ' (' + (j.party || '') + ' ' + j.number + ')'); continue; }
+        c.invoices.push({id:uid(), type: j.type === 'sales' ? 'sales' : 'purchase', party: String(j.party||'').trim() || files[k].name, number: String(j.number||'').trim(),
+          date: parseDate(j.date) || today(), dueDate: parseDate(j.due_date) || '', total: r2(Math.abs(Number(j.total)||0)), vat: r2(Math.abs(Number(j.vat)||0)),
+          description: String(j.description||'').trim(), account: acc, status:'unpaid', txnId:'', needsReview:true, sourceFile: files[k].name});
+        ok++; save();
+      } catch(e){ failed.push(files[k].name + ' (' + e.message + ')'); if (/sign in|reach the AI|not set up|used its/i.test(e.message)) break; }
+    }
+    const matched = ok ? autoMatch() : 0;
+    view.invStatus = 'review'; render();
+    if (failed.length || dups.length) showModal(`<h2>${ok} invoice(s) read</h2>${dups.length ? `<p>Already in your books, so skipped:</p><ul>${dups.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}${failed.length ? `<p>These could not be read:</p><ul>${failed.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}<button onclick="closeModal()">OK</button>`);
+    else toast(`${ok} invoice(s) read${matched ? ', ' + matched + ' matched to bank payments' : ''}. Review each one marked "Check".`);
+}
+
+/* ================= Reconcile ================= */
+function renderReconcile(){
+  const c = client();
+  if (!c.banks.find(b => b.id === view.recBank)) view.recBank = (c.banks[0] || {}).id;
+  const hasNums = view.recOpen !== '' && view.recClose !== '' && parseAmount(view.recOpen) !== null && parseAmount(view.recClose) !== null;
+  const r = hasNums ? reconCalc(view.recBank, view.recFrom, view.recTo, parseAmount(view.recOpen), parseAmount(view.recClose)) : null;
+  const recs = c.recs.filter(x => x.bankId === view.recBank).sort((a,b) => (a.to||'') < (b.to||'') ? 1 : -1);
+  el('main').innerHTML = `
+  <div class="card"><h2>Reconcile to the bank statement</h2>
+    <p class="muted" style="margin-top:-6px">Type the balances exactly as printed on the statement. The books are right only when the difference is R 0.00.</p>
+    <div class="formgrid">
+      <label>Bank account<select onchange="view.recBank=this.value;renderReconcile()">${bankOptions(view.recBank)}</select></label>
+      <label>Statement from<input type="date" value="${esc(view.recFrom)}" onchange="view.recFrom=this.value;renderReconcile()"></label>
+      <label>Statement to<input type="date" value="${esc(view.recTo)}" onchange="view.recTo=this.value;renderReconcile()"></label>
+      <label>Opening balance<input value="${esc(view.recOpen)}" onchange="view.recOpen=this.value;renderReconcile()" placeholder="e.g. 12 500.00"></label>
+      <label>Closing balance<input value="${esc(view.recClose)}" onchange="view.recClose=this.value;renderReconcile()" placeholder="e.g. 9 874.35"></label>
+    </div>
+    <div class="row"><button onclick="fillBalances()">Fill balances from imported statement lines</button></div>
+  </div>
+  ${r ? `<div class="card">
+    <table style="max-width:520px"><tbody>
+      <tr><td>Opening balance</td><td class="num">${money(parseAmount(view.recOpen))}</td></tr>
+      <tr><td>+ Money in (${r.tx.filter(t=>t.amount>0).length})</td><td class="num pos">${moneyC(r.inC)}</td></tr>
+      <tr><td>− Money out (${r.tx.filter(t=>t.amount<0).length})</td><td class="num neg">${moneyC(r.outC)}</td></tr>
+      <tr class="total"><td>Calculated closing balance</td><td class="num">${moneyC(r.calcC)}</td></tr>
+      <tr><td>Statement closing balance</td><td class="num">${money(parseAmount(view.recClose))}</td></tr>
+      <tr class="total"><td>Difference</td><td class="num ${r.diffC?'neg':'pos'}">${moneyC(r.diffC)}</td></tr>
+    </tbody></table>
+    ${r.diffC === 0 ? '<div class="notice n-good"><b>Balanced.</b> Every rand on the statement is in the books for this period.</div>'
+      : `<div class="notice n-bad"><b>Not balanced.</b> ${r.diffC > 0 ? 'The statement has ' + moneyC(r.diffC) + ' more than the books: look for missing money in, or money out recorded too high.' : 'The books have ' + moneyC(-r.diffC) + ' more than the statement: look for missing money out (often bank fees), or duplicated money in.'}</div>`}
+    <h3 style="margin-top:14px">Checks</h3>
+    <ul>
+      <li>${r.breaks.length ? `<b class="neg">${r.breaks.length} gap(s) in the running balance</b> — a line is probably missing or wrong between these transactions (or same-day lines are in a different order):<ul>${r.breaks.slice(0,15).map(b => `<li>${b.prev.date} ${esc(b.prev.desc)} → ${b.t.date} ${esc(b.t.desc)}: gap ${moneyC(b.gapC)}</li>`).join('')}</ul>` : '<span class="pos">Running balance has no gaps</span> (where the statement shows balances).'}</li>
+      <li>${r.dups.length ? `<b class="neg">${r.dups.length} possible duplicate(s)</b> — same date, amount and description:<ul>${r.dups.slice(0,15).map(g => `<li>${g[0].date} ${esc(g[0].desc)} ${money(g[0].amount)} × ${g.length}</li>`).join('')}</ul>` : '<span class="pos">No duplicates found.</span>'}</li>
+      <li>${r.uncat.length ? `<b class="neg">${r.uncat.length} transaction(s) without an account</b> — <a href="#" onclick="view.bankId='${view.recBank}';view.filter='uncat';go('bank');return false">categorise</a>` : '<span class="pos">Every transaction has an account.</span>'}</li>
+    </ul>
+    <div class="row"><button class="primary" ${canEdit()?'':'disabled'} onclick="saveRec()">Save this reconciliation</button></div>
+  </div>` : ''}
+  <div class="card"><h3>Saved reconciliations — ${esc(bankName(view.recBank))}</h3>
+    ${recs.length ? `<table><thead><tr><th>Period</th><th class="num">Opening</th><th class="num">Closing</th><th class="num">Difference</th><th>Saved</th><th></th></tr></thead><tbody>
+    ${recs.map(x => `<tr><td>${x.from||'start'} to ${x.to||'end'}</td><td class="num">${money(x.opening)}</td><td class="num">${money(x.closing)}</td><td class="num">${cents(x.diff)===0?'<span class="badge b-good">R 0.00</span>':'<span class="badge b-bad">'+money(x.diff)+'</span>'}</td><td>${esc(x.saved)}${x.by?' · '+esc(x.by):''}</td><td>${canEdit()?`<button class="small danger" onclick="deleteRec('${x.id}')">Remove</button>`:''}</td></tr>`).join('')}
+    </tbody></table>` : '<p class="muted">None yet.</p>'}
+  </div>`;
+}
+function fillBalances(){
+  const b = balancesFromTxns(view.recBank, view.recFrom, view.recTo);
+  if (!b) return toast('The imported lines have no running balance for this period. Type the balances from the statement.');
+  view.recOpen = b.opening.toFixed(2); view.recClose = b.closing.toFixed(2); renderReconcile();
+}
+function saveRec(){
+  const r = reconCalc(view.recBank, view.recFrom, view.recTo, parseAmount(view.recOpen), parseAmount(view.recClose));
+  client().recs.push({id:uid(), bankId:view.recBank, from:view.recFrom, to:view.recTo, opening:r2(parseAmount(view.recOpen)), closing:r2(parseAmount(view.recClose)), diff:r.diffC/100, saved:today(), by:(api.session.user||{}).email||''});
+  save(); renderReconcile(); toast('Reconciliation saved.');
+}
+function deleteRec(id){ const c = client(); c.recs = c.recs.filter(x => x.id !== id); save(); renderReconcile(); }
+
+/* ================= Reports ================= */
+function renderReports(){
+  const c = client();
+  if (!view.repFrom && !view.repTo){ [view.repFrom, view.repTo] = monthRange(0); }
+  const r = buildReport(view.repFrom, view.repTo);
+  const personal = c.kind === 'personal';
+  const line = a => `<tr><td>${esc(a.name)} <span class="muted small">(${a.count})</span></td><td class="num">${moneyC(a.netC)}</td></tr>`;
+  el('main').innerHTML = `
+  <div class="card noprint"><div class="row">
+    <label>From<input type="date" value="${esc(view.repFrom)}" onchange="view.repFrom=this.value;renderReports()"></label>
+    <label>To<input type="date" value="${esc(view.repTo)}" onchange="view.repTo=this.value;renderReports()"></label>
+    <button onclick="[view.repFrom,view.repTo]=monthRange(0);renderReports()">This month</button>
+    <button onclick="[view.repFrom,view.repTo]=monthRange(-1);renderReports()">Last month</button>
+    <button onclick="[view.repFrom,view.repTo]=taxYear();renderReports()">This tax year</button>
+    <button onclick="[view.repFrom,view.repTo]=['0000-01-01','9999-12-31'];renderReports()">All</button>
+    <div class="spacer"></div><button onclick="window.print()">Print / save PDF</button><button onclick="exportReport()">Export CSV</button></div></div>
+  <div class="card">
+    <h2>${esc(c.name)} — ${personal ? 'money in and out' : 'income statement'}</h2>
+    <p class="muted" style="margin-top:-6px">${view.repFrom==='0000-01-01'?'All dates':esc(view.repFrom)+' to '+esc(view.repTo)} · from bank transactions (cash basis)${c.vatRegistered?' · amounts exclude VAT':''}</p>
+    ${r.uncat ? `<div class="notice n-warn">${r.uncat.count} transaction(s) totalling ${moneyC(r.uncat.grossC)} have no account yet and are left out. <a href="#" onclick="view.filter='uncat';go('bank');return false">Categorise them</a> for a complete report.</div>` : ''}
+    <table style="max-width:640px"><tbody>
+      <tr><td colspan="2"><b>${personal?'Money in':'Income'}</b></td></tr>${r.income.map(line).join('') || '<tr><td class="muted" colspan="2">None</td></tr>'}
+      <tr class="total"><td>Total ${personal?'money in':'income'}</td><td class="num">${moneyC(r.incomeC)}</td></tr>
+      <tr><td colspan="2" style="padding-top:14px"><b>${personal?'Spending':'Expenses'}</b></td></tr>${r.expense.map(line).join('') || '<tr><td class="muted" colspan="2">None</td></tr>'}
+      <tr class="total"><td>Total ${personal?'spending':'expenses'}</td><td class="num">${moneyC(r.expenseC)}</td></tr>
+      <tr class="total"><td>${personal ? 'Left over' : (r.profitC >= 0 ? 'Net profit' : 'Net loss')}</td><td class="num ${r.profitC<0?'neg':'pos'}">${moneyC(r.profitC)}</td></tr>
+    </tbody></table>
+    ${r.other.length ? `<h3 style="margin-top:16px">Other money movements (not ${personal?'spending':'profit or loss'})</h3><table style="max-width:640px"><tbody>${r.other.map(a => `<tr><td>${esc(a.name)} <span class="muted small">${esc(TYPES[a.type]||'')}</span></td><td class="num ${cls(a.grossC/100)}">${moneyC(a.grossC)}</td></tr>`).join('')}</tbody></table>` : ''}
+  </div>
+  ${c.vatRegistered ? `<div class="card"><h3>VAT estimate (cash basis)</h3><table style="max-width:640px"><tbody>
+    <tr><td>VAT on money received (output)</td><td class="num">${moneyC(r.outVatC)}</td></tr>
+    <tr><td>VAT on money paid (input)</td><td class="num">${moneyC(r.inVatC)}</td></tr>
+    <tr class="total"><td>${r.netVatC >= 0 ? 'Estimated VAT payable to SARS' : 'Estimated VAT refund from SARS'}</td><td class="num">${moneyC(Math.abs(r.netVatC))}</td></tr></tbody></table>
+    <p class="muted small">Estimate from bank lines marked "Standard". A registered tax practitioner prepares and submits the VAT201.</p></div>` : ''}
+  ${!personal ? `<div class="card"><h3>Unpaid invoices (today)</h3>
+    <div class="grid" style="max-width:640px"><div class="stat"><small>Customers owe the business</small><b>${moneyC(r.debtorsC)}</b></div><div class="stat"><small>The business owes suppliers</small><b>${moneyC(r.creditorsC)}</b></div></div>
+    ${r.unpaid.length ? `<table style="margin-top:10px"><thead><tr><th>Type</th><th>Name</th><th>Number</th><th>Date</th><th>Due</th><th class="num">Total</th></tr></thead><tbody>${r.unpaid.slice().sort((a,b)=>(a.dueDate||a.date)<(b.dueDate||b.date)?-1:1).map(i => `<tr><td>${i.type==='sales'?'Customer':'Supplier'}</td><td>${esc(i.party)}</td><td>${esc(i.number)}</td><td>${esc(i.date)}</td><td>${esc(i.dueDate||'')}${i.dueDate && i.dueDate < today() ? ' <span class="badge b-bad">Overdue</span>':''}</td><td class="num">${money(i.total)}</td></tr>`).join('')}</tbody></table>` : ''}
+  </div>` : ''}
+  <div class="card"><div class="row"><h3 style="margin:0">Plain-English summary</h3><div class="spacer"></div><button class="noprint" onclick="aiSummary()">Write with AI</button><button class="noprint" onclick="navigator.clipboard.writeText(el('sumText').value).then(()=>toast('Copied.'))">Copy</button></div>
+    <textarea id="sumText" rows="7" style="margin-top:10px" oninput="view.aiSummary=this.value" placeholder="A short summary to send to the owner. Click 'Write with AI' or type your own.">${esc(view.aiSummary)}</textarea></div>`;
+}
+function exportReport(){
+  const c = client(), r = buildReport(view.repFrom, view.repTo);
+  const rows = [['Section','Account','Amount (ZAR)'], ...r.income.map(a => ['Income', a.name, (a.netC/100).toFixed(2)]), ['Income','Total income',(r.incomeC/100).toFixed(2)],
+    ...r.expense.map(a => ['Expenses', a.name, (a.netC/100).toFixed(2)]), ['Expenses','Total expenses',(r.expenseC/100).toFixed(2)], ['Result', r.profitC>=0?'Net profit':'Net loss', (r.profitC/100).toFixed(2)],
+    ...r.other.map(a => ['Other movements', a.name, (a.grossC/100).toFixed(2)])];
+  if (r.uncat) rows.push(['Not included','Uncategorised', (r.uncat.grossC/100).toFixed(2)]);
+  if (c.vatRegistered) rows.push(['VAT','Output VAT',(r.outVatC/100).toFixed(2)],['VAT','Input VAT',(r.inVatC/100).toFixed(2)],['VAT','Net VAT payable (negative = refund)',(r.netVatC/100).toFixed(2)]);
+  download(fileSafe(c.name) + '_report_' + view.repFrom + '_' + view.repTo + '.csv', toCSV(rows));
+}
+async function aiSummary(){
+  const c = client(), r = buildReport(view.repFrom, view.repTo);
+  const data = {name:c.name, type:KINDS[c.kind], period_from:view.repFrom, period_to:view.repTo, vat_registered:c.vatRegistered,
+    money_in:r.income.map(a => ({account:a.name, amount:a.netC/100})), money_out:r.expense.map(a => ({account:a.name, amount:a.netC/100})),
+    total_in:r.incomeC/100, total_out:r.expenseC/100, result:r.profitC/100, uncategorised_total:r.uncat ? r.uncat.grossC/100 : 0,
+    vat_payable_estimate: c.vatRegistered ? r.netVatC/100 : null, customers_owe:r.debtorsC/100, owed_to_suppliers:r.creditorsC/100};
+  toast('Writing summary…', true);
+  try {
+    view.aiSummary = (await askClaude([{type:'text', text:
+`Write a short summary for the owner of these South African ${c.kind === 'personal' ? 'household finances' : 'business finances'}, using only these figures (amounts in rand): ${JSON.stringify(data)}
+Format: 4-6 short plain-English lines covering money in, the biggest costs, the result, ${c.kind === 'personal' ? '' : 'unpaid invoices on both sides, '}and one practical point to watch. Write amounts like R 12 345. Do not invent figures. No headings, no markdown.`}], 800, 'summary')).trim();
+    hideToast(); renderReports();
+  } catch(e){ toast(e.message); }
+}
+
+/* ================= Data entry ================= */
+function deFields(){ return client().dataEntry.fields.split(',').map(s => s.trim()).filter(Boolean); }
+function renderDataEntry(){
+  const d = client().dataEntry, f = deFields(), ro = !canEdit() ? 'disabled' : '';
+  el('main').innerHTML = `
+  <div class="card"><h2>Data entry</h2>
+    <p class="muted" style="margin-top:-6px">Turn forms, lists, scanned pages or photos into a clean table. Choose the columns, then let AI read the documents, or tap the microphone and say a row. You can edit any cell.</p>
+    <label>Columns (comma separated)<input ${ro} value="${esc(d.fields)}" onchange="client().dataEntry.fields=this.value;save();renderDataEntry()"></label>
+    <label style="margin-top:10px">Extra instructions (optional)<input ${ro} value="${esc(d.instructions)}" placeholder="e.g. one row per learner; amounts in rand; skip crossed-out lines" onchange="client().dataEntry.instructions=this.value;save()"></label>
+    <div class="row" style="margin-top:12px"><button class="primary" ${ro} onclick="deExtract()">Read documents with AI</button><button ${ro} onclick="deAddRow()">Add empty row</button>
+      <div class="spacer"></div><button onclick="deCopy()">Copy for Excel</button><button onclick="deExport()">Export CSV</button><button class="danger" ${ro} onclick="deClear()">Clear table</button></div>
+  </div>
+  <div class="card">${d.rows.length ? `<div class="tablewrap"><table><thead><tr><th>#</th>${f.map(x => `<th>${esc(x)}</th>`).join('')}<th></th></tr></thead><tbody>
+    ${d.rows.map((r,i) => `<tr><td class="muted">${i+1}</td>${f.map((x,fi) => `<td ${canEdit()?'contenteditable="true"':''} onblur="deSet(${i},${fi},this.innerText)">${esc(r[x] ?? '')}</td>`).join('')}<td>${canEdit()?`<button class="small danger" onclick="deDel(${i})">×</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div><p class="muted small">${d.rows.length} row(s). Click a cell to edit it.</p>` : '<div class="empty">No rows yet.</div>'}</div>`;
+}
+function newDataRow(values){ const o = {__id:uid(), __n:Date.now() + Math.random()}; deFields().forEach(x => o[x] = values && values[x] != null ? String(values[x]) : ''); return o; }
+function deSet(i, fi, val){ if (!canEdit()) return; const r = client().dataEntry.rows[i], field = deFields()[fi]; if (!r || field === undefined) return; if ((r[field] ?? '') === val.trim()) return; r[field] = val.trim(); save(); }
+function deAddRow(){ client().dataEntry.rows.push(newDataRow()); save(); renderDataEntry(); }
+function deDel(i){ client().dataEntry.rows.splice(i,1); save(); renderDataEntry(); }
+function deClear(){ if (!confirm('Remove all rows?')) return; client().dataEntry.rows = []; save(); renderDataEntry(); }
+function deExport(){ const f = deFields(), d = client().dataEntry; if (!d.rows.length) return toast('No rows to export.'); download(fileSafe(client().name) + '_data.csv', toCSV([f, ...d.rows.map(r => f.map(x => r[x] ?? ''))])); }
+function deCopy(){ const f = deFields(), d = client().dataEntry; const tsv = [f, ...d.rows.map(r => f.map(x => String(r[x] ?? '').replace(/[\t\n]/g,' ')))].map(r => r.join('\t')).join('\n'); navigator.clipboard.writeText(tsv).then(() => toast('Copied — paste into Excel or Google Sheets.')); }
+function deExtract(){ const f = deFields(); if (!f.length) return toast('Enter the columns you want first.'); pickDocs(true, 'Choose documents to read', aiDataFiles); }
+async function aiDataFiles(files){
+    const f = deFields(); const d = client().dataEntry; let added = 0, failed = [];
+    for (let k = 0; k < files.length; k++){
+      toast(`Reading ${k+1} of ${files.length}: ${files[k].name}…`, true);
+      try {
+        const block = await fileToBlock(files[k]);
+        const text = await askClaude([block, {type:'text', text:
+`Extract the data in this document into table rows with exactly these fields: ${JSON.stringify(f)}.
+${d.instructions ? 'Instructions: ' + d.instructions : ''}
+Return ONLY valid JSON, no other text: {"rows":[{${f.map(x => JSON.stringify(x) + ':"..."').join(',')}}]}
+Use an empty string when a value is missing or unreadable. Write dates as YYYY-MM-DD. Do not invent data.`}], 12000, 'dataentry');
+        const j = parseJSON(text);
+        (j.rows || []).forEach(r => { d.rows.push(newDataRow(r)); added++; });
+        save();
+      } catch(e){ failed.push(files[k].name + ' (' + e.message + ')'); if (/sign in|reach the AI|not set up|used its/i.test(e.message)) break; }
+    }
+    renderDataEntry();
+    if (failed.length) showModal(`<h2>Finished with problems</h2><p>${added} row(s) added. These could not be read:</p><ul>${failed.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button onclick="closeModal()">OK</button>`);
+    else toast(added + ' row(s) added. Check them against the documents.');
+}
+
+/* ================= Voice and typed commands ================= */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null, listening = false, pendingActions = [];
+function openAssistant(listen){
+  if (!state.cur) return;
+  const lang = pref('voiceLang', 'en-ZA');
+  showModal(`<h2>Tell BookDesk what to do</h2>
+    <p class="muted small" style="margin-top:-6px">e.g. "I paid Engen 450 rand for fuel today" · "Invoice Thabo Plumbing 2 500 for geyser repairs due in 30 days" · "How much did we spend on fuel this month?"</p>
+    <textarea id="cmdText" rows="3" placeholder="${SR ? 'Listening… or type here' : 'Type what you want to do'}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runCommand();}"></textarea>
+    <div class="row" style="margin-top:8px">
+      ${SR ? `<button id="micBtn" onclick="toggleListen()">Start speaking</button>
+      <select title="Language you speak" onchange="setPref('voiceLang',this.value);stopListening()">${Object.entries(VOICE_LANGS).map(([k,v]) => `<option value="${k}" ${k===lang?'selected':''}>${v}</option>`).join('')}</select>` : '<span class="muted small">Voice works in Chrome, Edge and Safari. You can type here instead.</span>'}
+      <div class="spacer"></div><button onclick="closeModal()">Close</button><button class="primary" onclick="runCommand()">Go</button>
+    </div>
+    <div id="cmdOut"></div>`);
+  el('cmdText').focus();
+  if (listen && SR) toggleListen();
+}
+function stopListening(){ if (recog){ try { recog.onend = null; recog.abort(); } catch(e){} } recog = null; listening = false; el('mic').classList.remove('listening'); }
+function toggleListen(){
+  if (listening){ if (recog) recog.stop(); return; }
+  recog = new SR(); recog.lang = pref('voiceLang', 'en-ZA'); recog.interimResults = true; recog.continuous = false;
+  const base = el('cmdText').value.trim();
+  recog.onresult = e => { let t = ''; for (const r of e.results) t += r[0].transcript; if (el('cmdText')) el('cmdText').value = (base ? base + ' ' : '') + t; };
+  recog.onerror = e => { const msg = {'not-allowed':'Allow microphone access for this site to use voice.','service-not-allowed':'Allow microphone access for this site to use voice.','audio-capture':'No microphone was found. Plug one in or type instead.','network':'Voice needs an internet connection. You can type instead.'}[e.error]; if (msg) toast(msg); else if (!['no-speech','aborted'].includes(e.error)) toast('Voice did not work (' + e.error + '). You can type instead.'); };
+  recog.onend = () => { listening = false; el('mic').classList.remove('listening'); const b = el('micBtn'); if (b) b.textContent = 'Start speaking';
+    const t = el('cmdText'); if (t && t.value.trim() && t.value.trim() !== base) runCommand(); };
+  try { recog.start(); listening = true; el('mic').classList.add('listening'); const b = el('micBtn'); if (b) b.textContent = 'Stop'; } catch(e){ listening = false; }
+}
+function commandPrompt(ctx, said){
+  return `You are the assistant inside BookDesk, a bookkeeping app used in South Africa (currency: rand). Turn the user's request into app actions.
+Context: ${JSON.stringify(ctx)}
+The user said: ${JSON.stringify(said)}
+
+Return ONLY valid JSON: {"actions":[...],"say":"one short sentence to speak back"}
+Action types (use only these; amounts are plain numbers in rand):
+{"type":"add_transaction","date":"YYYY-MM-DD","description":"who/what","amount":number (NEGATIVE for money paid out, positive for money received),"account":"exact name from accounts or empty","bank":"exact bank account name or empty"}
+{"type":"add_invoice","invoice_type":"sales" (we bill a customer) or "purchase" (a supplier bills us),"party":"name","number":"or empty","date":"YYYY-MM-DD","due_date":"YYYY-MM-DD or empty","total":number incl VAT,"vat":number or null if not stated,"description":"what for","account":"exact name or empty","status":"unpaid" or "paid"}
+{"type":"mark_paid","invoice_id":"id from unpaid_invoices"}
+{"type":"add_rule","match":"text found in bank descriptions","account":"exact name"}
+{"type":"add_data_row","values":{"column":"value"}} (only for the data entry columns listed)
+{"type":"ask","metric":"income"|"expenses"|"profit"|"spend_on_account"|"income_on_account"|"customers_owe"|"owed_to_suppliers"|"vat"|"uncategorised"|"bank_balance","account":"exact name or empty","from":"YYYY-MM-DD or empty","to":"YYYY-MM-DD or empty","bank":"name or empty"}
+{"type":"open","screen":"dashboard"|"bank"|"invoices"|"reconcile"|"reports"|"dataentry"|"settings","filter":"uncat" or "review" or ""}
+Rules: resolve relative dates ("today", "yesterday", "last Friday", "this month") from context.today. "Spent", "paid", "bought" = money out; "sold", "received", "got paid" = money in. Pick the closest account from the list; never invent account names. Several requests in one sentence = several actions. If the request is unclear or missing an amount, return no actions and ask one short question in "say". Never invent amounts.`;
+}
+async function runCommand(){
+  const t = el('cmdText'); if (!t) return; const said = t.value.trim(); if (!said) return;
+  stopListening();
+  const out = el('cmdOut'); out.innerHTML = '<p class="muted">Working it out…</p>';
+  const c = client();
+  const ctx = {today: today(), weekday: new Date().toLocaleDateString('en-ZA', {weekday:'long'}), name: c.name, workspace_type: c.kind, vat_registered: c.vatRegistered, screen: state.ui.tab,
+    accounts: state.accounts.map(a => a.name + ' (' + a.type + ')'), bank_accounts: c.banks.map(b => b.name),
+    known_names: [...new Set(c.invoices.map(i => i.party).filter(Boolean))].slice(0, 40),
+    unpaid_invoices: c.invoices.filter(i => i.status !== 'paid').slice(0, 60).map(i => ({id:i.id, type:i.type, party:i.party, number:i.number, total:i.total, date:i.date})),
+    data_entry_columns: deFields()};
+  try {
+    const j = parseJSON(await askClaude([{type:'text', text: commandPrompt(ctx, said)}], 1500, 'command'));
+    pendingActions = (Array.isArray(j.actions) ? j.actions : []).map(cleanAction).filter(Boolean);
+    const reads = pendingActions.filter(a => a.type === 'ask').map(answerQuestion);
+    const writes = pendingActions.filter(a => !['ask','open'].includes(a.type));
+    const opens = pendingActions.filter(a => a.type === 'open');
+    const speakParts = [];
+    let html = '';
+    if (reads.length) html += reads.map(r => `<div class="notice n-info">${esc(r)}</div>`).join('');
+    if (writes.length && !canEdit()){ html += '<div class="notice n-warn">You have view-only access, so nothing was changed.</div>'; }
+    else if (writes.length){
+      if (pref('confirmVoice', '1') === '1'){
+        html += `<h3 style="margin-top:12px">Please confirm</h3>${writes.map(a => `<div class="action">${esc(describeAction(a))}</div>`).join('')}
+          <div class="row" style="margin-top:8px"><button class="primary" onclick="confirmActions()">Do it</button><button onclick="pendingActions=[];el('cmdOut').innerHTML='<p class=muted>Cancelled.</p>'">Cancel</button></div>`;
+        speakParts.push(j.say || 'Please confirm.');
+      } else { const done = executeActions(writes); html += done.map(d => `<div class="notice n-good">${esc(d)}</div>`).join(''); speakParts.push(j.say || done.join('. ')); }
+    }
+    if (!writes.length && !reads.length && !opens.length) html += `<div class="notice n-warn">${esc(j.say || 'I did not catch that. Try again with the amount and what it was for.')}</div>`;
+    if (!writes.length && j.say && (reads.length || opens.length)) speakParts.push(j.say);
+    speakParts.push(...reads);
+    out.innerHTML = html;
+    speak(speakParts.filter(Boolean).join(' '));
+    if (opens.length && !writes.length){ const o = opens[opens.length-1]; if (o.filter === 'uncat') view.filter = 'uncat'; if (o.filter === 'review') view.invStatus = 'review'; setTimeout(() => { closeModal(); go(o.screen); }, reads.length ? 2500 : 300); }
+  } catch(e){ out.innerHTML = `<div class="notice n-bad">${esc(e.message)}</div>`; }
+}
+function confirmActions(){
+  const writes = pendingActions.filter(a => !['ask','open'].includes(a.type));
+  const done = executeActions(writes); pendingActions = [];
+  el('cmdOut').innerHTML = done.map(d => `<div class="notice n-good">${esc(d)}</div>`).join('') + '<p class="muted small">Say or type another command, or close this window.</p>';
+  el('cmdText').value = ''; speak('Done.');
+}
+function speak(text){
+  if (!text || pref('speak', '1') !== '1' || !window.speechSynthesis) return;
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/R (\d)/g, 'R$1').replace(/(\d) (\d{3})/g, '$1$2')); u.lang = pref('voiceLang', 'en-ZA'); speechSynthesis.speak(u); } catch(e){}
+}
+const findAccount = name => { if (!name) return ''; const n = String(name).toLowerCase(); const a = state.accounts.find(x => x.name.toLowerCase() === n) || state.accounts.find(x => x.name.toLowerCase().startsWith(n)); return a ? a.name : ''; };
+const findBank = name => { const c = client(); if (!name) return (c.banks.find(b => b.id === view.bankId) || c.banks[0] || {}).id; const n = String(name).toLowerCase(); const b = c.banks.find(x => x.name.toLowerCase() === n) || c.banks.find(x => x.name.toLowerCase().includes(n)); return (b || c.banks[0] || {}).id; };
+function cleanAction(a){
+  if (!a || typeof a !== 'object') return null;
+  const num = v => { const n = parseAmount(v); return n === null ? null : r2(n); };
+  switch (a.type){
+    case 'add_transaction': { const amount = num(a.amount); if (amount === null || amount === 0) return null;
+      return {type:a.type, date: parseDate(a.date) || today(), description: String(a.description || '').trim() || 'Voice entry', amount, account: findAccount(a.account), bankId: findBank(a.bank)}; }
+    case 'add_invoice': { const total = num(a.total); if (total === null || !a.party) return null;
+      return {type:a.type, invoiceType: a.invoice_type === 'purchase' ? 'purchase' : 'sales', party: String(a.party).trim(), number: String(a.number || '').trim(), date: parseDate(a.date) || today(),
+        dueDate: parseDate(a.due_date) || '', total: Math.abs(total), vat: a.vat == null ? null : Math.abs(num(a.vat) || 0), description: String(a.description || '').trim(), account: findAccount(a.account), status: a.status === 'paid' ? 'paid' : 'unpaid'}; }
+    case 'mark_paid': { const inv = client().invoices.find(i => i.id === a.invoice_id); return inv ? {type:a.type, invoiceId: inv.id} : null; }
+    case 'add_rule': { const acc = findAccount(a.account); return a.match && acc ? {type:a.type, match:String(a.match).trim(), account:acc} : null; }
+    case 'add_data_row': return a.values && typeof a.values === 'object' ? {type:a.type, values:a.values} : null;
+    case 'ask': return {type:a.type, metric:String(a.metric || ''), account:findAccount(a.account), from:parseDate(a.from) || '', to:parseDate(a.to) || '', bank:a.bank || ''};
+    case 'open': return TABS.some(([k]) => k === a.screen) ? {type:a.type, screen:a.screen, filter:a.filter || ''} : null;
+    default: return null;
+  }
+}
+function describeAction(a){
+  const c = client();
+  if (a.type === 'add_transaction') return `${a.amount < 0 ? 'Money out' : 'Money in'}: ${money(Math.abs(a.amount))} · ${a.description} · ${a.date} · ${a.account || 'no account yet'} · ${bankName(a.bankId)}`;
+  if (a.type === 'add_invoice'){ const vat = a.vat != null ? a.vat : (c.vatRegistered ? r2(a.total * vatRate() / (100 + vatRate())) : 0);
+    return `${a.invoiceType === 'sales' ? 'Invoice to customer' : 'Supplier invoice from'} ${a.party}: ${money(a.total)}${vat ? ' (VAT ' + money(vat) + ')' : ''} · ${a.description || ''} · dated ${a.date}${a.dueDate ? ' · due ' + a.dueDate : ''} · ${a.status}`; }
+  if (a.type === 'mark_paid'){ const i = c.invoices.find(x => x.id === a.invoiceId); return `Mark as paid: ${i.party} ${i.number || ''} ${money(i.total)}`; }
+  if (a.type === 'add_rule') return `New rule: descriptions containing "${a.match}" go to ${a.account}`;
+  if (a.type === 'add_data_row') return 'New data row: ' + Object.entries(a.values).map(([k,v]) => k + ': ' + v).join(' · ');
+  return a.type;
+}
+function executeActions(list){
+  const c = client(), done = [];
+  for (const a of list){
+    if (a.type === 'add_transaction'){
+      c.seq = (c.seq || 0) + 1;
+      c.txns.push({id:uid(), bankId:a.bankId, date:a.date, desc:a.description, amount:a.amount, balance:null, account:a.account, vat: a.account ? defaultVat(a.account) : 'N', invoiceId:'', note:'Added by voice/command', seq:c.seq});
+      done.push('Recorded ' + (a.amount < 0 ? 'payment' : 'money in') + ' of ' + money(Math.abs(a.amount)) + ' (' + a.description + ').');
+    } else if (a.type === 'add_invoice'){
+      const vat = a.vat != null ? a.vat : (c.vatRegistered ? r2(a.total * vatRate() / (100 + vatRate())) : 0);
+      const n = a.number || (a.invoiceType === 'sales' ? 'INV-' + String(c.invoices.filter(i => i.type === 'sales').length + 1).padStart(4, '0') : '');
+      c.invoices.push({id:uid(), type:a.invoiceType, party:a.party, number:n, date:a.date, dueDate:a.dueDate, total:r2(a.total), vat:r2(vat), description:a.description, account: a.account || (a.invoiceType === 'sales' ? findAccount('Sales') : ''), status:a.status, txnId:'', needsReview:false, source:'voice'});
+      done.push((a.invoiceType === 'sales' ? 'Invoice ' + n + ' to ' : 'Supplier invoice from ') + a.party + ' for ' + money(a.total) + ' saved.');
+    } else if (a.type === 'mark_paid'){
+      const i = c.invoices.find(x => x.id === a.invoiceId); if (i){ i.status = 'paid'; done.push(i.party + ' ' + (i.number || '') + ' marked as paid.'); }
+    } else if (a.type === 'add_rule'){
+      c.rules.push({id:uid(), match:a.match, account:a.account, vat:defaultVat(a.account), direction:''}); const n = applyRules();
+      done.push('Rule added' + (n ? '; ' + n + ' transaction(s) categorised.' : '.'));
+    } else if (a.type === 'add_data_row'){
+      c.dataEntry.rows.push(newDataRow(a.values)); done.push('Data row added.');
+    }
+  }
+  if (done.length){ save(); render(); }
+  return done;
+}
+function answerQuestion(a){
+  const [mf, mt] = monthRange(0); const from = a.from || mf, to = a.to || mt;
+  const period = a.from || a.to ? `from ${from} to ${to}` : 'this month';
+  const r = buildReport(from, to), c = client();
+  switch (a.metric){
+    case 'income': return `Money in ${period}: ${moneyC(r.incomeC)}.`;
+    case 'expenses': return `${c.kind === 'personal' ? 'Spending' : 'Expenses'} ${period}: ${moneyC(r.expenseC)}.`;
+    case 'profit': return `${c.kind === 'personal' ? 'Left over' : (r.profitC >= 0 ? 'Profit' : 'Loss')} ${period}: ${moneyC(Math.abs(r.profitC))}.`;
+    case 'spend_on_account': { const x = r.expense.find(e => e.name === a.account); return a.account ? `Spent on ${a.account} ${period}: ${moneyC(x ? x.netC : 0)}${x ? ' (' + x.count + (x.count === 1 ? ' payment)' : ' payments)') : ''}.` : `Total spending ${period}: ${moneyC(r.expenseC)}.`; }
+    case 'income_on_account': { const x = r.income.find(e => e.name === a.account); return `Received for ${a.account || 'income'} ${period}: ${moneyC(x ? x.netC : r.incomeC)}.`; }
+    case 'customers_owe': { const u = c.invoices.filter(i => i.type === 'sales' && i.status !== 'paid'); return `Customers owe ${moneyC(r.debtorsC)} on ${u.length} unpaid invoice(s)${u.length ? ', mostly ' + u.slice().sort((x,y) => y.total - x.total).slice(0,3).map(i => i.party).join(', ') : ''}.`; }
+    case 'owed_to_suppliers': { const u = c.invoices.filter(i => i.type !== 'sales' && i.status !== 'paid'); return `You owe suppliers ${moneyC(r.creditorsC)} on ${u.length} unpaid invoice(s).`; }
+    case 'vat': return c.vatRegistered ? `Estimated VAT ${r.netVatC >= 0 ? 'payable' : 'refund'} ${period}: ${moneyC(Math.abs(r.netVatC))}.` : 'This workspace is not set as VAT registered.';
+    case 'uncategorised': return `${c.txns.filter(t => !t.account).length} transaction(s) still need an account.`;
+    case 'bank_balance': { const id = findBank(a.bank); const t = c.txns.filter(x => x.bankId === id && x.balance != null).sort(sortTx).pop(); return t ? `Last known balance of ${bankName(id)}: ${money(t.balance)} on ${t.date}.` : `No statement balance is known yet for ${bankName(id)}.`; }
+    default: return 'I can answer questions about income, spending, profit, unpaid invoices, VAT and balances.';
+  }
+}
+
+/* ================= Settings ================= */
+function renderSettings(){
+  const c = client(), admin = isAdmin(), ro = !canEdit() ? 'disabled' : '', ra = admin ? '' : 'disabled';
+  el('main').innerHTML = `
+  <div class="card"><h2>Workspace: ${esc(c.name)}</h2>
+    <p class="muted" style="margin-top:-6px">${esc(KINDS[c.kind])} · your role: ${ROLES[c.role]}</p>
+    <div class="row"><button ${ra} onclick="renameClient()">Rename</button>${c.kind!=='personal'?`<label class="inline"><input type="checkbox" ${ra} ${c.vatRegistered?'checked':''} onchange="client().vatRegistered=this.checked;save()"> Registered for VAT</label>`:''}
+    <div class="spacer"></div>${c.role === 'owner' ? '<button class="danger" onclick="deleteWorkspace()">Delete workspace</button>' : '<button class="danger" onclick="leaveWorkspace()">Leave workspace</button>'}</div>
+  </div>
+  <div class="card"><h2>Team</h2><div id="teamBox"><p class="muted">Loading…</p></div></div>
+  <div class="card"><h2>Bank accounts</h2>
+    <table style="max-width:600px"><tbody>${c.banks.map(b => `<tr><td>${esc(b.name)}</td><td class="num muted">${c.txns.filter(t => t.bankId===b.id).length} transactions</td><td style="text-align:right"><button class="small" ${ro} onclick="renameBank('${b.id}')">Rename</button> <button class="small danger" ${ro} onclick="deleteBank('${b.id}')">Delete</button></td></tr>`).join('')}</tbody></table>
+    <button class="small" ${ro} style="margin-top:8px" onclick="addBank()">+ Bank account</button>
+    <h3 style="margin-top:16px">Categorising rules</h3>
+    <p class="muted small" style="margin-top:-6px">If a description contains the text, the transaction gets that account. The first matching rule wins.</p>
+    ${c.rules.length ? `<table><thead><tr><th>Description contains</th><th>Money</th><th>Account</th><th>VAT</th><th></th></tr></thead><tbody>${c.rules.map(r => `<tr><td>${esc(r.match)}</td><td>${r.direction==='in'?'In':r.direction==='out'?'Out':'Any'}</td><td>${esc(r.account)}</td><td>${esc(VAT[r.vat]||'')}</td><td style="text-align:right"><button class="small danger" ${ro} onclick="deleteRule('${r.id}')">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="muted">No rules yet. Use the Rule button on any categorised bank transaction, add one here, or say "always put Engen under fuel".</p>'}
+    <div class="row" style="margin-top:8px"><input id="rMatch" ${ro} placeholder="Description contains…"><select id="rDir" ${ro}><option value="">In or out</option><option value="in">Money in</option><option value="out">Money out</option></select><select id="rAcc" ${ro}>${accOptions('')}</select><select id="rVat" ${ro}>${vatOptions(c.vatRegistered?'S':'N')}</select><button ${ro} onclick="addRule()">Add rule</button></div>
+  </div>
+  <div class="card"><h2>Chart of accounts</h2>${admin ? '' : '<p class="muted small">Only owners and admins can change the accounts.</p>'}
+    <table style="max-width:640px"><tbody>${state.accounts.map((a,i) => `<tr><td>${esc(a.name)}</td><td class="muted">${esc(TYPES[a.type])}</td><td style="text-align:right">${admin?`<button class="small danger" onclick="deleteAccount(${i})">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>
+    ${admin ? `<div class="row" style="margin-top:8px"><input id="aName" placeholder="New account name"><select id="aType">${Object.entries(TYPES).map(([k,v]) => `<option value="${k}">${v}</option>`).join('')}</select><button onclick="addAccount()">Add account</button></div>` : ''}
+  </div>
+  <div class="card"><h2>Voice</h2>
+    <div class="row"><label class="inline"><input type="checkbox" ${pref('confirmVoice','1')==='1'?'checked':''} onchange="setPref('confirmVoice',this.checked?'1':'0')"> Ask me to confirm before voice commands change anything</label></div>
+    <div class="row" style="margin-top:6px"><label class="inline"><input type="checkbox" ${pref('speak','1')==='1'?'checked':''} onchange="setPref('speak',this.checked?'1':'0')"> Speak answers out loud</label></div>
+    <label style="margin-top:10px;max-width:280px">Language I speak<select onchange="setPref('voiceLang',this.value)">${Object.entries(VOICE_LANGS).map(([k,v]) => `<option value="${k}" ${k===pref('voiceLang','en-ZA')?'selected':''}>${v}</option>`).join('')}</select></label>
+    <p class="muted small">${SR ? 'Voice is available in this browser.' : 'This browser does not support voice input. Use Chrome, Edge or Safari, or type commands instead.'} These settings apply on this device.</p>
+  </div>
+  ${admin ? `<div class="card"><h2>AI usage this month</h2><div id="usageBox" class="muted">Loading…</div></div>` : ''}
+  <div class="card"><h2>Export and import</h2>
+    <p class="muted" style="margin-top:-6px">Your data is stored securely online. Export a copy at any time, or import a backup from the offline BookDesk app.</p>
+    <div class="row"><button class="primary" onclick="exportWorkspace()">Export workspace</button><button ${ro} onclick="importBackup()">Import a backup</button></div>
+  </div>`;
+  loadTeam(); if (admin) loadUsage();
+}
+async function loadTeam(){
+  const box = el('teamBox'); if (!box) return; const c = client();
+  try {
+    const members = await api.rest('GET', `bd_members?org_id=eq.${c.id}&select=user_id,email,role&order=created_at`);
+    const invites = isAdmin() ? await api.rest('GET', `bd_invites?org_id=eq.${c.id}&select=id,email,role&order=created_at`) : [];
+    if (!el('teamBox') || client().id !== c.id) return;
+    const me = api.session.user.id;
+    box.innerHTML = `<table><thead><tr><th>Person</th><th>Role</th><th></th></tr></thead><tbody>
+      ${members.map(m => `<tr><td>${esc(m.email || m.user_id)}${m.user_id===me?' <span class="muted small">(you)</span>':''}</td>
+        <td>${isAdmin() && m.role !== 'owner' && m.user_id !== me ? `<select onchange="setRole('${m.user_id}',this.value)">${['admin','bookkeeper','viewer'].map(r => `<option value="${r}" ${r===m.role?'selected':''}>${ROLES[r]}</option>`).join('')}</select>` : ROLES[m.role]}</td>
+        <td style="text-align:right">${isAdmin() && m.role !== 'owner' && m.user_id !== me ? `<button class="small danger" onclick="removeMember('${m.user_id}')">Remove</button>` : ''}</td></tr>`).join('')}
+      ${invites.map(i => `<tr><td>${esc(i.email)} <span class="badge b-warn">Invited</span></td><td>${ROLES[i.role]}</td><td style="text-align:right"><button class="small danger" onclick="cancelInvite('${i.id}')">Cancel</button></td></tr>`).join('')}
+    </tbody></table>
+    ${isAdmin() ? `<div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="Email address" style="min-width:240px"><select id="invRole"><option value="bookkeeper">Bookkeeper — can add and edit</option><option value="viewer">View only — reports and lists</option><option value="admin">Admin — also manages team and settings</option></select><button class="primary" onclick="invite()">Invite</button></div>
+      <p class="muted small">Then tell them to create a BookDesk account with that email at ${esc(location.origin + location.pathname)}. The workspace appears for them as soon as they sign in.</p>` : ''}`;
+  } catch(e){ box.innerHTML = `<p class="neg">Could not load the team: ${esc(e.message)}</p>`; }
+}
+async function invite(){
+  const email = el('invEmail').value.trim().toLowerCase(), role = el('invRole').value;
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Enter a valid email address.');
+  try { await api.rest('POST', 'bd_invites', {org_id:client().id, email, role}, 'return=minimal'); toast('Invited ' + email + '.'); loadTeam(); }
+  catch(e){ toast(/duplicate|unique/i.test(e.message) ? 'That email is already invited.' : 'Could not invite: ' + e.message); }
+}
+async function cancelInvite(id){ try { await api.rest('DELETE', `bd_invites?id=eq.${id}`); loadTeam(); } catch(e){ toast(e.message); } }
+async function setRole(userId, role){ try { await api.rest('PATCH', `bd_members?org_id=eq.${client().id}&user_id=eq.${userId}`, {role}, 'return=minimal'); toast('Role updated.'); } catch(e){ toast(e.message); loadTeam(); } }
+async function removeMember(userId){ if (!confirm('Remove this person from the workspace?')) return; try { await api.rest('DELETE', `bd_members?org_id=eq.${client().id}&user_id=eq.${userId}`); loadTeam(); } catch(e){ toast(e.message); } }
+async function loadUsage(){
+  const box = el('usageBox'); if (!box) return;
+  try {
+    const [mf] = monthRange(0);
+    const rows = await api.rest('GET', `bd_ai_usage?org_id=eq.${client().id}&created_at=gte.${mf}&select=task&limit=5000`);
+    const by = {}; rows.forEach(r => by[r.task] = (by[r.task] || 0) + 1);
+    if (el('usageBox')) el('usageBox').innerHTML = rows.length ? `${rows.length} AI request(s): ` + Object.entries(by).map(([k,v]) => esc(k) + ' ' + v).join(' · ') : 'No AI requests yet this month.';
+  } catch(e){ box.textContent = 'Could not load usage.'; }
+}
+function renameClient(){ const n = prompt('New name:', client().name); if (n && n.trim()){ client().name = n.trim(); save(); render(); } }
+async function deleteWorkspace(){
+  const c = client(); if (prompt('Type DELETE to permanently remove ' + c.name + ' and all its data for everyone:') !== 'DELETE') return;
+  try { dirty = false; clearTimeout(saveTimer); await api.rest('DELETE', `bd_orgs?id=eq.${c.id}`); state.cur = null; await afterLogin(); toast('Workspace deleted.'); } catch(e){ toast(e.message); }
+}
+async function leaveWorkspace(){
+  const c = client(); if (!confirm('Leave ' + c.name + '? You will lose access until someone invites you again.')) return;
+  try { await flushNow(); await api.rest('DELETE', `bd_members?org_id=eq.${c.id}&user_id=eq.${api.session.user.id}`); state.cur = null; await afterLogin(); } catch(e){ toast(e.message); }
+}
+function renameBank(id){ const b = client().banks.find(x => x.id === id); const n = prompt('New name:', b.name); if (n && n.trim()){ b.name = n.trim(); save(); render(); } }
+function deleteBank(id){ const c = client(); if (c.banks.length === 1) return toast('A workspace needs at least one bank account.'); const n = c.txns.filter(t => t.bankId === id).length; if (!confirm('Delete this bank account' + (n ? ' and its ' + n + ' transactions' : '') + '?')) return;
+  const ids = new Set(c.txns.filter(t => t.bankId === id).map(t => t.id)); c.txns = c.txns.filter(t => t.bankId !== id); c.invoices.forEach(i => { if (ids.has(i.txnId)){ i.txnId = ''; i.status = 'unpaid'; } }); c.banks = c.banks.filter(b => b.id !== id); c.recs = c.recs.filter(r => r.bankId !== id); save(); render(); }
+function addRule(){ const m = el('rMatch').value.trim(), a = el('rAcc').value; if (!m || !a) return toast('Enter the text to match and choose an account.'); client().rules.push({id:uid(), match:m, account:a, vat:el('rVat').value, direction:el('rDir').value}); const n = applyRules(); save(); renderSettings(); toast('Rule added. ' + n + ' transaction(s) categorised.'); }
+function deleteRule(id){ client().rules = client().rules.filter(r => r.id !== id); save(); renderSettings(); }
+function addAccount(){ const n = el('aName').value.trim(); if (!n) return; if (state.accounts.find(a => a.name.toLowerCase() === n.toLowerCase())) return toast('That account already exists.'); state.accounts.push({name:n, type:el('aType').value}); save(); renderSettings(); }
+function deleteAccount(i){ const a = state.accounts[i], c = client(); const used = c.txns.some(t => t.account === a.name) || c.invoices.some(x => x.account === a.name) || c.rules.some(r => r.account === a.name); if (used) return toast('"' + a.name + '" is in use, so it cannot be removed.'); state.accounts.splice(i,1); save(); renderSettings(); }
+function exportWorkspace(){
+  const c = client();
+  const data = {format:'bookdesk-workspace', version:1, exported:new Date().toISOString(), name:c.name, kind:c.kind, settings:orgSettings(c), records: Object.values(snapshot(c)).map(r => ({id:r.id, kind:r.kind, data:JSON.parse(r.data)}))};
+  download('BookDesk-' + fileSafe(c.name) + '-' + today() + '.json', JSON.stringify(data, null, 1), 'application/json');
+}
+function importBackup(){
+  pickFiles('.json,application/json', false, async files => {
+    try {
+      const data = JSON.parse(await readText(files[0]));
+      if (data.format === 'bookdesk-workspace') return mergeIntoWorkspace(data.records.map(r => Object.assign({kind:r.kind}, r.data, r.kind === 'datarow' ? {__id:r.id} : {id:r.id})), data.name);
+      if (Array.isArray(data.clients)){
+        window._offline = data.clients;
+        return showModal(`<h2>Import from the offline app</h2><p>Choose which client to copy into <b>${esc(client().name)}</b>:</p>${data.clients.map((x,i) => `<div class="row" style="margin:6px 0"><button onclick="importOfflineClient(${i})">${esc(x.name)}</button><span class="muted small">${(x.txns||[]).length} transactions · ${(x.invoices||[]).length} invoices</span></div>`).join('')}<button onclick="closeModal()">Cancel</button>`);
+      }
+      throw new Error('This is not a BookDesk file.');
+    } catch(e){ toast('Could not import: ' + e.message); }
+  });
+}
+function importOfflineClient(i){
+  const x = window._offline[i]; const recs = [];
+  (x.banks||[]).forEach(b => recs.push(Object.assign({kind:'bank'}, b))); (x.txns||[]).forEach(t => recs.push(Object.assign({kind:'txn'}, t)));
+  (x.invoices||[]).forEach(t => recs.push(Object.assign({kind:'invoice'}, t))); (x.rules||[]).forEach(t => recs.push(Object.assign({kind:'rule'}, t)));
+  (x.recs||[]).forEach(t => recs.push(Object.assign({kind:'rec'}, t))); ((x.dataEntry||{}).rows||[]).forEach((r,k) => recs.push(Object.assign({kind:'datarow', __id:uid(), __n:Date.now()+k}, r)));
+  closeModal(); mergeIntoWorkspace(recs, x.name);
+}
+function mergeIntoWorkspace(recs, from){
+  if (!needEdit()) return;
+  const c = client(); const lists = {bank:c.banks, txn:c.txns, invoice:c.invoices, rule:c.rules, rec:c.recs};
+  const have = new Set([...c.banks, ...c.txns, ...c.invoices, ...c.rules, ...c.recs].map(o => o.id).concat(c.dataEntry.rows.map(r => r.__id)));
+  let n = 0;
+  for (const r of recs){
+    const kind = r.kind; const o = Object.assign({}, r); delete o.kind;
+    if (kind === 'datarow'){ if (have.has(o.__id)) continue; c.dataEntry.rows.push(o); n++; }
+    else if (lists[kind] && o.id && !have.has(o.id)){ lists[kind].push(o); n++; }
+  }
+  c.seq = Math.max(c.seq || 0, ...c.txns.map(t => t.seq || 0), 0);
+  save(); render(); toast(`Imported ${n} item(s) from ${from || 'the backup'}.`);
+}
+
+
+/* ================= PDF Tools integration ================= */
+function applyTheme(){
+  let v = 'dark'; try { v = localStorage.getItem('pdftools-theme') || 'dark'; } catch(e){}
+  const light = v === 'light' || (v === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
+  document.body.classList.toggle('light', light);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = light ? '#f4f5f8' : '#0e1014';
+}
+function toggleTheme(){ const light = !document.body.classList.contains('light'); try { localStorage.setItem('pdftools-theme', light ? 'light' : 'dark'); } catch(e){} applyTheme(); }
+applyTheme();
+try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyTheme); } catch(e){}
+window.addEventListener('storage', e => { if (e.key === 'pdftools-theme') applyTheme(); });
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+// Read-only access to PDF Tools' "My Files" (same site, same browser)
+const MYFILES = {
+  _db: null,
+  db(){ return this._db || (this._db = new Promise((res, rej) => { const r = indexedDB.open('pdftools-library', 1);
+    r.onupgradeneeded = () => { const d = r.result; if (!d.objectStoreNames.contains('meta')) d.createObjectStore('meta', {keyPath:'id'}); if (!d.objectStoreNames.contains('blobs')) d.createObjectStore('blobs'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); },
+  async req(store, fn){ const d = await this.db(); return new Promise((res, rej) => { const q = fn(d.transaction(store, 'readonly').objectStore(store)); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  async list(){ return ((await this.req('meta', st => st.getAll())) || []).sort((a,b) => (b.modified||0) - (a.modified||0)); },
+  async file(id){ const m = await this.req('meta', st => st.get(id)), b = await this.req('blobs', st => st.get(id)); if (!m || !b) throw new Error('That file is no longer in My Files.'); return new File([b], m.name, {type: m.type || b.type}); }
+};
+const isDoc = m => m && (m.type === 'application/pdf' || /^image\/(jpeg|png|gif|webp)$/.test(m.type || ''));
+let _pick = null;
+async function pickDocs(multiple, title, cb){
+  let files = []; try { files = (await MYFILES.list()).filter(isDoc); } catch(e){}
+  _pick = {multiple, cb, sel: new Set()};
+  showModal(`<h2>${esc(title)}</h2>
+    <div class="row"><button class="primary" onclick="pickDevice()">From this device or camera</button><div class="spacer"></div><button onclick="closeModal()">Cancel</button></div>
+    <h3 style="margin-top:16px">From My Files <span class="muted small">(scans and PDFs in PDF Tools)</span></h3>
+    ${files.length ? `<div class="mf-list">${files.slice(0, 200).map(m => `<button class="mf-item" data-id="${esc(m.id)}" onclick="pickToggle(this)"><span class="mf-th">${m.thumb ? `<img src="${esc(m.thumb)}" alt="">` : esc((String(m.name).split('.').pop() || '').toUpperCase())}</span><span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name)}</b><span class="muted small">${new Date(m.modified || Date.now()).toLocaleDateString()}${m.pages ? ' · ' + m.pages + ' page(s)' : ''}</span></span></button>`).join('')}</div>
+      ${multiple ? '<button class="primary" id="pickUse" disabled onclick="pickUse()">Use selected</button>' : ''}`
+    : `<p class="muted">Nothing here yet. Scan a receipt or invoice in <a href="./PDFTools.html#scan">PDF Tools → Scan</a>; it appears here automatically.</p>`}`);
+}
+function pickDevice(){ const p = _pick; closeModal(); pickFiles('.pdf,image/*', p.multiple, p.cb); }
+function pickToggle(btn){
+  const id = btn.dataset.id;
+  if (!_pick.multiple) return pickFinish([id]);
+  if (_pick.sel.has(id)) _pick.sel.delete(id); else _pick.sel.add(id);
+  btn.classList.toggle('sel'); const u = el('pickUse'); u.disabled = !_pick.sel.size; u.textContent = _pick.sel.size ? `Use ${_pick.sel.size} file(s)` : 'Use selected';
+}
+function pickUse(){ pickFinish([..._pick.sel]); }
+async function pickFinish(ids){
+  const p = _pick; closeModal();
+  try { const files = await Promise.all(ids.map(id => MYFILES.file(id))); p.cb(files); } catch(e){ toast(e.message); }
+}
+// A file sent from PDF Tools ("Add to Bookkeeping")
+function captureFromHash(){
+  const m = location.hash.match(/^#capture=([\w-]+)/);
+  if (m){ try { sessionStorage.setItem('bd.capture', m[1]); } catch(e){} history.replaceState(null, '', location.pathname + location.search); }
+}
+captureFromHash();
+const orgPicker = () => `<select onchange="switchClient(this.value).then(offerCapture)">${state.orgs.map(o => `<option value="${o.id}" ${o.id===state.cur.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`;
+async function offerCapture(){
+  let id = null; try { id = sessionStorage.getItem('bd.capture'); } catch(e){}
+  if (!id || !state.cur) return;
+  let meta = null; try { meta = (await MYFILES.list()).find(x => x.id === id); } catch(e){}
+  if (!meta){ try { sessionStorage.removeItem('bd.capture'); } catch(e){} return toast('That file is no longer in My Files.'); }
+  if (!canEdit()) return showModal(`<h2>Add to your books</h2><p>You have view-only access to <b>${esc(state.cur.name)}</b>. Choose a workspace you can edit.</p><div class="row">${orgPicker()}<button onclick="dropCapture()">Cancel</button></div>`);
+  showModal(`<h2>Add “${esc(meta.name)}” to your books</h2>
+    <label>Workspace${orgPicker()}</label>
+    <p class="muted">What kind of document is it?</p>
+    <div class="grid">
+      <button class="kind" onclick="runCapture('invoice')"><b>Invoice or receipt</b><div class="muted small">Read supplier, amount and VAT, then match it to a bank payment.</div></button>
+      <button class="kind" onclick="runCapture('statement')"><b>Bank statement</b><div class="muted small">Read every transaction and check the balances.</div></button>
+      <button class="kind" onclick="runCapture('data')"><b>Form or list</b><div class="muted small">Turn it into rows in Data entry.</div></button>
+    </div>
+    <div class="row" style="margin-top:12px"><button onclick="dropCapture()">Not now</button></div>`);
+}
+function dropCapture(){ try { sessionStorage.removeItem('bd.capture'); } catch(e){} closeModal(); }
+async function runCapture(kind){
+  let id = null; try { id = sessionStorage.getItem('bd.capture'); sessionStorage.removeItem('bd.capture'); } catch(e){}
+  closeModal(); if (!id) return;
+  try {
+    const f = await MYFILES.file(id);
+    if (kind === 'invoice'){ go('invoices'); aiInvoiceFiles([f]); }
+    else if (kind === 'statement'){ go('bank'); aiStatementFiles([f]); }
+    else { go('dataentry'); aiDataFiles([f]); }
+  } catch(e){ toast(e.message); }
+}
+
+/* ================= Start ================= */
+async function start(){
+  if (!/^https:\/\//.test(SUPABASE_URL)){
+    el('main').innerHTML = '<div class="card auth"><h2>BookDesk is not connected yet</h2><p>Set SUPABASE_URL and SUPABASE_KEY at the top of this file.</p></div>';
+    return;
+  }
+  api.loadSession();
+  const type = await handleRedirect();
+  if (type === 'recovery') return showAuth('newpw');
+  if (!api.session) return showAuth('in');
+  try { await api.token(); await afterLogin(); }
+  catch(e){ if (api.session) el('main').innerHTML = `<div class="card auth"><h2>Could not load</h2><p>${esc(e.message)}</p><button onclick="location.reload()">Try again</button></div>`; }
+}
+start();
+</script>
+</body>
+</html>
