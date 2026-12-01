@@ -1,0 +1,32 @@
+# Data safety form: answers for Kalamu
+
+Play Console → **Policy and programs → App content → Data safety**.
+
+## Overview questions
+| Question | Answer |
+| --- | --- |
+| Does your app collect or share any of the required user data types? | **Yes** |
+| Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS everywhere) |
+| Do you provide a way for users to request that their data is deleted? | **Yes**: in the app (Books → Account → Delete my account) and at `https://abdullahmuhy-pixel.github.io/Pdf-tools/delete-account.html` |
+
+“Shared” means given to a third party for its own use. Supabase (storage) and Anthropic (AI) process data **on Kalamu’s behalf** as service providers, which Play does **not** count as sharing. So answer **not shared** for every type below.
+
+## Data types
+| Category → type | Collected? | Optional? | Processed ephemerally? | Purposes |
+| --- | --- | --- | --- | --- |
+| Personal info → **Email address** | Yes | Required for Books (not needed for Docs) | No | App functionality, Account management |
+| Financial info → **Other financial info** (transactions, invoices, balances the user enters or imports) | Yes | Optional (only if Books is used) | No | App functionality |
+| Photos and videos → **Photos** (receipt or statement photos the user chooses to read with AI) | Yes | Optional | **Yes** (sent to the AI to read, not stored) | App functionality |
+| Files and docs → **Files and docs** (PDFs the user chooses to read with AI) | Yes | Optional | **Yes** | App functionality |
+| App activity → **Other user-generated content** (typed or spoken commands, data-entry rows) | Yes | Optional | No (rows are stored; commands are not) | App functionality |
+| App activity → **Other actions** (count of AI requests per workspace) | Yes | Required for AI features | No | App functionality (fair-use limits) |
+
+## Not collected
+Location, contacts, calendar, SMS, call logs, health, messages, web browsing history, device or advertising IDs, crash logs, diagnostics, and audio recordings (speech is turned into text by the phone’s or browser’s own speech service; Kalamu receives only the text).
+
+Documents in Kalamu Docs stay on the device and are **not** collected.
+
+## Security practices
+- Data encrypted in transit: **Yes**
+- Users can request data deletion: **Yes**
+- Committed to Play Families policy: **No** (app is not for children)
