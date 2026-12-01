@@ -26,6 +26,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.min.js"></script>
+<script src="./penwise.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',-apple-system,sans-serif;background:#181818;color:#fff;min-height:100vh;overflow-x:hidden}
@@ -779,6 +780,9 @@ body.light #rd-scroll{background:#e4e7ec}
 #sidenav .sn-i[data-t] svg{stroke:currentColor}
 @media(min-width:1024px){.ai-home{grid-template-columns:repeat(4,1fr)}}
 .ai-panel .btn-row .btn{display:inline-flex;align-items:center;gap:8px}.ai-panel .btn-row .btn .ic{width:17px;height:17px}
+.pro-b{display:inline-block;font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:2px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);vertical-align:2px;margin-left:4px}
+#sheet .pw-ad{margin:14px 0 0}
+.ai-acct .pw-planpill{margin-right:4px}
 </style>
 </head>
 <body>
@@ -809,6 +813,7 @@ try{if(localStorage.getItem('penwise-nav')==='collapsed')document.body.classList
     <div id="home-recent"></div>
     <div class="sec-h"><h2>Popular tools</h2><a onclick="go('tools')">All tools</a></div>
     <div class="tgrid" id="home-popular"></div>
+    <div id="ad-home"></div>
     <div class="privacy-card"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><div><b>Private by design</b><span>Your files are processed on this device and never uploaded, unless you choose an AI tool for a file. Works offline once installed.</span></div></div>
   </section>
 
@@ -831,6 +836,7 @@ try{if(localStorage.getItem('penwise-nav')==='collapsed')document.body.classList
     <div class="searchbar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="tools-q" type="search" placeholder="What do you want to do?" autocomplete="off"/></div>
     <div class="chips" id="tools-chips"></div>
     <div id="tools-list"></div>
+    <div id="ad-tools" style="padding-bottom:8px"></div>
   </section>
 </div>
 
@@ -3442,7 +3448,8 @@ async function showResultSheet(){
         <button class="sa" id="rs-share">${ic('share')}Share</button>
         ${!isPdf?`<button class="sa" id="rs-files">${ic('folder')}My Files</button>`:''}
       </div>
-      ${id?`<button class="menu-item" id="rs-next">${ic('grid')}Continue with another tool</button><button class="menu-item" id="rs-rename">${ic('pencil')}Rename</button>`:''}`);
+      ${id?`<button class="menu-item" id="rs-next">${ic('grid')}Continue with another tool</button><button class="menu-item" id="rs-rename">${ic('pencil')}Rename</button>`:''}<div id="ad-done"></div>`);
+    window.Penwise&&Penwise.ad(s.querySelector('#ad-done'),'done');
     s.querySelector('#rs-dl').onclick=()=>{rawDownload(f,f.name);};
     s.querySelector('#rs-share').onclick=()=>shareFiles([f]);
     s.querySelector('#rs-open')?.addEventListener('click',()=>{closeSheet();openReader({file:f,libId:id});});
@@ -3636,13 +3643,15 @@ async function importFilesToLibrary(files){
 // ── Settings sheet ──
 function openSettings(){
   const theme=localStorage.getItem('pdftools-theme')||'dark',auto=localStorage.getItem('pdftools-autodl')==='1';
-  const s=openSheet(`<h3>Settings</h3><p class="sub">Everything runs on this device. Nothing is uploaded.</p>
+  const s=openSheet(`<h3>Settings</h3><p class="sub">Your files stay on this device. Only a document you send to an AI tool is uploaded.</p>
+    <div class="settings-row"><div class="sr-t"><b>Your plan: ${window.Penwise?Penwise.PLAN_INFO[Penwise.plan()].name:'Free'}</b><span>${window.Penwise&&Penwise.isPaid()?'Thank you for supporting Penwise':'Go Pro for no ads, more AI and contract drafting'}</span></div><button class="btn btn-ghost" id="st-plan" style="padding:8px 14px!important">${window.Penwise&&Penwise.isPaid()?'Manage':'See plans'}</button></div>
     <div class="settings-row"><div class="sr-t"><b>Appearance</b><span>Light, dark or follow your device</span></div><div class="seg" id="st-theme"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="system">Auto</button></div></div>
     <div class="settings-row"><div class="sr-t"><b>Download results automatically</b><span>Also save each result to your Downloads folder</span></div><label class="toggle"><input type="checkbox" id="st-auto" ${auto?'checked':''}><span class="toggle-slider"></span></label></div>
     <div class="settings-row"><div class="sr-t"><b>Install app</b><span>Add to home screen and use offline</span></div><button class="btn btn-ghost" id="st-install" style="padding:8px 14px!important">Install</button></div>
     <div class="settings-row"><div class="sr-t"><b>Clear My Files</b><span>Delete every stored document</span></div><button class="btn btn-ghost" id="st-clear" style="padding:8px 14px!important;color:var(--danger)!important">Clear</button></div>
-    <div class="settings-row"><div class="sr-t"><b>About</b><span>Penwise: Docs and Books · open source · MIT licence · <a href="./privacy.html" style="color:var(--accent)">Privacy policy</a></span></div></div>`);
+    <div class="settings-row"><div class="sr-t"><b>About</b><span>Penwise: Docs and Books · <a href="./terms.html" style="color:var(--accent)">Terms</a> · <a href="./privacy.html" style="color:var(--accent)">Privacy policy</a></span></div></div>`);
   s.querySelectorAll('#st-theme button').forEach(b=>{b.classList.toggle('on',b.dataset.v===theme);b.onclick=()=>{setTheme(b.dataset.v);s.querySelectorAll('#st-theme button').forEach(x=>x.classList.toggle('on',x===b));};});
+  s.querySelector('#st-plan').onclick=()=>{closeSheet();setTimeout(()=>window.Penwise?Penwise.upgrade():toast('Plans need an internet connection.'),240);};
   s.querySelector('#st-auto').onchange=e=>localStorage.setItem('pdftools-autodl',e.target.checked?'1':'0');
   s.querySelector('#st-install').onclick=()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();}else toast(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share → Add to Home Screen':'Use your browser menu → Install app');};
   s.querySelector('#st-clear').onclick=async()=>{closeSheet();await new Promise(r=>setTimeout(r,220));if(await confirmSheet('Clear My Files?','All stored documents will be deleted from this device.','Delete all')){for(const m of await LIB.list())await LIB.remove(m.id);toast('My Files cleared');}};
@@ -3683,6 +3692,7 @@ function boot(){
   document.addEventListener('drop',async e=>{if(document.body.classList.contains('in-tool')||document.body.classList.contains('in-overlay'))return;e.preventDefault();const fs=[...(e.dataTransfer?.files||[])];if(!fs.length)return;const r=await importFilesToLibrary(fs);if(r)openReader(r);else toast(`${fs.length} file${fs.length>1?'s':''} added to My Files`);});
   LIB.onChange(()=>{if($('#view-files').classList.contains('active'))renderFiles();if($('#view-home').classList.contains('active'))renderHome();});
   initDropzoneLibraryButtons();
+  if(window.Penwise){Penwise.ad($('#ad-home'),'home');Penwise.ad($('#ad-tools'),'tools');}
   // Launch from OS "open with"/share target
   if('launchQueue' in window)launchQueue.setConsumer(async p=>{if(!p.files?.length)return;const fs=await Promise.all(p.files.map(h=>h.getFile()));const r=await importFilesToLibrary(fs);if(r)openReader(r);});
   route();
@@ -5160,8 +5170,10 @@ const AIS={
     const j=await r.json().catch(()=>({}));
     if(r.status===401&&!_retry){this.set(null);if(!await aiSignIn('Your session ended. Please sign in again.'))throw Object.assign(new Error('Sign in to use AI tools.'),{quiet:true});return this.call(task,content,max_tokens,true);}
     if(r.status===413)throw new Error('This file is too large to send to the AI. Try Compress PDF or a shorter file.');
+    if(window.Penwise&&Penwise.handleError(j,r.status))throw new Error(j.error||'Upgrade to continue.');
     if(!r.ok)throw new Error(j.error||('AI error '+r.status));
     if(j.remaining!=null){this.left=j.remaining;aiAcctRefresh();}
+    if(j.plan&&window.Penwise&&j.plan!==Penwise.plan())Penwise.refresh();
     return{text:j.text||'',cut:j.stop_reason==='max_tokens'};
   },
 };
@@ -5187,7 +5199,7 @@ function aiSignIn(msg){
           if(!j.access_token){say('Check your email and tap the link to confirm, then sign in here.');s.querySelectorAll('button').forEach(b=>b.disabled=false);return;}
           AIS.set(AIS.exp(j));
         }else AIS.set(AIS.exp(await AIS.auth('token?grant_type=password',{email:e,password:p})));
-        done=true;closeSheet();toast('Signed in');res(true);
+        done=true;closeSheet();toast('Signed in');window.Penwise&&Penwise.refresh();res(true);
       }catch(err){say(err.message,true);s.querySelectorAll('button').forEach(b=>b.disabled=false);}
     };
     s.querySelector('#ai-in').onclick=()=>go(false);s.querySelector('#ai-up').onclick=()=>go(true);
@@ -5195,11 +5207,13 @@ function aiSignIn(msg){
     setTimeout(()=>em.focus(),250);
   });
 }
-function aiSignOut(){AIS.set(null);AIS.left=null;toast('Signed out');}
+function aiSignOut(){AIS.set(null);AIS.left=null;window.Penwise&&Penwise.refresh();toast('Signed out');}
+window.PenwiseSignIn=msg=>aiSignIn(msg);
 function aiAcctRefresh(){
   const s=AIS.get(),u=s&&s.user;
   document.querySelectorAll('.ai-acct').forEach(el=>{
-    el.innerHTML=u?`${ic('checkc','ic-sm')}<span>Signed in as <b>${esc(u.email||'')}</b>${AIS.left!=null?` · ${AIS.left} AI request${AIS.left===1?'':'s'} left this month`:''}</span><button class="linkbtn" onclick="aiSignOut()">Sign out</button>`
+    const P=window.Penwise,pl=P?P.plan():'free',st=P&&P.status()||{};const left=AIS.left!=null?AIS.left:(st.ai_limit!=null?Math.max(0,st.ai_limit-st.ai_used):null);
+    el.innerHTML=u?`${ic('checkc','ic-sm')}<span><span class="pw-planpill ${pl!=='free'?'paid':''}">${P?P.PLAN_INFO[pl].name:'Free'}</span> ${esc(u.email||'')}${left!=null?` · ${left} AI request${left===1?'':'s'} left this month`:''}</span>${pl==='free'?'<button class="linkbtn" onclick="window.Penwise&&Penwise.upgrade()">Upgrade</button>':'<button class="linkbtn" onclick="window.Penwise&&Penwise.upgrade()">Plan</button>'}<button class="linkbtn" onclick="aiSignOut()">Sign out</button>`
       :`${ic('info','ic-sm')}<span>Uses AI with your free Penwise account. Only the document you choose is sent.</span><button class="linkbtn" onclick="aiSignIn()">Sign in</button>`;
   });
 }
@@ -5635,7 +5649,7 @@ Use Markdown only for "## " headings, "**bold**" and "- " bullet points. No tabl
 
   // 3. CONTRACTS
   const pc=aiPanel('ai-contract',`
-    <div class="seg" id="ct-seg"><button type="button" class="on" data-m="explain">Explain a contract</button><button type="button" data-m="draft">Draft a contract</button></div>
+    <div class="seg" id="ct-seg"><button type="button" class="on" data-m="explain">Explain a contract</button><button type="button" data-m="draft">Draft a contract <span class="pro-b" id="ct-pro">PRO</span></button></div>
     <div class="ai-warn">${ic('info','ic-sm')}<span>${AI_DISCLAIMER}</span></div>
     <div id="ct-explain">
       ${aiInputHTML('aic','Drop the contract you were given','PDF · Word · scan or photo of the pages')}
@@ -5689,6 +5703,7 @@ Use exactly this structure, with Markdown "## " headings, "- " bullet points and
   });
   aiWireAsk('aic',()=>aiGetDoc('aic'));
   $('#acd-run').onclick=()=>aiRun('acd','#acd-run',async()=>{
+    if(window.Penwise&&AIS.get()&&!Penwise.isPaid()){await Penwise.refresh();if(!Penwise.isPaid()){Penwise.upgrade({reason:'Drafting contracts is part of Penwise Pro. Explaining contracts stays available on Free.'});return;}}
     const t=CONTRACT_TYPES.find(x=>x[0]===$('#acd-type').value),det=$('#acd-details').value.trim();
     if(det.length<15)throw new Error('Describe the key terms first (who, what, how much, when).');
     const lang=$('#acd-lang').value||'English',country=$('#acd-country').value.trim(),plain=chipVal(pc,'style')!=='formal';
@@ -5781,6 +5796,7 @@ const SVG_AI={
     'ai-contract':['ai','Get a contract explained before you sign, or draft a new one'],'ai-translate':['ai','Translate documents into more than 50 languages']});
   const rest={...CATS};Object.keys(CATS).forEach(k=>delete CATS[k]);CATS.ai={t:'AI tools',c:'var(--c-ai)'};Object.assign(CATS,rest);
   aiBuildPanels();aiAcctRefresh();
+  if(window.Penwise){const pro=()=>{const b=$('#ct-pro');if(b)b.style.display=Penwise.isPaid()?'none':'';aiAcctRefresh();};Penwise.onChange(pro);pro();}
   // Home: AI tools row
   const books=[...document.querySelectorAll('#view-home .sec-h')].find(h=>/Books/.test(h.textContent));
   if(books){

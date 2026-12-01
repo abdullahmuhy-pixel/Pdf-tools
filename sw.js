@@ -4,7 +4,7 @@
 //     SW, install it, nuke the old cache, and pull fresh assets — guaranteed.
 //     Format: YYYYMMDD-N  (increment N if you push more than once per day)
 // ─────────────────────────────────────────────────────────────────────────────
-const BUILD = '20261201-6';
+const BUILD = '20261201-7';
 const CACHE  = `pdf-tools-${BUILD}`;
 
 // CDN libs to pre-cache (HTML files are intentionally NOT here — always fetched fresh)
@@ -54,7 +54,15 @@ self.addEventListener('fetch', e => {
   //    (Bookkeeping talks to Supabase and AI services — those must never be cached).
   if (url.pathname.endsWith('sw.js')) return;
   if (request.method !== 'GET') return;
-  if (/(^|\.)supabase\.co$|(^|\.)anthropic\.com$|(^|\.)google\.com$/.test(url.hostname)) return;
+  if (/(^|\.)supabase\.co$|(^|\.)anthropic\.com$|(^|\.)google\.com$|(^|\.)paystack\.co$|googlesyndication\.com$|doubleclick\.net$|googleadservices\.com$|gstatic\.com$/.test(url.hostname)) return;
+
+  // Plans and payments script: network-first so price or plan changes apply at once, with an offline copy
+  if (url.pathname.endsWith('/penwise.js')) {
+    e.respondWith(fetch(request, { cache: 'no-store' })
+      .then(r => { if (r.ok) { const c = r.clone(); caches.open(CACHE).then(x => x.put('./penwise.js', c)); } return r; })
+      .catch(() => caches.match('./penwise.js')));
+    return;
+  }
 
   // 2. HTML / navigation → NETWORK-FIRST, never cached
   //    index.html is a redirect; PDFTools.html is the app — both always fresh.

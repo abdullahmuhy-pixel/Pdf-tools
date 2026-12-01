@@ -53,6 +53,7 @@ Deno.serve(async (req: Request) => {
     return json({
       owned: await names(ownedIds), shared_owned: sharedOwned, joined: await names(joinedIds),
       login_deleted: !keepLogin,
+      subscription: (await admin.from("bd_plans").select("plan, source, auto_renew, expires_at").eq("user_id", user.id).maybeSingle()).data || null,
     });
   }
   if (body?.confirm !== "DELETE") return json({ error: "Confirmation missing." }, 400);
@@ -66,7 +67,9 @@ Deno.serve(async (req: Request) => {
   await admin.from("bd_members").delete().eq("user_id", user.id);
   await admin.from("bd_records").update({ updated_by: null }).eq("updated_by", user.id);
   await admin.from("bd_ai_usage").delete().is("org_id", null).eq("user_id", user.id);
+  await admin.from("bd_plans").delete().eq("user_id", user.id);
   await admin.from("bd_ai_usage").update({ user_id: null }).eq("user_id", user.id);
+  await admin.from("bd_ai_usage").update({ billed_to: null }).eq("billed_to", user.id);
   if (user.email) await admin.from("bd_invites").delete().eq("email", user.email.toLowerCase());
   await admin.from("bd_invites").update({ invited_by: null }).eq("invited_by", user.id);
   // 3. The login itself (only when it is not also an Ace account)

@@ -249,6 +249,7 @@ ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
 }
 @media(min-width:1600px){main,.appbar,.chips{max-width:1320px}}
 </style>
+<script src="./penwise.js"></script>
 </head>
 <body>
 <aside id="sidenav" aria-label="Main menu"><div class="sn-top"><button class="sn-burger" type="button" onclick="toggleNav()" title="Collapse or expand menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><a class="sn-brand" href="./PDFTools.html"><span class="lg"><svg viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></span><span>Penwise</span></a></div><a class="sn-i sn-cta" href="./PDFTools.html#scan" title="Scan a document"><svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span class="sn-label">Scan a document</span></a><div class="sn-h">Docs</div><a class="sn-i" href="./PDFTools.html" title="Home"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span class="sn-label">Home</span></a><a class="sn-i" href="./PDFTools.html#tools" title="All tools"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="sn-label">All tools</span></a><a class="sn-i" href="./PDFTools.html#files" title="My Files"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sn-label">My Files</span></a><a class="sn-i" href="./PDFTools.html#letterhead" title="Letterheads"><svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg><span class="sn-label">Letterheads</span></a><div class="sn-h">Books</div><button class="sn-i sn-books" type="button" data-tab="dashboard" onclick="go('dashboard')" title="Overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="sn-label">Overview</span></button><button class="sn-i" type="button" data-tab="bank" onclick="go('bank')" title="Bank"><svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg><span class="sn-label">Bank</span></button><button class="sn-i" type="button" data-tab="invoices" onclick="go('invoices')" title="Invoices"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span class="sn-label">Invoices</span></button><button class="sn-i" type="button" data-tab="reconcile" onclick="go('reconcile')" title="Reconcile"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><span class="sn-label">Reconcile</span></button><button class="sn-i" type="button" data-tab="reports" onclick="go('reports')" title="Reports"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg><span class="sn-label">Reports</span></button><button class="sn-i" type="button" data-tab="dataentry" onclick="go('dataentry')" title="Data entry"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg><span class="sn-label">Data entry</span></button><button class="sn-i" type="button" data-tab="settings" onclick="go('settings')" title="Books settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg><span class="sn-label">Books settings</span></button><div class="sn-spacer"></div><button class="sn-i" type="button" onclick="toggleTheme()" title="Light or dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="sn-label">Light or dark</span></button><button class="sn-i" type="button" onclick="accountSheet()" title="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span class="sn-label">Account</span></button></aside>
@@ -439,7 +440,11 @@ const api = {
     try { r = await fetch(SUPABASE_URL + '/functions/v1/' + name, {method:'POST', headers:{apikey:SUPABASE_KEY, Authorization:'Bearer ' + await this.token(), 'content-type':'application/json'}, body:JSON.stringify(body)}); }
     catch(e){ throw new Error('Could not reach the AI service. Check your internet connection.'); }
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || j.message || ('AI service error ' + r.status));
+    if (!r.ok){
+      if (window.Penwise && Penwise.handleError(j, r.status)) throw Object.assign(new Error(j.error || 'Upgrade to continue.'), {plan:true});
+      throw new Error(j.error || j.message || ('AI service error ' + r.status));
+    }
+    if (j.plan && window.Penwise && j.plan !== Penwise.plan()) Penwise.refresh();
     return j;
   }
 };
@@ -860,6 +865,7 @@ async function signOut(){
 async function afterLogin(){
   el('main').innerHTML = '<div class="empty">Loading…</div>';
   try { await api.rpc('bd_accept_invites'); } catch(e){}
+  if (window.Penwise) Penwise.refresh();
   await loadOrgs();
   if (!state.orgs.length) return renderOnboarding();
   const last = pref('lastOrg');
@@ -908,7 +914,10 @@ async function createWorkspace(){
     await flushNow();
     const id = await api.rpc('bd_create_org', {p_name:name, p_kind:kind, p_settings:{vatRegistered:vat, accounts:defaultAccounts(kind, currency), deFields:'Date, Name, Description, Amount', deInstructions:'', seq:0, currency, taxName:taxNm, taxRate: taxRt != null && taxRt >= 0 && taxRt < 100 ? taxRt : taxDefaults(currency)[1]}});
     await loadOrgs(); closeModal(); state.ui.tab = 'dashboard'; await openOrg(id); toast('Workspace created: ' + name); offerCapture();
-  } catch(e){ toast('Could not create workspace: ' + e.message); }
+  } catch(e){
+    if (/PLAN_LIMIT/.test(e.message) && window.Penwise){ closeModal(); return Penwise.upgrade({reason: e.message.replace(/^.*PLAN_LIMIT:\s*/, '')}); }
+    toast('Could not create workspace: ' + e.message);
+  }
 }
 async function switchClient(id){ await flushNow(); try { await openOrg(id); } catch(e){ toast(e.message); } }
 
@@ -933,10 +942,12 @@ function workspaceSheet(){
 function accountSheet(){
   const email = api.session && api.session.user ? api.session.user.email : '';
   showModal(`<h3 style="overflow:hidden;text-overflow:ellipsis">${esc(email)}</h3><p class="muted small" style="margin:0 0 10px">Signed in to Penwise Books</p>
+    ${window.Penwise ? `<button class="menu-item" onclick="closeModal();Penwise.upgrade()">${icon('chart')}<span><b>Plan: Penwise ${Penwise.PLAN_INFO[Penwise.plan()].name}</b><span class="mi-sub">${Penwise.isPaid() ? 'Manage your subscription' : 'Upgrade for more AI, more workspaces and your team'}</span></span></button>` : ''}
     <button class="menu-item" onclick="closeModal();toggleTheme()">${icon('sun')}Light or dark theme</button>
     <button class="menu-item" onclick="closeModal();go('settings')">${icon('gear')}Workspace settings and team</button>
     <a class="menu-item" href="./PDFTools.html" style="text-decoration:none">${icon('file')}Penwise Docs: PDF tools and scanner</a>
     <a class="menu-item" href="./privacy.html" style="text-decoration:none">${icon('file')}Privacy policy</a>
+    <a class="menu-item" href="./terms.html" style="text-decoration:none">${icon('file')}Terms of use</a>
     <button class="menu-item" onclick="closeModal();signOut()">${icon('logout')}Sign out</button>
     <button class="menu-item danger" onclick="deleteAccountFlow()">${icon('trash')}Delete my account</button>`);
 }
@@ -975,6 +986,7 @@ async function deleteAccountFlow(){
     <h3 style="margin-top:14px">Workspaces that will be deleted</h3>${list(p.owned)}
     ${p.shared_owned.length ? `<div class="notice n-warn">These are shared with other people and will be deleted for them too: ${p.shared_owned.map(esc).join(', ')}.</div>` : ''}
     <h3 style="margin-top:14px">Workspaces you will leave</h3>${list(p.joined)}
+    ${p.subscription && p.subscription.plan !== 'free' && p.subscription.auto_renew ? `<p class="small" style="color:var(--danger)"><b>Cancel your subscription first.</b> Deleting your account does not stop ${p.subscription.source === 'play' ? 'Google Play' : p.subscription.source === 'apple' ? 'the App Store' : 'card'} payments. <a href="#" onclick="closeModal();window.Penwise&&Penwise.upgrade();return false">Manage subscription</a></p>` : ''}
     <p class="muted small">${p.login_deleted ? 'Your login (email and password) will be deleted too.' : 'Your login is also used by Ace, so it is kept; only your Books data is deleted.'} Documents in Penwise Docs are stored on your device and are not affected.</p>
     <label style="margin-top:12px">Type DELETE to confirm<input id="delConfirm" autocomplete="off"></label>
     <div class="row" style="margin-top:14px"><button class="primary" style="background:var(--danger);border-color:var(--danger)" onclick="deleteAccountNow()">Delete permanently</button><button onclick="closeModal()">Cancel</button></div>`);
@@ -1714,7 +1726,11 @@ async function invite(){
   const email = el('invEmail').value.trim().toLowerCase(), role = el('invRole').value;
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return toast('Enter a valid email address.');
   try { await api.rest('POST', 'bd_invites', {org_id:client().id, email, role}, 'return=minimal'); toast('Invited ' + email + '.'); loadTeam(); }
-  catch(e){ toast(/duplicate|unique/i.test(e.message) ? 'That email is already invited.' : 'Could not invite: ' + e.message); }
+  catch(e){
+    if (/row-level security/i.test(e.message) && window.Penwise && client().role === 'owner' && Penwise.plan() !== 'business') return Penwise.upgrade({reason:'Inviting your team is part of Penwise Business.'});
+    if (/row-level security/i.test(e.message)) return toast('Inviting people needs the workspace owner to be on Penwise Business.');
+    toast(/duplicate|unique/i.test(e.message) ? 'That email is already invited.' : 'Could not invite: ' + e.message);
+  }
 }
 async function cancelInvite(id){ try { await api.rest('DELETE', `bd_invites?id=eq.${id}`); loadTeam(); } catch(e){ toast(e.message); } }
 async function setRole(userId, role){ try { await api.rest('PATCH', `bd_members?org_id=eq.${client().id}&user_id=eq.${userId}`, {role}, 'return=minimal'); toast('Role updated.'); } catch(e){ toast(e.message); loadTeam(); } }

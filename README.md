@@ -55,7 +55,13 @@ Everything runs in your browser. Your files never leave your device.
 - **Read Aloud:** listen to any document with the device's own voices (free, private, offline); the current sentence is highlighted, tap any sentence to jump, change speed and voice. Scans and photos are read by AI first
 - **Contracts:** *Explain* a contract before signing (money, dates, how to end it, risky clauses flagged Serious / Careful / Normal, questions to ask) or *Draft* one (service, employment, rental, NDA, sale, vehicle, loan, consulting, partnership or custom) for any country, then edit and save it
 - **Translate:** documents into 50+ languages (long documents in parts), save as Word or PDF (any script, including Arabic and Chinese), or listen to the translation
-- Uses the same free Penwise account as Books and the `bookdesk-ai` function with a personal monthly allowance (`PENWISE_AI_MONTHLY_LIMIT`, default 150). Only the chosen document is sent
+- Uses the same free Penwise account as Books. Only the chosen document is sent
+
+### 💳 Plans
+- **Free** (with a few ads): all PDF tools, read aloud, 10 AI requests a month, 1 Books workspace
+- **Pro** ($3.99/month or $39.99/year): no ads, 150 AI requests, contract drafting, 3 workspaces
+- **Business** ($9.99/month or $99.99/year): 1,000 AI requests shared with the team, team invites, 25 workspaces
+- Limits are enforced on the server (`bookdesk-ai`, `bd_create_org`, invite policy); payments through Google Play Billing (Android app), the App Store (iPhone app) or Paystack (website) via `penwise-billing` / `penwise-paystack`. Shared client code: `penwise.js`. Setup: [store/payments-and-ads-setup.md](store/payments-and-ads-setup.md)
 
 ### 📒 Penwise Books — `books.html`
 - **Bank statements:** import the bank's CSV, or let AI read a PDF or photo of the statement (opening + transactions must equal the closing balance)
