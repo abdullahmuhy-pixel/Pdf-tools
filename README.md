@@ -57,6 +57,10 @@ Everything runs in your browser. Your files never leave your device.
 - **Translate:** documents into 50+ languages (long documents in parts), save as Word or PDF (any script, including Arabic and Chinese), or listen to the translation
 - Uses the same free Penwise account as Books. Only the chosen document is sent
 
+### 📱 Apps
+- **Android** (Google Play): Trusted Web Activity in `android/`, built by `.github/workflows/android.yml`
+- **iPhone and iPad** (App Store): Capacitor app in `ios-app/` with StoreKit purchases, built and uploaded by `.github/workflows/ios.yml`. Setup: [ios-app/README.md](ios-app/README.md), listing: [store/app-store/listing.md](store/app-store/listing.md)
+
 ### 💳 Plans
 - **Free** (with a few ads): all PDF tools, read aloud, 10 AI requests a month, 1 Books workspace
 - **Pro** ($3.99/month or $39.99/year): no ads, 150 AI requests, contract drafting, 3 workspaces

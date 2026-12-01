@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0e1014">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -867,10 +867,11 @@ async function afterLogin(){
   try { await api.rpc('bd_accept_invites'); } catch(e){}
   if (window.Penwise) Penwise.refresh();
   await loadOrgs();
-  if (!state.orgs.length) return renderOnboarding();
+  if (!state.orgs.length){ renderOnboarding(); if (START_TAB === 'account') accountSheet(); return; }
   const last = pref('lastOrg');
   await openOrg(state.orgs.find(o => o.id === last) ? last : state.orgs[0].id);
   if (START_TAB === 'voice') openAssistant(false);
+  if (START_TAB === 'account') accountSheet();
   offerCapture();
 }
 
@@ -1861,12 +1862,12 @@ function captureFromHash(){
 }
 captureFromHash();
 const START_TAB = (() => {
-  const map = {overview:'dashboard', bank:'bank', invoices:'invoices', reconcile:'reconcile', reports:'reports', dataentry:'dataentry', settings:'settings', voice:'voice'};
+  const map = {overview:'dashboard', bank:'bank', invoices:'invoices', reconcile:'reconcile', reports:'reports', dataentry:'dataentry', settings:'settings', voice:'voice', account:'account'};
   const h = location.hash.slice(1);
   if (map[h]){ history.replaceState(null, '', location.pathname + location.search); return map[h]; }
   return null;
 })();
-if (START_TAB && START_TAB !== 'voice') state.ui.tab = START_TAB;
+if (START_TAB && START_TAB !== 'voice' && START_TAB !== 'account') state.ui.tab = START_TAB;
 // On phones, lists become cards: label every cell with its column name
 new MutationObserver(() => {
   document.querySelectorAll('.tablewrap table').forEach(t => {

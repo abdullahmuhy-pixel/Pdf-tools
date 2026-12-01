@@ -55,6 +55,21 @@ async function billing(action, extra){
   return j;
 }
 
+// ── iPhone app: connect the native StoreKit plugin (ios-app/native/PenwiseIAPPlugin.swift) ──
+const CAP = window.Capacitor && window.Capacitor.Plugins;
+if (!window.PenwiseIAP && CAP && CAP.PenwiseIAP){
+  const P = CAP.PenwiseIAP;
+  window.PenwiseIAP = {
+    prices: async ids => (await P.products({ids})).prices || {},
+    purchase: async id => {
+      try { return await P.purchase({id, appAccountToken: (S.get() && S.get().user && S.get().user.id) || undefined}); }
+      catch(e){ if (e && (e.code === 'CANCELLED' || /cancel/i.test(e.message || ''))){ const a = new Error('cancelled'); a.name = 'AbortError'; throw a; } throw e; }
+    },
+    restore: async () => (await P.restore()).transactions || [],
+    manage: () => P.manage(),
+  };
+}
+
 // ── Where the app is running ──
 const ENV = (() => {
   if (window.PenwiseIAP || (window.Capacitor && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'ios')) return 'ios';
@@ -197,6 +212,8 @@ function render(box, prices, opts){
     const src = st.source;
     if (src === 'play') return window.open(`https://play.google.com/store/account/subscriptions?sku=${encodeURIComponent(st.product_id || '')}&package=${CFG.playPackage}`, '_blank');
     if (src === 'apple') return window.PenwiseIAP && window.PenwiseIAP.manage ? window.PenwiseIAP.manage() : window.open('https://apps.apple.com/account/subscriptions', '_blank');
+    if (src === 'web' && ENV === 'ios'){ err.textContent = 'This subscription was bought on the Penwise website. To change or cancel it, sign in on the Penwise website in a web browser.'; return; }
+    if (src === 'play' && ENV === 'ios'){ err.textContent = 'This subscription was bought on Google Play. Manage it in the Play Store on your Android device.'; return; }
     if (src === 'web'){ try { const r = await billing('web_manage'); location.href = r.url; } catch(e){ err.textContent = e.message; } return; }
     err.textContent = 'This plan was added by Penwise support and does not renew.';
   };
@@ -301,7 +318,7 @@ body.pwp-open{overflow:hidden}
 
 window.Penwise = {
   config: CFG, env: ENV, PLAN_INFO, products: PRODUCTS,
-  status: () => status, refresh, plan, isPaid, upgrade, close, ad,
+  status: () => status, refresh, plan, isPaid, upgrade, close, ad, isIOS: () => ENV === 'ios',
   onChange: f => listeners.push(f),
   // For pages: turn a server answer into the upgrade screen when it is about plans
   handleError(j, status){
@@ -314,7 +331,31 @@ window.Penwise = {
   },
 };
 injectCss();
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', afterCheckout); else afterCheckout();
+function iosSetup(){
+  if (ENV !== 'ios' || !CAP) return;
+  document.documentElement.classList.add('pw-ios');
+  const b64 = async blob => { const u = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+  const shareNative = async (files) => {
+    if (!CAP.Filesystem || !CAP.Share) return false;
+    const urls = [];
+    for (const f of files){
+      const name = String(f.name || 'file').replace(/[\\/:*?"<>|]+/g, ' ');
+      const r = await CAP.Filesystem.writeFile({path: name, data: await b64(f), directory: 'CACHE'});
+      urls.push(r.uri);
+    }
+    try { await CAP.Share.share(urls.length === 1 ? {title: files[0].name, url: urls[0]} : {title: 'Files', files: urls}); }
+    catch(e){ if (!/cancel/i.test(e && e.message || '')) throw e; }
+    return true;
+  };
+  window.PenwiseShare = shareNative;
+  // Docs: downloads and sharing
+  if (typeof window.rawDownload === 'function') window.rawDownload = (blob, name) => { shareNative([new File([blob], name, {type: blob.type || ''})]).catch(e => note('Could not save: ' + e.message)); };
+  if (typeof window.shareFiles === 'function') window.shareFiles = async (files) => { try { return await shareNative(files); } catch(e){ note('Could not share: ' + e.message); return false; } };
+  // Books: exports
+  if (typeof window.download === 'function' && !window.rawDownload) window.download = (name, text, mime) => { shareNative([new File([text], name, {type: mime || 'text/plain'})]).catch(e => note('Could not save: ' + e.message)); };
+}
+const onReady = () => { iosSetup(); afterCheckout(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', onReady); else onReady();
 // Keep the plan fresh (cheap call; also re-checks store renewals on the server)
 if (S.get() && (!status || Date.now() - (status.at || 0) > 5 * 60 * 1000)) refresh();
 })();

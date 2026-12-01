@@ -1,0 +1,131 @@
+# Builds the Penwise iPhone/iPad app on a GitHub Mac and (optionally) uploads it to App Store Connect / TestFlight.
+# Run it from GitHub → Actions → "Build iPhone app" → Run workflow.
+#
+# Repository secrets needed (Settings → Secrets and variables → Actions):
+#   APPLE_TEAM_ID              – 10-character Team ID (developer.apple.com → Membership)
+#   APPSTORE_KEY_ID            – App Store Connect API key ID (Users and Access → Integrations → App Store Connect API, role "App Manager")
+#   APPSTORE_ISSUER_ID         – the Issuer ID shown on that page
+#   APPSTORE_API_KEY_P8        – the full contents of the downloaded AuthKey_XXXX.p8 file
+name: Build iPhone app
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version shown in the App Store (e.g. 1.0.0)"
+        required: true
+        default: "1.0.0"
+      build:
+        description: "Build number (must go up every upload: 1, 2, 3…)"
+        required: true
+        default: "1"
+      upload:
+        description: "Upload to App Store Connect (TestFlight)"
+        type: boolean
+        default: true
+
+jobs:
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check secrets
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+        run: |
+          for v in TEAM KEY ISSUER P8; do
+            if [ -z "${!v}" ]; then echo "::error::Add the APPLE_TEAM_ID, APPSTORE_KEY_ID, APPSTORE_ISSUER_ID and APPSTORE_API_KEY_P8 secrets first (see ios-app/README.md)."; exit 1; fi
+          done
+
+      - name: Install Capacitor
+        run: npm install --no-audit --no-fund
+
+      - name: Copy the web app into the iPhone app
+        run: node scripts/prepare-www.mjs
+
+      - name: Create and sync the Xcode project
+        run: |
+          [ -d ios ] || npx cap add ios
+          npx cap sync ios
+
+      - name: App icon and launch screen
+        run: npx @capacitor/assets generate --ios --iconBackgroundColor '#e0402a' --splashBackgroundColor '#0e1014' --splashBackgroundColorDark '#0e1014'
+
+      - name: Add Penwise native code and settings
+        env:
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
+          TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          gem install xcodeproj --no-document >/dev/null
+          ruby scripts/configure-ios.rb
+          bash scripts/info-plist.sh
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" ios/App/App/Info.plist || true
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${BUILD}" ios/App/App/Info.plist || true
+
+      - name: API key
+        env:
+          P8: ${{ secrets.APPSTORE_API_KEY_P8 }}
+          KEY: ${{ secrets.APPSTORE_KEY_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$P8" > "$RUNNER_TEMP/keys/AuthKey_${KEY}.p8"
+
+      - name: Archive
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Penwise.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${KEY}.p8" -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER" \
+            DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Automatic \
+            archive | tail -n 40
+          test -d "$RUNNER_TEMP/Penwise.xcarchive"
+
+      - name: Export (and upload)
+        env:
+          TEAM: ${{ secrets.APPLE_TEAM_ID }}
+          KEY: ${{ secrets.APPSTORE_KEY_ID }}
+          ISSUER: ${{ secrets.APPSTORE_ISSUER_ID }}
+          UPLOAD: ${{ inputs.upload }}
+        run: |
+          DEST=export; [ "$UPLOAD" = "true" ] && DEST=upload
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>${DEST}</string>
+            <key>teamID</key><string>${TEAM}</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Penwise.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey_${KEY}.p8" -authenticationKeyID "$KEY" -authenticationKeyIssuerID "$ISSUER" | tail -n 30
+          rm -rf "$RUNNER_TEMP/keys"
+
+      - name: Keep the build
+        if: ${{ !inputs.upload }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: penwise-ios-${{ inputs.version }}-${{ inputs.build }}
+          path: ${{ runner.temp }}/export

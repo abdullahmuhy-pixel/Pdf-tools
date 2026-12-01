@@ -1,0 +1,17 @@
+{
+  "appId": "com.abdullahmuhy.penwise",
+  "appName": "Penwise",
+  "webDir": "www",
+  "backgroundColor": "#0e1014",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0e1014",
+    "scheme": "Penwise",
+    "limitsNavigationsToAppBoundDomains": false,
+    "preferredContentMode": "mobile"
+  },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0e1014", "showSpinner": false },
+    "StatusBar": { "overlaysWebView": true, "style": "DARK" }
+  }
+}
