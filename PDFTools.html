@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
-<meta name="description" content="38 PDF tools in your browser — PDF editor, fill & sign, letterheads, reader, document scanner, — merge, split, sign, OCR, redact, watermark and more. No uploads, no server, works offline."/>
-<meta property="og:title" content="PDF Tools — reader, scanner & 36 tools, no uploads"/>
+<meta name="description" content="Kalamu: a document scanner, PDF editor, reader and 38 PDF tools that run on your device, plus Kalamu Books for AI and voice bookkeeping."/>
+<meta property="og:title" content="Kalamu — documents and books in one app"/>
 <meta property="og:description" content="Merge, split, sign, OCR, redact, watermark and more. Everything runs in your browser. No uploads. No server. Fully offline."/>
 <meta property="og:image" content="https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-512.png"/>
 <meta property="og:url" content="https://abdullahmuhy-pixel.github.io/Pdf-tools"/>
 <meta property="og:type" content="website"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="PDF Tools — reader, scanner & 36 tools"/>
+<meta name="twitter:title" content="Kalamu — documents and books in one app"/>
 <meta name="twitter:description" content="Merge, split, sign, OCR, redact, watermark and more. No uploads. No server."/>
 <meta name="twitter:image" content="https://abdullahmuhy-pixel.github.io/Pdf-tools/icon-512.png"/>
 <meta name="theme-color" content="#0e1014"/>
@@ -17,7 +17,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 <link rel="manifest" href="./manifest.json"/>
 <link rel="apple-touch-icon" href="./icon-192.png"/>
-<title>PDF Tools</title>
+<title>Kalamu — documents and books</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@600&family=Great+Vibes&family=Caveat:wght@600&family=Pacifico&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -251,7 +251,7 @@ body.light .search-wrap{background:#f0f0f0}
   --accent-soft:rgba(240,86,58,.13);--ok:#22c55e;--warn:#f59e0b;--danger:#ef4444;
   --shadow:0 10px 30px rgba(0,0,0,.45);--radius:16px;--nav-h:64px;
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
-  --c-convert:#3b82f6;--c-organize:#8b5cf6;--c-optimize:#0ea5a4;--c-security:#ef4444;--c-scan:#f59e0b;--c-edit:#ec4899;
+  --c-books:#10b981;--c-convert:#3b82f6;--c-organize:#8b5cf6;--c-optimize:#0ea5a4;--c-security:#ef4444;--c-scan:#f59e0b;--c-edit:#ec4899;
 }
 body.light{
   --bg:#f4f5f8;--surface:#ffffff;--surface2:#f1f3f6;--surface3:#e6e9ee;--border:#e2e5ea;
@@ -608,6 +608,10 @@ body.light #rd-scroll{background:#e4e7ec}
 .lh-banner .bi{width:46px;height:46px;border-radius:14px;background:var(--c-edit);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .lh-banner .bi svg{stroke:#fff;width:24px;height:24px}
 .lh-banner b{font-size:14.5px;display:block}.lh-banner span{font-size:12px;color:var(--text2);line-height:1.4}
+.books-card{margin:0 18px;border-radius:20px;padding:16px;background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(16,185,129,.04));border:1px solid rgba(16,185,129,.35);display:flex;align-items:center;gap:14px;color:var(--text);text-decoration:none}
+.books-card .bk-ic{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#34d399,#059669);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(16,185,129,.35)}
+.books-card .bk-ic svg{stroke:#fff;width:24px;height:24px}
+.books-card b{font-size:15px;display:block;margin-bottom:2px}.books-card span{font-size:12.5px;color:var(--text2);line-height:1.45}
 .fbadge{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:var(--c-edit);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 /* ─ Scanner ─ */
 #scanner{position:fixed;inset:0;z-index:70;background:#000;color:#fff;display:none;flex-direction:column;user-select:none;-webkit-user-select:none}
@@ -684,18 +688,20 @@ body.light #rd-scroll{background:#e4e7ec}
   <!-- HOME -->
   <section class="view" id="view-home">
     <div class="appbar">
-      <div class="brand"><div class="brand-logo"><svg class="ic" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg></div><div class="brand-name">PDF Tools</div></div>
+      <div class="brand"><div class="brand-logo"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></div><div class="brand-name">Kalamu</div></div>
       <button class="ibtn" id="home-theme" aria-label="Toggle theme"></button>
       <button class="ibtn" id="home-settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
-    <div class="searchbar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="home-q" type="search" placeholder="Search 38 tools…" readonly/></div>
+    <div class="searchbar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="home-q" type="search" placeholder="Search tools…" readonly/></div>
     <div class="hero-actions" id="hero-actions"></div>
     <div class="scan-hero" id="scan-hero">
       <div class="sh-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></div>
       <div style="position:relative;z-index:1"><h3>Scan a document</h3><p>Auto edge detection, perspective fix, and clean black &amp; white or colour filters.</p></div>
     </div>
     <div class="lh-banner" onclick="openTool('letterhead')"><div class="bi"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M4 7h16"/><path d="M8 11h8M8 14.5h8M8 18h5"/></svg></div><div style="flex:1"><b>Letterheads &amp; letters</b><span>Design your company letterhead or upload yours, then write letters on it.</span></div><svg class="ic" viewBox="0 0 24 24" style="color:var(--text3)"><polyline points="9 18 15 12 9 6"/></svg></div>
-    <div class="lh-banner" onclick="location.href='./books.html'"><div class="bi" style="background:var(--c-convert)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><div style="flex:1"><b>Bookkeeping<span class="fbadge" style="background:var(--c-convert)">NEW</span></b><span>Bank statements, invoices, VAT and reports, with AI reading and voice. Scan a receipt, then add it to your books.</span></div><svg class="ic" viewBox="0 0 24 24" style="color:var(--text3)"><polyline points="9 18 15 12 9 6"/></svg></div>
+    <div class="sec-h"><h2>Books</h2><a href="./books.html">Open Books</a></div>
+    <a class="books-card" href="./books.html"><div class="bk-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg></div><div style="flex:1;min-width:0"><b>Kalamu Books</b><span>Bank statements, invoices, VAT and reports, kept with AI and voice. Scan a receipt, then tap <i>Add to Books</i>.</span></div></a>
+    <div class="hero-actions" style="margin-top:10px"><a class="hero-act" href="./books.html#voice" style="text-decoration:none"><div class="hi" style="background:var(--c-books)"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><span>Speak an entry</span></a><a class="hero-act" href="./books.html#invoices" style="text-decoration:none"><div class="hi" style="background:var(--c-edit)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div><span>Invoices</span></a><a class="hero-act" href="./books.html#bank" style="text-decoration:none"><div class="hi" style="background:var(--c-convert)"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></div><span>Bank</span></a><a class="hero-act" href="./books.html#reports" style="text-decoration:none"><div class="hi" style="background:var(--c-organize)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/></svg></div><span>Reports</span></a></div>
     <div id="home-recent"></div>
     <div class="sec-h"><h2>Popular tools</h2><a onclick="go('tools')">All tools</a></div>
     <div class="tgrid" id="home-popular"></div>
@@ -717,7 +723,7 @@ body.light #rd-scroll{background:#e4e7ec}
 
   <!-- TOOLS -->
   <section class="view" id="view-tools">
-    <div class="appbar"><div class="view-title">All tools</div></div>
+    <div class="appbar"><div class="view-title">All tools</div><button class="ibtn" onclick="openSettings()" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button></div>
     <div class="searchbar"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.6" y2="16.6"/></svg><input id="tools-q" type="search" placeholder="What do you want to do?" autocomplete="off"/></div>
     <div class="chips" id="tools-chips"></div>
     <div id="tools-list"></div>
@@ -726,10 +732,10 @@ body.light #rd-scroll{background:#e4e7ec}
 
 <nav id="bnav"><div class="bn-in">
   <button class="bn" data-v="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
-  <button class="bn" data-v="files"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</button>
-  <div><div class="bn-fab" id="bn-scan" role="button" aria-label="Scan"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>
   <button class="bn" data-v="tools"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tools</button>
-  <button class="bn" id="bn-more"><svg class="ic" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+  <div><div class="bn-fab" id="bn-scan" role="button" aria-label="Scan"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></div></div>
+  <button class="bn" data-v="files"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</button>
+  <a class="bn" href="./books.html" style="text-decoration:none"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Books</a>
 </div></nav>
 
 <div class="selbar" id="selbar"><button class="ibtn ghost" id="sel-cancel"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><span class="cnt" id="sel-count">0 selected</span>
@@ -746,7 +752,7 @@ body.light #rd-scroll{background:#e4e7ec}
 <div id="home">
   <div id="engine-banner"><div class="spinner"></div>Loading PDF engine — tools will be ready shortly…</div>
   <div class="top-bar">
-    <div><div class="app-title">PDF Tools</div><div class="app-sub">Everything you need for your PDFs</div></div>
+    <div><div class="app-title">Kalamu</div><div class="app-sub">Everything you need for your PDFs</div></div>
     <div class="top-icons"><button class="icon-btn" id="btn-install-icon" style="display:none" title="Install app">📲</button><button class="icon-btn" id="btn-theme" title="Toggle theme">🌙</button></div>
   </div>
   <div class="search-wrap">
@@ -765,7 +771,7 @@ body.light #rd-scroll{background:#e4e7ec}
 
 <!-- ██ INSTALL BANNER ██ -->
 <div id="install-banner">
-  <span>📲 Install PDF Tools for offline use</span>
+  <span>📲 Install Kalamu for offline use</span>
   <button class="btn btn-primary" style="padding:7px 16px;font-size:12px" id="btn-install-accept">Install</button>
   <button class="btn btn-ghost" style="padding:7px 12px;font-size:12px" id="btn-install-dismiss">✕</button>
 </div>
@@ -3486,7 +3492,7 @@ async function fileMenu(id){
     <button class="menu-item" data-a="share">${ic('share')}Share</button>
     <button class="menu-item" data-a="dl">${ic('download')}Download</button>
     <button class="menu-item" data-a="tool">${ic('grid')}Use with a tool…</button>
-    ${isPdf||isImg?`<button class="menu-item" data-a="books">${ic('book')}Add to Bookkeeping</button>`:''}
+    ${isPdf||isImg?`<button class="menu-item" data-a="books">${ic('book')}Add to Books</button>`:''}
     <button class="menu-item" data-a="rename">${ic('pencil')}Rename</button>
     <button class="menu-item" data-a="dup">${ic('copy')}Duplicate</button>
     <button class="menu-item danger" data-a="del">${ic('trash')}Delete</button>`);
@@ -3528,7 +3534,7 @@ function openSettings(){
     <div class="settings-row"><div class="sr-t"><b>Download results automatically</b><span>Also save each result to your Downloads folder</span></div><label class="toggle"><input type="checkbox" id="st-auto" ${auto?'checked':''}><span class="toggle-slider"></span></label></div>
     <div class="settings-row"><div class="sr-t"><b>Install app</b><span>Add to home screen and use offline</span></div><button class="btn btn-ghost" id="st-install" style="padding:8px 14px!important">Install</button></div>
     <div class="settings-row"><div class="sr-t"><b>Clear My Files</b><span>Delete every stored document</span></div><button class="btn btn-ghost" id="st-clear" style="padding:8px 14px!important;color:var(--danger)!important">Clear</button></div>
-    <div class="settings-row"><div class="sr-t"><b>About</b><span>PDF Tools · open source · MIT licence</span></div></div>`);
+    <div class="settings-row"><div class="sr-t"><b>About</b><span>Kalamu: Docs and Books · open source · MIT licence</span></div></div>`);
   s.querySelectorAll('#st-theme button').forEach(b=>{b.classList.toggle('on',b.dataset.v===theme);b.onclick=()=>{setTheme(b.dataset.v);s.querySelectorAll('#st-theme button').forEach(x=>x.classList.toggle('on',x===b));};});
   s.querySelector('#st-auto').onchange=e=>localStorage.setItem('pdftools-autodl',e.target.checked?'1':'0');
   s.querySelector('#st-install').onclick=()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();}else toast(/iphone|ipad/i.test(navigator.userAgent)?'In Safari, tap Share → Add to Home Screen':'Use your browser menu → Install app');};
@@ -3562,7 +3568,7 @@ function boot(){
   $('#home-theme').onclick=()=>setTheme(document.body.classList.contains('light')?'dark':'light');
   $('#home-settings').onclick=openSettings;
   document.querySelectorAll('#bnav .bn[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
-  $('#bn-more').onclick=openSettings;
+  if($('#bn-more'))$('#bn-more').onclick=openSettings;
   $('#bn-scan').onclick=()=>openScanner();
   $('#scan-hero').onclick=()=>openScanner();
   // whole-window drag & drop of files onto the home screen
@@ -4973,7 +4979,7 @@ const scBlob=(cv,type,q)=>new Promise(r=>cv.toBlob(r,type,q));
 async function scSavePdf(){
   if(!SC.pages.length)return;const opt=await scSaveOptions('PDF');if(!opt)return;
   scBusy(true,'Creating PDF…');
-  try{await waitForPdfLib();const{PDFDocument}=PDFLib;const doc=await PDFDocument.create();doc.setTitle(opt.name);doc.setCreator('PDF Tools');doc.setProducer('PDF Tools scanner');
+  try{await waitForPdfLib();const{PDFDocument}=PDFLib;const doc=await PDFDocument.create();doc.setTitle(opt.name);doc.setCreator('Kalamu');doc.setProducer('PDF Tools scanner');
     for(const[i,p]of SC.pages.entries()){scQ('#sc-busy-t').textContent=`Creating PDF… ${i+1}/${SC.pages.length}`;await scTick();const cv=await scProcess(p);
       const png=p.filter==='bw';const blob=await scBlob(cv,png?'image/png':'image/jpeg',.88);const bytes=await blob.arrayBuffer();const img=png?await doc.embedPng(bytes):await doc.embedJpg(bytes);
       let PW,PH;if(opt.size==='a4'){[PW,PH]=[595.28,841.89];}else if(opt.size==='letter'){[PW,PH]=[612,792];}else{PW=595.28;PH=PW*cv.height/cv.width;}

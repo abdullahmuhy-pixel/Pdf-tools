@@ -1,7 +1,7 @@
 {
-  "name": "PDF Tools",
-  "short_name": "PDF Tools",
-  "description": "PDF reader, document scanner, 36 PDF tools and AI bookkeeping — merge, split, sign, OCR, invoices, bank statements and reports.",
+  "name": "Kalamu — documents and books",
+  "short_name": "Kalamu",
+  "description": "Scan, edit and sign documents on your device, and keep your books with AI and voice. PDF tools, reader, scanner and bookkeeping in one app.",
   "start_url": "./PDFTools.html",
   "scope": "./",
   "display": "standalone",
@@ -11,7 +11,8 @@
   "lang": "en",
   "categories": [
     "productivity",
-    "utilities"
+    "business",
+    "finance"
   ],
   "icons": [
     {
@@ -45,9 +46,9 @@
       "description": "Combine multiple PDFs"
     },
     {
-      "name": "Bookkeeping",
+      "name": "Books",
       "url": "./books.html",
-      "description": "Books, invoices and reports with AI and voice"
+      "description": "Kalamu Books: bookkeeping with AI and voice"
     },
     {
       "name": "Sign PDF",

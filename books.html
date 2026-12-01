@@ -7,99 +7,220 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>Bookkeeping — PDF Tools</title>
+<title>Kalamu Books</title>
 <style>
-:root{--bg:#0e1014;--card:#171a20;--card2:#1f232b;--ink:#eef1f6;--muted:#a2aab8;--line:#2a2f39;--line2:#3a404c;--accent:#f0563a;--accent-ink:#fff;--accent-weak:rgba(240,86,58,.14);--good:#22c55e;--good-weak:rgba(34,197,94,.13);--bad:#f87171;--bad-weak:rgba(239,68,68,.14);--warn:#f59e0b;--warn-weak:rgba(245,158,11,.14);--info:#7aa7ff;--info-weak:rgba(59,130,246,.15);--edit:#2a2410;--scrim:rgba(0,0,0,.6);color-scheme:dark}
-body.light{--bg:#f4f5f8;--card:#fff;--card2:#f1f3f6;--ink:#12151b;--muted:#525b69;--line:#e2e5ea;--line2:#c9ced6;--accent-weak:rgba(240,86,58,.1);--good:#15803d;--good-weak:#e6f4ea;--bad:#c62828;--bad-weak:#fdecea;--warn:#8a5a00;--warn-weak:#fff6dd;--info:#1d4ed8;--info-weak:#e8f0fe;--edit:#fffbea;--scrim:rgba(20,25,35,.45);color-scheme:light}
+/* Kalamu design system — shared with Kalamu Docs (PDFTools.html) */
+:root{
+  --bg:#0e1014;--surface:#171a20;--surface2:#1f232b;--surface3:#272c36;--border:#2a2f39;
+  --text:#eef1f6;--text2:#a2aab8;--text3:#6c7483;--accent:#f0563a;--accent2:#d8452b;--accent-soft:rgba(240,86,58,.13);
+  --ok:#22c55e;--warn:#f59e0b;--danger:#ef4444;--shadow:0 10px 30px rgba(0,0,0,.45);--nav-h:64px;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+  --c-books:#10b981;--c-convert:#3b82f6;--c-organize:#8b5cf6;--c-optimize:#0ea5a4;--c-scan:#f59e0b;--c-edit:#ec4899;
+  --card:var(--surface);--card2:var(--surface2);--ink:var(--text);--muted:var(--text2);--line:var(--border);--line2:var(--surface3);
+  --good:#34d399;--good-weak:rgba(16,185,129,.15);--bad:#f87171;--bad-weak:rgba(239,68,68,.15);--warn-weak:rgba(245,158,11,.15);
+  --info:#8ab4ff;--info-weak:rgba(59,130,246,.16);--edit:rgba(245,158,11,.07);color-scheme:dark}
+body.light{--bg:#f4f5f8;--surface:#fff;--surface2:#f1f3f6;--surface3:#e6e9ee;--border:#e2e5ea;--text:#12151b;--text2:#525b69;--text3:#8a93a2;
+  --accent-soft:rgba(240,86,58,.1);--shadow:0 10px 30px rgba(20,25,35,.12);--good:#047857;--good-weak:#e3f6ee;--bad:#c62828;--bad-weak:#fdecea;
+  --warn:#a16207;--warn-weak:#fff4d6;--info:#1d4ed8;--info-weak:#e8f0fe;--edit:#fffbea;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font:14px/1.45 'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-a{color:var(--accent)}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 20px;flex-wrap:wrap}
-.brand{font-weight:700;font-size:17px;margin-right:6px}
-.brand span{color:var(--accent)}
-nav{display:flex;gap:2px;padding:0 14px;overflow-x:auto}
-nav button{border:0;border-radius:0;background:none!important;padding:10px 12px;font:inherit;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
-nav button.on{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
-main{max-width:1240px;margin:0 auto;padding:20px 20px 100px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px}
-h2{font-size:18px;margin:0 0 12px} h3{font-size:15px;margin:0 0 10px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(var(--nav-h) + var(--safe-b) + 24px)}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.ic{width:20px;height:20px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* App bar + section chips */
+#hdr{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--border) 60%,transparent)}
+.appbar{display:flex;align-items:center;gap:10px;padding:calc(14px + var(--safe-t)) 18px 10px;max-width:1100px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ff7a4d,#e0402a);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(240,86,58,.35);flex-shrink:0}
+.brand-logo .ic{width:20px;height:20px;stroke:#fff}
+.brand-name{font-size:20px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
+.ws-pill{display:flex;align-items:center;gap:8px;min-width:0;max-width:340px;padding:7px 10px 7px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--text);font-weight:600}
+.ws-pill .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-pill .ic{width:16px;height:16px;color:var(--text3)}
+.ibtn{width:40px;height:40px;border-radius:12px;border:none;background:var(--surface2);color:var(--text2);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:0}
+.ibtn:hover{background:var(--surface3);color:var(--text)}
+.sync{font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--ok);flex-shrink:0}
+.sync.busy i{background:var(--warn)}.sync.err i{background:var(--danger)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 18px 12px;scrollbar-width:none;max-width:1100px;margin:0 auto}
+.chips::-webkit-scrollbar{display:none}
+.chip2{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip2 .ic{width:15px;height:15px}
+.chip2:hover{background:var(--surface2)}
+.chip2.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+main{max-width:1100px;margin:0 auto;padding:10px 18px 24px}
+/* Surfaces */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+h2{font-size:18px;font-weight:700;letter-spacing:-.25px;margin:0 0 12px}h3{font-size:15px;font-weight:700;margin:0 0 10px}
+.page-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.page-h h1{font-size:24px;font-weight:700;letter-spacing:-.4px;margin:0;flex:1}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card2)}
-.stat b{display:block;font-size:20px}
-.stat small{color:var(--muted)}
-button{font:inherit;border:1px solid var(--line);background:var(--card2);border-radius:9px;padding:6px 11px;cursor:pointer;color:var(--ink)}
-button:hover{border-color:var(--line2)}
-button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button.danger{color:var(--bad)}
-button.small{padding:2px 7px;font-size:12px}
-button:disabled{opacity:.5;cursor:default}
-input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:9px;padding:6px 8px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.stat{border-radius:14px;padding:14px;background:var(--surface2)}
+.stat small{display:block;color:var(--text2);font-size:12px;font-weight:500}
+.stat b{display:block;font-size:20px;font-weight:700;letter-spacing:-.3px;margin-top:3px;font-variant-numeric:tabular-nums}
+/* Controls */
+button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:12px;padding:9px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+button:hover{background:var(--surface3)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.primary:hover{background:var(--accent2)}
+button.danger{color:var(--danger)}
+button.small{padding:5px 10px;font-size:12px;border-radius:9px}
+button:disabled{opacity:.45;cursor:default}
+button .ic{width:17px;height:17px}
+input,select,textarea{font:inherit;font-size:14px;border:1px solid var(--border);border-radius:11px;padding:9px 11px;background:var(--bg);color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 textarea{width:100%}
-label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
-label.inline{flex-direction:row;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--text2)}
+label.inline{flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--text)}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.grid.stats.s3{grid-template-columns:repeat(3,1fr)}.grid.stats.s4{grid-template-columns:repeat(4,1fr)}
+/* Page toolbars */
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.acct-sel{max-width:260px;font-weight:600}
+.filters{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}.filters input[type=search]{flex:1;min-width:180px}
+.bulkbar{display:none;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:var(--accent-soft);margin-bottom:10px}
+.bulkbar select{max-width:240px}
+/* Tables */
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font-size:12px;color:var(--muted);font-weight:600;background:var(--card2);position:sticky;top:0;z-index:1}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-size:11.5px;color:var(--text3);font-weight:600;background:var(--surface);position:sticky;top:0;z-index:1}
+tbody tr:last-child td{border-bottom:none}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.total td{font-weight:700;border-top:2px solid var(--line)}
-.neg{color:var(--bad)} .pos{color:var(--good)}
-.tablewrap{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:12px}
-td select{max-width:200px;padding:3px 5px}
-.badge{display:inline-block;padding:1px 7px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
-.b-good{background:var(--good-weak);color:var(--good)} .b-bad{background:var(--bad-weak);color:var(--bad)} .b-warn{background:var(--warn-weak);color:var(--warn)} .b-info{background:var(--info-weak);color:var(--info)}
-.muted{color:var(--muted)} .spacer{flex:1} .small{font-size:12px}
-.notice{padding:10px 12px;border-radius:8px;margin:8px 0}
-.n-good{background:var(--good-weak)} .n-bad{background:var(--bad-weak)} .n-warn{background:var(--warn-weak)} .n-info{background:var(--info-weak)}
-#modal{position:fixed;inset:0;background:var(--scrim);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:20}
-#modal .box{background:var(--card);border:1px solid var(--line);border-radius:18px;max-width:860px;width:100%;padding:20px}
-#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:500;padding:9px 16px;border-radius:8px;display:none;z-index:30;max-width:90vw}
-.empty{padding:28px;text-align:center;color:var(--muted)}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
-td[contenteditable]{background:var(--edit);min-width:80px}
-ol.steps li{margin-bottom:4px}
-.auth{max-width:400px;margin:60px auto}
-.auth input{width:100%}
-#mic{position:fixed;right:22px;bottom:22px;width:62px;height:62px;border-radius:50%;background:var(--accent);border:0;color:#fff;box-shadow:0 8px 22px rgba(240,86,58,.4);display:none;align-items:center;justify-content:center;z-index:15}
-#mic svg{width:28px;height:28px}
+tr.total td{font-weight:700;border-top:1px solid var(--surface3)}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+.tablewrap{max-height:64vh;overflow:auto;border:1px solid var(--border);border-radius:14px}
+.tablewrap tbody tr:hover td{background:color-mix(in srgb,var(--surface2) 55%,transparent)}
+td select{max-width:210px;padding:6px 8px;font-size:13px}
+td[contenteditable]{background:var(--edit);min-width:80px;outline:none}td[contenteditable]:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+/* Badges, notices, empty */
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}
+.b-good{background:var(--good-weak);color:var(--good)}.b-bad{background:var(--bad-weak);color:var(--bad)}.b-warn{background:var(--warn-weak);color:var(--warn)}.b-info{background:var(--info-weak);color:var(--info)}
+.muted{color:var(--text2)}.spacer{flex:1}.small{font-size:12px}
+.notice{padding:11px 13px;border-radius:12px;margin:10px 0;font-size:13.5px}
+.n-good{background:var(--good-weak)}.n-bad{background:var(--bad-weak)}.n-warn{background:var(--warn-weak)}.n-info{background:var(--info-weak)}
+.empty{padding:36px 20px;text-align:center;color:var(--text2)}
+.empty .eic{width:64px;height:64px;border-radius:20px;background:var(--surface2);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.empty .eic .ic{width:28px;height:28px;stroke:var(--text3)}
+ol.steps{padding-left:20px;margin:0}ol.steps li{margin-bottom:6px}
+.action{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:6px 0;background:var(--surface2)}
+/* Quick actions (same pattern as Kalamu Docs home) */
+.qa{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.qa button{flex-direction:column;gap:9px;padding:15px 6px 13px;border-radius:18px;background:var(--surface);font-size:12.5px;line-height:1.25;text-align:center}
+.qa button:hover{border-color:var(--text3);background:var(--surface)}
+.qa .hi{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+.qa .hi .ic{width:23px;height:23px;stroke:#fff}
+/* Workspace type picker */
+.kind{flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--border);border-radius:14px;padding:13px;background:var(--surface2);text-align:left;color:var(--text);font-weight:500}
+.kind b{font-weight:700}.kind.on{border-color:var(--accent);background:var(--accent-soft)}
+/* Sheet (phones) / dialog (desktop) */
+#modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#modal .box{background:var(--surface);border:1px solid var(--border);border-radius:22px;max-width:760px;width:100%;padding:20px;box-shadow:var(--shadow);max-height:calc(100vh - 48px);overflow:auto;animation:sheetIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;padding:12px 8px;border:none;background:none;color:var(--text);font-size:14.5px;font-weight:500;border-radius:12px;text-align:left;justify-content:flex-start}
+.menu-item:hover{background:var(--surface2)}.menu-item .ic{color:var(--text2)}.menu-item.danger,.menu-item.danger .ic{color:var(--danger)}
+.menu-item .mi-sub{display:block;font-size:12px;color:var(--text3);font-weight:500}
+.menu-item.cur{background:var(--accent-soft)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + var(--safe-b) + 18px);z-index:120;background:#22262e;color:#fff;padding:11px 16px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.35);display:none;max-width:92vw;animation:sheetIn .2s ease}
+/* Bottom navigation — identical to Kalamu Docs */
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);padding-bottom:var(--safe-b)}
+#bnav .bn-in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h);align-items:center}
+.bn{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--text3);font-size:10.5px;font-weight:600;padding:6px 0;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.bn .ic{width:22px;height:22px}.bn.on{color:var(--accent)}
+.bn-fab{width:56px;height:56px;margin:-26px auto 0;border-radius:18px;background:linear-gradient(135deg,#ff7a4d,#e0402a);border:4px solid var(--bg);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 8px 22px rgba(240,86,58,.45)}
+.bn-fab .ic{width:26px;height:26px;stroke:#fff}
+/* Voice button — Books colour */
+#mic{position:fixed;right:18px;bottom:calc(var(--nav-h) + var(--safe-b) + 16px);width:56px;height:56px;border-radius:18px;padding:0;background:linear-gradient(135deg,#34d399,#059669);border:none;color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.4);display:none;z-index:35}
+#mic .ic{width:26px;height:26px;stroke:#fff}
 .listening{animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}70%{box-shadow:0 0 0 14px rgba(198,40,40,0)}100%{box-shadow:0 0 0 0 rgba(198,40,40,0)}}
-.action{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--card2)}
-.kind{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--card2);text-align:left;color:var(--ink)}
-.kind.on{border-color:var(--accent);background:var(--accent-weak)}
-/* PDF Tools integration */
-.backlink{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
-.backlink:hover{color:var(--ink)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 16px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+/* Sign-in */
+.auth{max-width:420px;margin:36px auto}
+.auth input{width:100%}
+.auth-brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;margin-bottom:18px}
+.auth-brand .brand-logo{width:56px;height:56px;border-radius:17px}.auth-brand .brand-logo .ic{width:30px;height:30px}
+.auth-brand h1{font-size:24px;letter-spacing:-.4px;margin:0}
+/* My Files picker */
 .mf-list{max-height:52vh;overflow:auto;display:grid;gap:8px;margin:10px 0}
-.mf-item{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card2);text-align:left;width:100%}
-.mf-item.sel{border-color:var(--accent);background:var(--accent-weak)}
-.mf-th{width:40px;height:52px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:10px;font-weight:800;color:#64748b}
+.mf-item{display:flex;gap:12px;align-items:center;padding:8px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);text-align:left;width:100%;justify-content:flex-start;font-weight:500}
+.mf-item.sel{border-color:var(--accent);background:var(--accent-soft)}
+.mf-th{width:40px;height:52px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;font-size:10px;font-weight:800;color:#64748b}
 .mf-th img{width:100%;height:100%;object-fit:cover}
-.privacy-note{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
-@media (max-width:700px){main{padding:10px 10px 100px}.grid{grid-template-columns:1fr 1fr}.stat b{font-size:17px}.bar{padding:8px 10px}.formgrid{grid-template-columns:1fr}#modal{padding:10px}}
-@media print{header,.noprint,nav,button,#mic{display:none!important} body{background:#fff} .card{border:0;padding:0} main{padding:0} .tablewrap{max-height:none;border:0}}
+.privacy-note{font-size:12px;color:var(--text2);background:var(--surface2);border-radius:12px;padding:11px 13px;margin-top:14px;line-height:1.5}
+@media (max-width:700px){
+  main{padding:8px 12px 24px}.appbar{padding-left:12px;padding-right:12px}.chips{padding-left:12px;padding-right:12px}
+  .brand-name,.sync span{display:none}
+  .page-h h1{font-size:22px}.acct-sel{max-width:58%}
+  .filters select{flex:1}
+  .card{padding:15px;border-radius:16px}
+  .formgrid{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}.stat b{font-size:17px}
+  .qa{grid-template-columns:repeat(4,1fr);gap:8px}.qa button{padding:12px 2px 10px;font-size:11px;border-radius:16px}.qa .hi{width:42px;height:42px}
+  #modal{align-items:flex-end;padding:0}
+  #modal .box{border-radius:22px 22px 0 0;max-height:90vh;padding:8px 16px calc(18px + var(--safe-b));border-bottom:none}
+  #modal .box::before{content:'';display:block;width:38px;height:4px;border-radius:4px;background:var(--surface3);margin:4px auto 14px}
+  /* Lists become cards on phones */
+  .tablewrap{max-height:none;overflow:visible;border:none;border-radius:0}
+  .tablewrap table,.tablewrap tbody{display:block}
+  .tablewrap thead{display:none}
+  .tablewrap tr{display:block;padding:10px 12px;border:1px solid var(--border);border-radius:14px;margin-bottom:8px;background:var(--surface)}
+  .tablewrap tbody tr:hover td{background:none}
+  .tablewrap td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0;border:none;text-align:right;min-height:28px}
+  .tablewrap td::before{content:attr(data-l);color:var(--text3);font-size:12px;font-weight:600;text-align:left;flex-shrink:0}
+  .tablewrap td:empty{display:none}
+  .tablewrap td select{max-width:62%}
+  .grid.stats.s3,.grid.stats.s4{grid-template-columns:1fr 1fr}
+  /* Bank lines: compact two-line rows */
+  .tablewrap table.txt tr{display:grid;grid-template-columns:22px minmax(0,1fr) auto;grid-template-areas:"sel desc amt" "sel date bal" "acc acc acc" "vat inv act";gap:5px 10px;align-items:center}
+  .tablewrap table.txt td{display:block;padding:0;min-height:0;text-align:left}
+  .tablewrap table.txt td::before{display:none}
+  .txt td:nth-child(1){grid-area:sel;align-self:start;padding-top:2px}
+  .txt td:nth-child(2){grid-area:date;font-size:12px;color:var(--text3)}
+  .txt td:nth-child(3){grid-area:desc;font-weight:600;overflow-wrap:anywhere}
+  .txt td:nth-child(4){grid-area:amt;text-align:right;font-weight:700;font-size:14px}
+  .txt td:nth-child(5){grid-area:bal;text-align:right;font-size:12px}
+  .txt td:nth-child(6){grid-area:acc}.txt td:nth-child(6) select{width:100%;max-width:none}
+  .txt td:nth-child(7){grid-area:vat}.txt td:nth-child(7) select{max-width:none}
+  .txt td:nth-child(8){grid-area:inv}
+  .txt td:nth-child(9){grid-area:act;text-align:right}
+  /* Invoices: name and total first */
+  .tablewrap table.invt tr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"party total" "date vat" "status act";gap:5px 10px;align-items:center}
+  .tablewrap table.invt td{display:block;padding:0;min-height:0;text-align:left}
+  .tablewrap table.invt td::before{display:none}
+  .invt td:nth-child(1){grid-area:date;font-size:12px;color:var(--text3)}
+  .invt td:nth-child(2),.invt td:nth-child(4),.invt td:nth-child(5){display:none!important}
+  .invt td:nth-child(3){grid-area:party;font-weight:600}
+  .invt td:nth-child(6){grid-area:total;text-align:right;font-weight:700;font-size:14px}
+  .invt td:nth-child(7){grid-area:vat;text-align:right;font-size:12px;color:var(--text3)}.invt td:nth-child(7)::before{display:inline!important;content:'VAT ';font-size:12px}
+  .invt td:nth-child(8){grid-area:status}
+  .invt td:nth-child(9){grid-area:act;text-align:right}
+}
+@media(max-width:420px){#roleBadge{display:none}}
+@media(max-width:380px){.qa{grid-template-columns:repeat(2,1fr)}}
+@media print{#hdr,.noprint,#bnav,button,#mic{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:0;padding:0}main{padding:0}.tablewrap{max-height:none;border:0}}
 </style>
 </head>
 <body>
-<header id="hdr" style="display:none">
-  <div class="bar">
-    <a class="backlink" href="./PDFTools.html" title="Back to PDF Tools">&#8592; PDF Tools</a>
-    <div class="brand">Book<span>Desk</span></div>
-    <label class="inline">Workspace <select id="clientSel" onchange="switchClient(this.value)"></select></label>
-    <button class="small" onclick="newWorkspace()">+ New workspace</button>
-    <span id="roleBadge"></span>
+<div id="hdr" style="display:none">
+  <div class="appbar">
+    <div class="brand"><div class="brand-logo"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg></div><div class="brand-name">Books</div></div>
+    <button class="ws-pill" onclick="workspaceSheet()" title="Switch workspace"><span class="nm" id="wsPill"></span><span id="roleBadge"></span><svg class="ic" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div class="spacer"></div>
-    <span id="saveState" class="muted small"></span>
-    <button class="small" onclick="toggleTheme()" title="Light or dark">&#9680;</button>
-    <span id="userBox" class="small muted"></span>
-    <button class="small" onclick="signOut()">Sign out</button>
+    <span class="sync" id="saveState"><i></i><span></span></span>
+    <button class="ibtn" onclick="openAssistant(false)" title="Type a command"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
+    <button class="ibtn" onclick="accountSheet()" title="Account"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button>
   </div>
-  <nav id="nav"></nav>
-</header>
+  <nav class="chips" id="nav"></nav>
+</div>
 <main id="main"></main>
-<button id="mic" title="Speak or type a command" onclick="openAssistant(true)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<button id="mic" title="Speak a command" onclick="openAssistant(true)"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+<nav id="bnav"><div class="bn-in">
+  <a class="bn" href="./PDFTools.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a class="bn" href="./PDFTools.html#tools"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Tools</a>
+  <div><a class="bn-fab" href="./PDFTools.html#scan" aria-label="Scan"><svg class="ic" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></a></div>
+  <a class="bn" href="./PDFTools.html#files"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Files</a>
+  <a class="bn on" href="./books.html"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/></svg>Books</a>
+</div></nav>
 <div id="modal" onclick="if(event.target===this)closeModal()"><div class="box" id="modalBox"></div></div>
 <div id="toast"></div>
 <input type="file" id="fileIn" hidden>
@@ -160,6 +281,30 @@ const bankName = id => (client().banks.find(b => b.id === id) || {}).name || '�
 const vatRate = () => 15;
 function vatAmt(amount, code){ return code === 'S' ? r2(Math.abs(amount) * vatRate() / (100 + vatRate())) : 0; }
 const sortTx = (a,b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.seq||0) - (b.seq||0);
+
+
+/* ================= Icons (same line style as Kalamu Docs) ================= */
+const ICONS = {
+  home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  bank:'<path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/>',
+  receipt:'<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  scale:'<path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7 2 14a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+  chart:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',
+  table:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/>',
+  gear:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  check:'<polyline points="20 6 9 17 4 12"/>',
+  logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+  book:'<path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h8M8 17h4"/>',
+  more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>',
+  spark:'<path d="M12 3l1.9 4.8L19 9.7l-4 3.4 1.2 5.2L12 15.6 7.8 18.3 9 13.1 5 9.7l5.1-1.9z"/>'
+};
+const icon = (n, st) => `<svg class="ic" viewBox="0 0 24 24"${st ? ` style="${st}"` : ''}>${ICONS[n] || ''}</svg>`;
+const LOGO_SVG = '<svg class="ic" viewBox="0 0 24 24"><path d="M12 21 7.5 11.5 9 3h6l1.5 8.5z"/><path d="M12 21v-8"/><circle cx="12" cy="11" r="1.5"/></svg>';
+const emptyState = (ic, title, text) => `<div class="empty"><div class="eic">${icon(ic)}</div><h3 style="margin-bottom:6px">${title}</h3><p class="muted" style="margin:0 auto;max-width:420px">${text}</p></div>`;
 
 /* ================= Supabase (plain HTTPS, no SDK) ================= */
 const appUrl = () => location.origin + location.pathname;
@@ -264,7 +409,7 @@ async function openOrg(id){
   render();
   if (canEdit() && (syncedOrg === '__changed__' || Object.keys(snapshot(c)).length !== Object.keys(synced).length)) save();
 }
-function setStatus(t){ const s = el('saveState'); if (s) s.textContent = t; }
+function setStatus(t){ const s = el('saveState'); if (!s) return; s.className = 'sync' + (/^Saving/.test(t) ? ' busy' : /^(Not saved|Offline)/.test(t) ? ' err' : ''); s.querySelector('span').textContent = t; s.title = t; }
 function save(){
   if (!state.cur) return;
   dirty = true; setStatus('Saving…'); clearTimeout(saveTimer); saveTimer = setTimeout(flush, 500);
@@ -571,21 +716,23 @@ function needEdit(){ if (canEdit()) return true; toast('You have view-only acces
 /* ================= Auth screens ================= */
 function showAuth(mode, msg){
   el('hdr').style.display = 'none'; el('mic').style.display = 'none';
-  const titles = {in:'Sign in to BookDesk', up:'Create your BookDesk account', forgot:'Reset your password', newpw:'Choose a new password'};
-  el('main').innerHTML = `<div class="auth card">
-    <div class="brand" style="font-size:22px;margin-bottom:6px">Book<span>Desk</span></div>
-    <p class="muted" style="margin-top:0">Bookkeeping with AI and voice, for individuals, shops and companies. Part of <a href="./PDFTools.html">PDF Tools</a>.</p>
-    <h2>${titles[mode]}</h2>
-    ${msg ? `<div class="notice n-info">${esc(msg)}</div>` : ''}
-    ${mode !== 'newpw' ? `<label>Email<input id="aEmail" type="email" autocomplete="email"></label>` : ''}
-    ${mode !== 'forgot' ? `<label style="margin-top:10px">${mode==='newpw'?'New password':'Password'}<input id="aPw" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" onkeydown="if(event.key==='Enter')authGo('${mode}')"></label>` : ''}
-    <div class="row" style="margin-top:14px"><button class="primary" id="authBtn" onclick="authGo('${mode}')">${{in:'Sign in',up:'Create account',forgot:'Send reset link',newpw:'Save password'}[mode]}</button></div>
-    <p class="small" style="margin-top:14px">
-      ${mode === 'in' ? `New here? <a href="#" onclick="showAuth('up');return false">Create an account</a> · <a href="#" onclick="showAuth('forgot');return false">Forgot password?</a>` : ''}
-      ${mode === 'up' || mode === 'forgot' ? `<a href="#" onclick="showAuth('in');return false">Back to sign in</a>` : ''}
-    </p>
-    <div class="privacy-note">Bookkeeping keeps your books in a secure online account so you can use them on any device and share them with your team or bookkeeper. Your PDF tools still work only on this device. Documents are sent to the AI only when you choose to read them.</div>
-    <p class="small" style="margin-top:12px"><a href="./PDFTools.html">&#8592; Back to PDF Tools</a></p></div>`;
+  const titles = {in:'Sign in', up:'Create your account', forgot:'Reset your password', newpw:'Choose a new password'};
+  el('main').innerHTML = `<div class="auth">
+    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Kalamu Books</h1>
+      <p class="muted" style="margin:0">Bookkeeping with AI and voice, for households, shops and businesses.</p></div>
+    <div class="card">
+      <h2>${titles[mode]}</h2>
+      ${msg ? `<div class="notice n-info">${esc(msg)}</div>` : ''}
+      ${mode !== 'newpw' ? `<label>Email<input id="aEmail" type="email" autocomplete="email"></label>` : ''}
+      ${mode !== 'forgot' ? `<label style="margin-top:12px">${mode==='newpw'?'New password':'Password'}<input id="aPw" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" onkeydown="if(event.key==='Enter')authGo('${mode}')"></label>` : ''}
+      <button class="primary" id="authBtn" style="width:100%;margin-top:16px;padding:12px" onclick="authGo('${mode}')">${{in:'Sign in',up:'Create account',forgot:'Send reset link',newpw:'Save password'}[mode]}</button>
+      <p class="small" style="margin:14px 0 0;text-align:center">
+        ${mode === 'in' ? `New here? <a href="#" onclick="showAuth('up');return false">Create an account</a> · <a href="#" onclick="showAuth('forgot');return false">Forgot password?</a>` : ''}
+        ${mode === 'up' || mode === 'forgot' ? `<a href="#" onclick="showAuth('in');return false">Back to sign in</a>` : ''}
+      </p>
+    </div>
+    <div class="privacy-note">Your books are kept in a secure online account, so you can use them on any device and share them with your team or bookkeeper. Kalamu Docs (your PDF tools) still works only on this device. Documents go to the AI only when you choose to read them.</div>
+  </div>`;
 }
 async function authGo(mode){
   const email = el('aEmail') ? el('aEmail').value.trim() : '', pw = el('aPw') ? el('aPw').value : '';
@@ -625,6 +772,7 @@ async function afterLogin(){
   if (!state.orgs.length) return renderOnboarding();
   const last = pref('lastOrg');
   await openOrg(state.orgs.find(o => o.id === last) ? last : state.orgs[0].id);
+  if (START_TAB === 'voice') openAssistant(false);
   offerCapture();
 }
 
@@ -636,14 +784,15 @@ function kindPicker(sel){
 }
 function renderOnboarding(){
   el('hdr').style.display = 'none'; el('mic').style.display = 'none';
-  el('main').innerHTML = `<div class="card" style="max-width:720px;margin:40px auto">
-    <h2>Welcome to BookDesk</h2>
-    <p class="muted">Create your first workspace. You can add more later, for example one per business or client.</p>
+  el('main').innerHTML = `<div style="max-width:720px;margin:28px auto">
+    <div class="auth-brand"><div class="brand-logo">${LOGO_SVG}</div><h1>Welcome to Kalamu Books</h1>
+      <p class="muted" style="margin:0">Create your first workspace. You can add more later, for example one per business or client.</p></div>
+    <div class="card">
     <label>Name<input id="wsName" placeholder="e.g. Thabo's Plumbing or My household"></label>
-    <h3 style="margin-top:14px">What is it for?</h3>${kindPicker('business')}
-    <label class="inline" id="wsVatRow" style="margin-top:12px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
-    <div class="row" style="margin-top:14px"><button class="primary" onclick="createWorkspace()">Create workspace</button><div class="spacer"></div><button onclick="signOut()">Sign out</button></div>
-    <p class="muted small">Invited by someone? Ask them to invite the email you signed in with; their workspace appears here automatically.</p></div>`;
+    <h3 style="margin-top:16px">What is it for?</h3>${kindPicker('business')}
+    <label class="inline" id="wsVatRow" style="margin-top:14px"><input type="checkbox" id="wsVat"> Registered for VAT</label>
+    <div class="row" style="margin-top:16px"><button class="primary" onclick="createWorkspace()">Create workspace</button><div class="spacer"></div><button onclick="signOut()">Sign out</button></div>
+    </div><p class="muted small" style="text-align:center">Invited by someone? Ask them to invite the email you signed in with; their workspace appears here automatically.</p></div>`;
 }
 function newWorkspace(){
   showModal(`<h2>New workspace</h2>
@@ -664,16 +813,55 @@ async function createWorkspace(){
 async function switchClient(id){ await flushNow(); try { await openOrg(id); } catch(e){ toast(e.message); } }
 
 /* ================= Navigation ================= */
-const TABS = [['dashboard','Dashboard'],['bank','Bank transactions'],['invoices','Invoices'],['reconcile','Reconcile'],['reports','Reports'],['dataentry','Data entry'],['settings','Settings']];
+const TABS = [['dashboard','Overview','home'],['bank','Bank','bank'],['invoices','Invoices','receipt'],['reconcile','Reconcile','scale'],['reports','Reports','chart'],['dataentry','Data entry','table'],['settings','Settings','gear']];
 const view = {bankId:'', filter:'all', search:'', invType:'all', invStatus:'all', recBank:'', recFrom:'', recTo:'', recOpen:'', recClose:'', repFrom:'', repTo:'', aiSummary:''};
 function go(tab){ state.ui.tab = tab; setPref('tab', tab); render(); window.scrollTo(0,0); }
 function renderHeader(){
   el('hdr').style.display = ''; el('mic').style.display = 'flex';
-  el('clientSel').innerHTML = state.orgs.map(o => `<option value="${o.id}" ${state.cur && o.id===state.cur.id?'selected':''}>${esc(o.name)}</option>`).join('');
-  el('roleBadge').innerHTML = state.cur ? `<span class="badge ${state.cur.role==='viewer'?'b-warn':'b-info'}">${ROLES[state.cur.role]}</span> <span class="badge b-info">${esc(KINDS[state.cur.kind]||'')}</span>` : '';
-  el('userBox').textContent = api.session && api.session.user ? api.session.user.email : '';
-  el('nav').innerHTML = TABS.map(([k,v]) => `<button class="${state.ui.tab===k?'on':''}" onclick="go('${k}')">${v}</button>`).join('');
+  el('wsPill').textContent = state.cur ? state.cur.name : '';
+  el('roleBadge').innerHTML = state.cur ? `<span class="badge ${state.cur.role==='viewer'?'b-warn':'b-info'}">${ROLES[state.cur.role]}</span>` : '';
+  el('nav').innerHTML = TABS.map(([k,v,i]) => `<button class="chip2 ${state.ui.tab===k?'on':''}" onclick="go('${k}')">${icon(i)}${v}</button>`).join('');
+  const on = el('nav').querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({block:'nearest', inline:'nearest'});
 }
+function workspaceSheet(){
+  const cur = state.cur ? state.cur.id : '';
+  showModal(`<h3>Workspaces</h3><p class="muted small" style="margin:0 0 10px">Each household, business or client keeps its own books.</p>
+    ${state.orgs.map(o => `<button class="menu-item ${o.id===cur?'cur':''}" onclick="closeModal();switchClient('${o.id}')">${icon(o.kind==='personal'?'home':'book')}<span style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(o.name)}</b><span class="mi-sub">${esc(KINDS[o.kind]||'')} · ${ROLES[o.role]}</span></span>${o.id===cur?icon('check','color:var(--accent)'):''}</button>`).join('')}
+    <button class="menu-item" onclick="closeModal();newWorkspace()">${icon('plus')}New workspace</button>`);
+}
+function accountSheet(){
+  const email = api.session && api.session.user ? api.session.user.email : '';
+  showModal(`<h3 style="overflow:hidden;text-overflow:ellipsis">${esc(email)}</h3><p class="muted small" style="margin:0 0 10px">Signed in to Kalamu Books</p>
+    <button class="menu-item" onclick="closeModal();toggleTheme()">${icon('sun')}Light or dark theme</button>
+    <button class="menu-item" onclick="closeModal();go('settings')">${icon('gear')}Workspace settings and team</button>
+    <a class="menu-item" href="./PDFTools.html" style="text-decoration:none">${icon('file')}Kalamu Docs: PDF tools and scanner</a>
+    <button class="menu-item danger" onclick="closeModal();signOut()">${icon('logout')}Sign out</button>`);
+}
+function importChooser(){
+  if (!needEdit()) return;
+  go('bank');
+  showModal(`<h3>Add a bank statement</h3><p class="muted small" style="margin:0 0 10px">Into ${esc(bankName(view.bankId))}. Lines already in your books are skipped.</p>
+    <button class="menu-item" onclick="closeModal();importCSV()">${icon('table')}<span><b>CSV file from the bank</b><span class="mi-sub">Fastest and exact. Download it from your internet banking.</span></span></button>
+    <button class="menu-item" onclick="closeModal();importAIStatement()">${icon('file')}<span><b>PDF or photo</b><span class="mi-sub">AI reads every line and checks the balances.</span></span></button>`);
+}
+function bankMore(){
+  const ro = !canEdit() ? 'disabled' : '';
+  showModal(`<h3>Bank actions</h3><p class="muted small" style="margin:0 0 10px">${esc(bankName(view.bankId))}</p>
+    <button class="menu-item" ${ro} onclick="closeModal();runRules()">${icon('spark')}<span><b>Apply rules</b><span class="mi-sub">Categorise lines using your saved rules</span></span></button>
+    <button class="menu-item" ${ro} onclick="closeModal();runMatch()">${icon('receipt')}<span><b>Match invoices</b><span class="mi-sub">Link payments to unpaid invoices of the same amount</span></span></button>
+    <button class="menu-item" ${ro} onclick="closeModal();addBank()">${icon('plus')}<span><b>Add a bank account</b><span class="mi-sub">Cheque, savings, credit card…</span></span></button>
+    <button class="menu-item" onclick="closeModal();exportBank('xero')">${icon('file')}<span><b>Export for Xero</b></span></button>
+    <button class="menu-item" onclick="closeModal();exportBank('sage')">${icon('file')}<span><b>Export for Sage</b></span></button>
+    <button class="menu-item" onclick="closeModal();exportBank('full')">${icon('table')}<span><b>Export categorised CSV</b><span class="mi-sub">With accounts, VAT and matched invoices</span></span></button>`);
+}
+function invMore(){
+  const ro = !canEdit() ? 'disabled' : '';
+  showModal(`<h3>Invoice actions</h3>
+    <button class="menu-item" ${ro} onclick="closeModal();runMatch()">${icon('bank')}<span><b>Match to bank payments</b><span class="mi-sub">Marks invoices paid when a payment of the same amount is found</span></span></button>
+    <button class="menu-item" onclick="closeModal();exportInvoices()">${icon('table')}<span><b>Export CSV</b></span></button>`);
+}
+function updBulk(){ const n = document.querySelectorAll('.txsel:checked').length, b = el('bulkbar'); if (!b) return; b.style.display = n ? 'flex' : 'none'; el('bulkCount').textContent = n + ' selected'; }
+function tryCommand(text){ openAssistant(false); const t = el('cmdText'); if (t){ t.value = text; t.focus(); } }
 function render(){
   if (!state.cur) return;
   renderHeader();
@@ -687,31 +875,39 @@ function renderDashboard(){
   const uncat = c.txns.filter(t => !t.account).length, review = c.invoices.filter(i => i.needsReview).length;
   const lastRec = c.recs.slice().sort((a,b) => (a.to||'') < (b.to||'') ? 1 : -1)[0];
   const steps = [];
-  if (!c.txns.length) steps.push(`Import a bank statement — <a href="#" onclick="go('bank');return false">Bank transactions</a>, or tap the microphone and say what you spent`);
+  if (!c.txns.length) steps.push(`Add a bank statement — <a href="#" onclick="importChooser();return false">CSV, PDF or photo</a>, or tap the microphone and say what you spent`);
   if (uncat) steps.push(`${uncat} transaction(s) need an account — <a href="#" onclick="view.filter='uncat';go('bank');return false">categorise them</a>`);
   if (review) steps.push(`${review} AI-read invoice(s) need checking — <a href="#" onclick="view.invStatus='review';go('invoices');return false">review them</a>`);
   if (c.txns.length && (!lastRec || cents(lastRec.diff) !== 0)) steps.push(`Reconcile to the bank statement — <a href="#" onclick="go('reconcile');return false">Reconcile</a>`);
   if (c.txns.length && !uncat) steps.push(`See this month's report — <a href="#" onclick="go('reports');return false">Reports</a>`);
   const [mf, mt] = monthRange(0); const r = buildReport(mf, mt);
+  const personal = c.kind === 'personal';
+  const month = new Date().toLocaleDateString('en-ZA', {month:'long', year:'numeric'});
+  const examples = ['I paid Engen 450 rand for fuel today', 'Invoice Thabo Plumbing 2 500 for geyser repairs, due in 30 days', 'How much did we spend on fuel this month?', 'Show transactions that need an account'];
   el('main').innerHTML = `
-  <div class="card"><h2>${esc(c.name)}</h2>
-    <div class="grid">
-      <div class="stat"><small>${c.kind==='personal'?'Money in this month':'Income this month'}</small><b class="pos">${moneyC(r.incomeC)}</b></div>
-      <div class="stat"><small>${c.kind==='personal'?'Spending this month':'Expenses this month'}</small><b class="neg">${moneyC(r.expenseC)}</b></div>
-      <div class="stat"><small>${c.kind==='personal'?'Left over':'Profit this month'}</small><b class="${r.profitC<0?'neg':''}">${moneyC(r.profitC)}</b></div>
+  <div class="qa">
+    <button onclick="openAssistant(true)"><span class="hi" style="background:var(--c-books)">${icon('mic')}</span>Speak an entry</button>
+    <button onclick="if(needEdit()){go('invoices');readInvoicesAI()}"><span class="hi" style="background:var(--c-edit)">${icon('receipt')}</span>Read invoices</button>
+    <button onclick="importChooser()"><span class="hi" style="background:var(--c-convert)">${icon('bank')}</span>Bank statement</button>
+    <button onclick="go('reports')"><span class="hi" style="background:var(--c-organize)">${icon('chart')}</span>Reports</button>
+  </div>
+  <div class="card">
+    <div class="row" style="margin-bottom:12px"><h2 style="margin:0;flex:1">${esc(month)}</h2><span class="muted small">${esc(KINDS[c.kind]||'')}${c.vatRegistered?' · VAT registered':''}</span></div>
+    <div class="grid stats ${personal?'s4':'s3'}">
+      <div class="stat"><small>${personal?'Money in':'Income'}</small><b class="pos">${moneyC(r.incomeC)}</b></div>
+      <div class="stat"><small>${personal?'Spending':'Expenses'}</small><b class="neg">${moneyC(r.expenseC)}</b></div>
+      <div class="stat"><small>${personal?'Left over':(r.profitC<0?'Loss':'Profit')}</small><b class="${r.profitC<0?'neg':''}">${moneyC(r.profitC)}</b></div>
       <div class="stat"><small>Need an account</small><b class="${uncat?'neg':''}">${uncat}</b></div>
-      ${c.kind!=='personal' ? `<div class="stat"><small>Customers owe</small><b>${moneyC(r.debtorsC)}</b></div><div class="stat"><small>Owed to suppliers</small><b>${moneyC(r.creditorsC)}</b></div>` : ''}
+      ${!personal ? `<div class="stat"><small>Customers owe</small><b>${moneyC(r.debtorsC)}</b></div><div class="stat"><small>Owed to suppliers</small><b>${moneyC(r.creditorsC)}</b></div>` : ''}
     </div>
-    <h3 style="margin-top:16px">Next steps</h3>
-    ${steps.length ? '<ol class="steps">' + steps.map(s => `<li>${s}</li>`).join('') + '</ol>' : '<p class="pos">All caught up.</p>'}
   </div>
-  <div class="card"><h3>Talk to BookDesk</h3>
-    <p class="muted" style="margin-top:-4px">Tap the microphone (bottom right) and speak, or type. For example:</p>
-    <ul class="muted"><li>"I paid Engen 450 rand for fuel today"</li><li>"Invoice Thabo Plumbing 2 500 for geyser repairs, due in 30 days"</li><li>"Sold goods for 1 200 cash this morning"</li><li>"How much did we spend on fuel this month?"</li><li>"Mark the Makro invoice as paid"</li><li>"Show transactions that need an account"</li></ul>
+  <div class="card"><h3>Next steps</h3>
+    ${steps.length ? '<ol class="steps">' + steps.map(s => `<li>${s}</li>`).join('') + '</ol>' : '<p class="pos" style="margin:0">All caught up.</p>'}
   </div>
-  ${state.orgs.length > 1 ? `<div class="card"><h3>Your workspaces</h3><table><thead><tr><th>Workspace</th><th>Type</th><th>Your role</th><th></th></tr></thead><tbody>
-    ${state.orgs.map(o => `<tr><td>${esc(o.name)}</td><td>${esc(KINDS[o.kind]||'')}</td><td>${ROLES[o.role]}</td><td>${o.id===c.id?'<span class="badge b-info">Open</span>':`<button class="small" onclick="switchClient('${o.id}')">Open</button>`}</td></tr>`).join('')}
-  </tbody></table></div>` : ''}`;
+  <div class="card"><div class="row" style="margin-bottom:8px">${icon('mic','color:var(--c-books)')}<h3 style="margin:0">Say it instead of typing</h3></div>
+    <p class="muted" style="margin:0 0 10px">Tap the green microphone and speak. Tap an example to try it.</p>
+    <div class="row">${examples.map(x => `<button class="small" onclick="tryCommand(this.dataset.t)" data-t="${esc(x)}">“${esc(x)}”</button>`).join('')}</div>
+  </div>`;
 }
 
 /* ================= Bank ================= */
@@ -728,38 +924,30 @@ function renderBank(){
   const inv = id => c.invoices.find(i => i.id === id);
   const ro = !canEdit() ? 'disabled' : '';
   el('main').innerHTML = `
-  <div class="card">
-    <div class="row"><h2 style="margin:0">Bank transactions</h2><div class="spacer"></div>
-      <label class="inline">Account <select onchange="view.bankId=this.value;renderBank()">${bankOptions(view.bankId)}</select></label>
-      <button class="small" ${ro} onclick="addBank()">+ Bank account</button></div>
-    <div class="row" style="margin-top:12px">
-      <button class="primary" ${ro} onclick="importCSV()">Import CSV</button>
-      <button ${ro} onclick="importAIStatement()">Read PDF / photo statement with AI</button>
-      <button ${ro} onclick="addTxnManual()">Add transaction</button>
-      <button ${ro} onclick="runRules()">Apply rules</button>
-      <button ${ro} onclick="runMatch()">Match invoices</button>
-      <div class="spacer"></div>
-      <button onclick="exportBank('xero')">Export for Xero</button>
-      <button onclick="exportBank('sage')">Export for Sage</button>
-      <button onclick="exportBank('full')">Export categorised CSV</button>
-    </div>
+  <div class="page-h"><h1>Bank</h1>
+    <select class="acct-sel" title="Bank account" onchange="view.bankId=this.value;renderBank()">${bankOptions(view.bankId)}</select></div>
+  <div class="toolbar">
+    <button class="primary" ${ro} onclick="importChooser()">${icon('plus')}Add statement</button>
+    <button ${ro} onclick="addTxnManual()">Add transaction</button>
+    <div class="spacer"></div>
+    <button class="ibtn" onclick="bankMore()" title="More actions">${icon('more')}</button>
   </div>
-  <div class="card">
-    <div class="row" style="margin-bottom:10px">
+  <div>
+    <div class="filters">
       <select onchange="view.filter=this.value;renderBank()">
         <option value="all">All (${all.length})</option><option value="uncat" ${view.filter==='uncat'?'selected':''}>Needs an account (${uncat})</option>
         ${months.map(m => `<option value="${m}" ${view.filter===m?'selected':''}>${m}</option>`).join('')}
       </select>
       <input type="search" placeholder="Search description or account" value="${esc(view.search)}" oninput="view.search=this.value;clearTimeout(window._st);window._st=setTimeout(()=>{renderBank();const s=document.querySelector('input[type=search]');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length);}},300)" style="min-width:220px">
-      <div class="spacer"></div>
-      <span class="muted small">Selected:</span>
+    </div>
+    <div class="bulkbar" id="bulkbar"><b id="bulkCount"></b>
       <select id="bulkAcc">${accOptions('')}</select>
       <button class="small" ${ro} onclick="bulkSet()">Set account</button>
       <button class="small danger" ${ro} onclick="bulkDelete()">Delete</button>
     </div>
-    ${rows.length ? `<div class="tablewrap"><table><thead><tr><th><input type="checkbox" onclick="document.querySelectorAll('.txsel').forEach(x=>x.checked=this.checked)"></th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th><th>VAT</th><th>Invoice</th><th></th></tr></thead><tbody>
+    ${rows.length ? `<div class="tablewrap"><table class="txt"><thead><tr><th><input type="checkbox" title="Select all" onclick="document.querySelectorAll('.txsel').forEach(x=>x.checked=this.checked);updBulk()"></th><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th><th>Account</th><th>VAT</th><th>Invoice</th><th></th></tr></thead><tbody>
       ${rows.map(t => `<tr>
-        <td><input type="checkbox" class="txsel" value="${t.id}"></td>
+        <td><input type="checkbox" class="txsel" value="${t.id}" onchange="updBulk()"></td>
         <td style="white-space:nowrap">${t.date}</td>
         <td>${esc(t.desc)}${t.note?`<div class="muted small">${esc(t.note)}</div>`:''}</td>
         <td class="num ${cls(t.amount)}">${money(t.amount)}</td>
@@ -769,7 +957,7 @@ function renderBank(){
         <td>${t.invoiceId && inv(t.invoiceId) ? `<span class="badge b-good">${esc(inv(t.invoiceId).number || inv(t.invoiceId).party)}</span>` : ''}</td>
         <td style="white-space:nowrap"><button class="small" ${ro} title="Remember this account for similar transactions" onclick="makeRule('${t.id}')">Rule</button> <button class="small" ${ro} onclick="editTxn('${t.id}')">Edit</button></td>
       </tr>`).join('')}</tbody></table></div>`
-      : `<div class="empty">No transactions here yet. Import a CSV from the bank, read a PDF statement with AI, or tap the microphone and say what you spent.</div>`}
+      : emptyState('bank', 'No transactions yet', 'Import a CSV from the bank, let AI read a PDF or photo of the statement, or tap the microphone and say what you spent.')}
   </div>`;
   const w = document.querySelector('.tablewrap'); if (w) w.scrollTop = prevScroll;
 }
@@ -869,7 +1057,7 @@ function renderImport(){
 function doImport(){
   const parsed = rowsFromMapping(imp.rows, imp.h, imp.m, imp.monthFirst);
   const res = importTxns(imp.bankId, parsed); view.bankId = imp.bankId; closeModal(); render();
-  toast(`Imported ${res.added}. Skipped ${res.skipped} already in BookDesk. ${res.ruled} categorised by rules.`);
+  toast(`Imported ${res.added}. Skipped ${res.skipped} already in your books. ${res.ruled} categorised by rules.`);
 }
 
 /* ---- AI statement ---- */
@@ -907,7 +1095,7 @@ function doAIImport(){
   const s = aiStmt; const res = importTxns(s.bankId, s.list);
   if (s.opening != null && s.closing != null){ view.recBank = s.bankId; view.recFrom = s.from || ''; view.recTo = s.to || ''; view.recOpen = s.opening; view.recClose = s.closing; }
   view.bankId = s.bankId; closeModal(); render();
-  toast(`Imported ${res.added}. Skipped ${res.skipped} already in BookDesk. ${res.ruled} categorised by rules. Statement balances are filled in on Reconcile.`);
+  toast(`Imported ${res.added}. Skipped ${res.skipped} already in your books. ${res.ruled} categorised by rules. Statement balances are filled in on Reconcile.`);
 }
 
 /* ================= Invoices ================= */
@@ -918,24 +1106,26 @@ function renderInvoices(){
     .sort((a,b) => (a.date||'') < (b.date||'') ? 1 : -1);
   const totC = rows.reduce((s,i) => s + cents(i.total), 0), vatC = rows.reduce((s,i) => s + cents(i.vat), 0);
   el('main').innerHTML = `
-  <div class="card"><div class="row"><h2 style="margin:0">Invoices and receipts</h2><div class="spacer"></div>
-    <button class="primary" ${ro} onclick="readInvoicesAI()">Read invoices with AI (PDF / photos)</button>
+  <div class="page-h"><h1>Invoices</h1></div>
+  <div class="toolbar">
+    <button class="primary" ${ro} onclick="readInvoicesAI()">${icon('receipt')}Read invoices</button>
     <button ${ro} onclick="editInvoice('')">Add manually</button>
-    <button ${ro} onclick="runMatch()">Match to bank payments</button>
-    <button onclick="exportInvoices()">Export CSV</button></div>
-    <p class="muted small" style="margin:8px 0 0">On a phone, "Read invoices" lets you take a photo of the receipt. Select many files at once; each is saved as "Check" for your review.</p></div>
-  <div class="card">
-    <div class="row" style="margin-bottom:10px">
+    <div class="spacer"></div>
+    <button class="ibtn" onclick="invMore()" title="More actions">${icon('more')}</button>
+  </div>
+  <p class="muted small" style="margin:-4px 0 14px">Photos, scans or PDFs, several at once. AI reads each one and marks it “Check” for you to confirm.</p>
+  <div>
+    <div class="filters">
       <select onchange="view.invType=this.value;renderInvoices()"><option value="all">Purchases and sales</option><option value="purchase" ${view.invType==='purchase'?'selected':''}>Purchases (suppliers)</option><option value="sales" ${view.invType==='sales'?'selected':''}>Sales (customers)</option></select>
       <select onchange="view.invStatus=this.value;renderInvoices()"><option value="all">Any status</option><option value="unpaid" ${view.invStatus==='unpaid'?'selected':''}>Unpaid</option><option value="paid" ${view.invStatus==='paid'?'selected':''}>Paid</option><option value="review" ${view.invStatus==='review'?'selected':''}>Needs checking</option></select>
       <div class="spacer"></div><span class="muted">${rows.length} shown · total ${moneyC(totC)} · VAT ${moneyC(vatC)}</span>
     </div>
-    ${rows.length ? `<div class="tablewrap"><table><thead><tr><th>Date</th><th>Type</th><th>Supplier / customer</th><th>Number</th><th>Account</th><th class="num">Total</th><th class="num">VAT</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.length ? `<div class="tablewrap"><table class="invt"><thead><tr><th>Date</th><th>Type</th><th>Supplier / customer</th><th>Number</th><th>Account</th><th class="num">Total</th><th class="num">VAT</th><th>Status</th><th></th></tr></thead><tbody>
     ${rows.map(i => `<tr><td style="white-space:nowrap">${esc(i.date)}</td><td>${i.type==='sales'?'Sale':'Purchase'}</td><td>${esc(i.party)}${i.description?`<div class="muted small">${esc(i.description)}</div>`:''}</td><td>${esc(i.number)}</td><td>${esc(i.account||'')}</td>
       <td class="num">${money(i.total)}</td><td class="num">${money(i.vat)}</td>
       <td>${i.needsReview?'<span class="badge b-warn">Check</span> ':''}${i.status==='paid'?'<span class="badge b-good">Paid</span>':'<span class="badge b-bad">Unpaid</span>'}${i.dueDate && i.status!=='paid' && i.dueDate < today() ? ' <span class="badge b-bad">Overdue</span>' : ''}${i.source==='voice'?' <span class="badge b-info">Voice</span>':''}</td>
       <td><button class="small" onclick="editInvoice('${i.id}')">${i.needsReview?'Review':(canEdit()?'Edit':'View')}</button></td></tr>`).join('')}
-    </tbody></table></div>` : `<div class="empty">No invoices yet. Read supplier invoices or receipts with AI, add one manually, or say "Invoice [customer] [amount] for [work]".</div>`}
+    </tbody></table></div>` : emptyState('receipt', 'No invoices yet', 'Read supplier invoices or receipts with AI (scans from Kalamu Docs work too), add one manually, or say “Invoice Thabo 2 500 for repairs”.')}
   </div>`;
 }
 function editInvoice(id){
@@ -1140,7 +1330,7 @@ function renderDataEntry(){
   </div>
   <div class="card">${d.rows.length ? `<div class="tablewrap"><table><thead><tr><th>#</th>${f.map(x => `<th>${esc(x)}</th>`).join('')}<th></th></tr></thead><tbody>
     ${d.rows.map((r,i) => `<tr><td class="muted">${i+1}</td>${f.map((x,fi) => `<td ${canEdit()?'contenteditable="true"':''} onblur="deSet(${i},${fi},this.innerText)">${esc(r[x] ?? '')}</td>`).join('')}<td>${canEdit()?`<button class="small danger" onclick="deDel(${i})">×</button>`:''}</td></tr>`).join('')}
-  </tbody></table></div><p class="muted small">${d.rows.length} row(s). Click a cell to edit it.</p>` : '<div class="empty">No rows yet.</div>'}</div>`;
+  </tbody></table></div><p class="muted small">${d.rows.length} row(s). Click a cell to edit it.</p>` : emptyState('table', 'No rows yet', 'Choose your columns, then let AI read forms, lists or photos, or add rows yourself.')}</div>`;
 }
 function newDataRow(values){ const o = {__id:uid(), __n:Date.now() + Math.random()}; deFields().forEach(x => o[x] = values && values[x] != null ? String(values[x]) : ''); return o; }
 function deSet(i, fi, val){ if (!canEdit()) return; const r = client().dataEntry.rows[i], field = deFields()[fi]; if (!r || field === undefined) return; if ((r[field] ?? '') === val.trim()) return; r[field] = val.trim(); save(); }
@@ -1177,7 +1367,7 @@ let recog = null, listening = false, pendingActions = [];
 function openAssistant(listen){
   if (!state.cur) return;
   const lang = pref('voiceLang', 'en-ZA');
-  showModal(`<h2>Tell BookDesk what to do</h2>
+  showModal(`<h2>What would you like to do?</h2>
     <p class="muted small" style="margin-top:-6px">e.g. "I paid Engen 450 rand for fuel today" · "Invoice Thabo Plumbing 2 500 for geyser repairs due in 30 days" · "How much did we spend on fuel this month?"</p>
     <textarea id="cmdText" rows="3" placeholder="${SR ? 'Listening… or type here' : 'Type what you want to do'}" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();runCommand();}"></textarea>
     <div class="row" style="margin-top:8px">
@@ -1201,7 +1391,7 @@ function toggleListen(){
   try { recog.start(); listening = true; el('mic').classList.add('listening'); const b = el('micBtn'); if (b) b.textContent = 'Stop'; } catch(e){ listening = false; }
 }
 function commandPrompt(ctx, said){
-  return `You are the assistant inside BookDesk, a bookkeeping app used in South Africa (currency: rand). Turn the user's request into app actions.
+  return `You are the assistant inside Kalamu Books, a bookkeeping app used in South Africa (currency: rand). Turn the user's request into app actions.
 Context: ${JSON.stringify(ctx)}
 The user said: ${JSON.stringify(said)}
 
@@ -1363,7 +1553,7 @@ function renderSettings(){
   </div>
   ${admin ? `<div class="card"><h2>AI usage this month</h2><div id="usageBox" class="muted">Loading…</div></div>` : ''}
   <div class="card"><h2>Export and import</h2>
-    <p class="muted" style="margin-top:-6px">Your data is stored securely online. Export a copy at any time, or import a backup from the offline BookDesk app.</p>
+    <p class="muted" style="margin-top:-6px">Your data is stored securely online. Export a copy at any time, or import a backup from the offline version.</p>
     <div class="row"><button class="primary" onclick="exportWorkspace()">Export workspace</button><button ${ro} onclick="importBackup()">Import a backup</button></div>
   </div>`;
   loadTeam(); if (admin) loadUsage();
@@ -1382,7 +1572,7 @@ async function loadTeam(){
       ${invites.map(i => `<tr><td>${esc(i.email)} <span class="badge b-warn">Invited</span></td><td>${ROLES[i.role]}</td><td style="text-align:right"><button class="small danger" onclick="cancelInvite('${i.id}')">Cancel</button></td></tr>`).join('')}
     </tbody></table>
     ${isAdmin() ? `<div class="row" style="margin-top:10px"><input id="invEmail" type="email" placeholder="Email address" style="min-width:240px"><select id="invRole"><option value="bookkeeper">Bookkeeper — can add and edit</option><option value="viewer">View only — reports and lists</option><option value="admin">Admin — also manages team and settings</option></select><button class="primary" onclick="invite()">Invite</button></div>
-      <p class="muted small">Then tell them to create a BookDesk account with that email at ${esc(location.origin + location.pathname)}. The workspace appears for them as soon as they sign in.</p>` : ''}`;
+      <p class="muted small">Then tell them to create a Kalamu account with that email at ${esc(location.origin + location.pathname)}. The workspace appears for them as soon as they sign in.</p>` : ''}`;
   } catch(e){ box.innerHTML = `<p class="neg">Could not load the team: ${esc(e.message)}</p>`; }
 }
 async function invite(){
@@ -1422,7 +1612,7 @@ function deleteAccount(i){ const a = state.accounts[i], c = client(); const used
 function exportWorkspace(){
   const c = client();
   const data = {format:'bookdesk-workspace', version:1, exported:new Date().toISOString(), name:c.name, kind:c.kind, settings:orgSettings(c), records: Object.values(snapshot(c)).map(r => ({id:r.id, kind:r.kind, data:JSON.parse(r.data)}))};
-  download('BookDesk-' + fileSafe(c.name) + '-' + today() + '.json', JSON.stringify(data, null, 1), 'application/json');
+  download('Kalamu-Books-' + fileSafe(c.name) + '-' + today() + '.json', JSON.stringify(data, null, 1), 'application/json');
 }
 function importBackup(){
   pickFiles('.json,application/json', false, async files => {
@@ -1433,7 +1623,7 @@ function importBackup(){
         window._offline = data.clients;
         return showModal(`<h2>Import from the offline app</h2><p>Choose which client to copy into <b>${esc(client().name)}</b>:</p>${data.clients.map((x,i) => `<div class="row" style="margin:6px 0"><button onclick="importOfflineClient(${i})">${esc(x.name)}</button><span class="muted small">${(x.txns||[]).length} transactions · ${(x.invoices||[]).length} invoices</span></div>`).join('')}<button onclick="closeModal()">Cancel</button>`);
       }
-      throw new Error('This is not a BookDesk file.');
+      throw new Error('This is not a Kalamu Books file.');
     } catch(e){ toast('Could not import: ' + e.message); }
   });
 }
@@ -1459,7 +1649,7 @@ function mergeIntoWorkspace(recs, from){
 }
 
 
-/* ================= PDF Tools integration ================= */
+/* ================= Kalamu Docs integration ================= */
 function applyTheme(){
   let v = 'dark'; try { v = localStorage.getItem('pdftools-theme') || 'dark'; } catch(e){}
   const light = v === 'light' || (v === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
@@ -1472,7 +1662,7 @@ try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', app
 window.addEventListener('storage', e => { if (e.key === 'pdftools-theme') applyTheme(); });
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js').catch(() => {});
 
-// Read-only access to PDF Tools' "My Files" (same site, same browser)
+// Read-only access to Kalamu Docs' "My Files" (same site, same browser)
 const MYFILES = {
   _db: null,
   db(){ return this._db || (this._db = new Promise((res, rej) => { const r = indexedDB.open('pdftools-library', 1);
@@ -1489,10 +1679,10 @@ async function pickDocs(multiple, title, cb){
   _pick = {multiple, cb, sel: new Set()};
   showModal(`<h2>${esc(title)}</h2>
     <div class="row"><button class="primary" onclick="pickDevice()">From this device or camera</button><div class="spacer"></div><button onclick="closeModal()">Cancel</button></div>
-    <h3 style="margin-top:16px">From My Files <span class="muted small">(scans and PDFs in PDF Tools)</span></h3>
+    <h3 style="margin-top:16px">From My Files <span class="muted small">(scans and PDFs from Kalamu Docs)</span></h3>
     ${files.length ? `<div class="mf-list">${files.slice(0, 200).map(m => `<button class="mf-item" data-id="${esc(m.id)}" onclick="pickToggle(this)"><span class="mf-th">${m.thumb ? `<img src="${esc(m.thumb)}" alt="">` : esc((String(m.name).split('.').pop() || '').toUpperCase())}</span><span style="min-width:0"><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(m.name)}</b><span class="muted small">${new Date(m.modified || Date.now()).toLocaleDateString()}${m.pages ? ' · ' + m.pages + ' page(s)' : ''}</span></span></button>`).join('')}</div>
       ${multiple ? '<button class="primary" id="pickUse" disabled onclick="pickUse()">Use selected</button>' : ''}`
-    : `<p class="muted">Nothing here yet. Scan a receipt or invoice in <a href="./PDFTools.html#scan">PDF Tools → Scan</a>; it appears here automatically.</p>`}`);
+    : `<p class="muted">Nothing here yet. Scan a receipt or invoice in <a href="./PDFTools.html#scan">Kalamu Docs → Scan</a>; it appears here automatically.</p>`}`);
 }
 function pickDevice(){ const p = _pick; closeModal(); pickFiles('.pdf,image/*', p.multiple, p.cb); }
 function pickToggle(btn){
@@ -1506,12 +1696,26 @@ async function pickFinish(ids){
   const p = _pick; closeModal();
   try { const files = await Promise.all(ids.map(id => MYFILES.file(id))); p.cb(files); } catch(e){ toast(e.message); }
 }
-// A file sent from PDF Tools ("Add to Bookkeeping")
+// A file sent from Kalamu Docs ("Add to Books")
 function captureFromHash(){
   const m = location.hash.match(/^#capture=([\w-]+)/);
   if (m){ try { sessionStorage.setItem('bd.capture', m[1]); } catch(e){} history.replaceState(null, '', location.pathname + location.search); }
 }
 captureFromHash();
+const START_TAB = (() => {
+  const map = {overview:'dashboard', bank:'bank', invoices:'invoices', reconcile:'reconcile', reports:'reports', dataentry:'dataentry', settings:'settings', voice:'voice'};
+  const h = location.hash.slice(1);
+  if (map[h]){ history.replaceState(null, '', location.pathname + location.search); return map[h]; }
+  return null;
+})();
+if (START_TAB && START_TAB !== 'voice') state.ui.tab = START_TAB;
+// On phones, lists become cards: label every cell with its column name
+new MutationObserver(() => {
+  document.querySelectorAll('.tablewrap table').forEach(t => {
+    const hs = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+    t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => { if (!td.hasAttribute('data-l')) td.setAttribute('data-l', hs[i] || ''); }));
+  });
+}).observe(document.body, {childList:true, subtree:true});
 const orgPicker = () => `<select onchange="switchClient(this.value).then(offerCapture)">${state.orgs.map(o => `<option value="${o.id}" ${o.id===state.cur.id?'selected':''}>${esc(o.name)}</option>`).join('')}</select>`;
 async function offerCapture(){
   let id = null; try { id = sessionStorage.getItem('bd.capture'); } catch(e){}
@@ -1544,7 +1748,7 @@ async function runCapture(kind){
 /* ================= Start ================= */
 async function start(){
   if (!/^https:\/\//.test(SUPABASE_URL)){
-    el('main').innerHTML = '<div class="card auth"><h2>BookDesk is not connected yet</h2><p>Set SUPABASE_URL and SUPABASE_KEY at the top of this file.</p></div>';
+    el('main').innerHTML = '<div class="card auth"><h2>Kalamu Books is not connected yet</h2><p>Set SUPABASE_URL and SUPABASE_KEY at the top of this file.</p></div>';
     return;
   }
   api.loadSession();
