@@ -2,8 +2,8 @@ name: Build Android app (Play Store)
 
 # Run from the GitHub app or website: Actions → "Build Android app (Play Store)" → Run workflow.
 # Needs two repository secrets (Settings → Secrets and variables → Actions):
-#   KALAMU_KEYSTORE_BASE64   – the signing key, as base64 text
-#   KALAMU_KEYSTORE_PASSWORD – its password
+#   PENWISE_KEYSTORE_BASE64   – the signing key, as base64 text
+#   PENWISE_KEYSTORE_PASSWORD – its password
 on:
   workflow_dispatch:
     inputs:
@@ -43,11 +43,11 @@ jobs:
 
       - name: Restore the signing key
         env:
-          KEYSTORE_BASE64: ${{ secrets.KALAMU_KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KALAMU_KEYSTORE_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.PENWISE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.PENWISE_KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
-            echo "::error::Add the KALAMU_KEYSTORE_BASE64 and KALAMU_KEYSTORE_PASSWORD secrets first (see android/README.md)."
+            echo "::error::Add the PENWISE_KEYSTORE_BASE64 and PENWISE_KEYSTORE_PASSWORD secrets first (see android/README.md)."
             exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > android/android.keystore
@@ -74,8 +74,8 @@ jobs:
       - name: Build the signed app bundle
         working-directory: android
         env:
-          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.KALAMU_KEYSTORE_PASSWORD }}
-          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.KALAMU_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEYSTORE_PASSWORD: ${{ secrets.PENWISE_KEYSTORE_PASSWORD }}
+          BUBBLEWRAP_KEY_PASSWORD: ${{ secrets.PENWISE_KEYSTORE_PASSWORD }}
         run: bubblewrap build --skipPwaValidation --manifest=./twa-manifest.json
 
       - name: Remove the signing key from the build machine
@@ -85,7 +85,7 @@ jobs:
       - name: Save the app files
         uses: actions/upload-artifact@v4
         with:
-          name: kalamu-android-${{ inputs.version_name }}
+          name: penwise-android-${{ inputs.version_name }}
           if-no-files-found: error
           path: |
             android/app-release-bundle.aab

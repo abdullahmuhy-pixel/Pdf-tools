@@ -1,23 +1,23 @@
-# Google Play store listing: Kalamu
+# Google Play store listing: Penwise
 
 Copy each field into Play Console → **Grow users → Store presence → Main store listing**.
 
 ## App name (max 30 characters, 20 used)
 ```
-Kalamu: Docs & Books
+Penwise: Docs & Books
 ```
 
-## Short description (max 80 characters, 64 used)
+## Short description (max 80 characters, 75 used)
 ```
-Scan, edit and sign PDFs, and keep your books with AI and voice.
+Scan, edit and sign PDFs. Do your books with AI and voice, in any currency.
 ```
 
-## Full description (max 4000 characters, 1952 used)
+## Full description (max 4000 characters, 2204 used)
 ```
-Kalamu (Swahili for “pen”) brings your documents and your books together in one app.
+Penwise brings your documents and your books together in one app.
 
-KALAMU DOCS: YOUR DOCUMENTS, ON YOUR DEVICE
-• Document scanner: automatic edge detection, perspective correction, and clean colour or black-and-white filters
+PENWISE DOCS: YOUR DOCUMENTS, ON YOUR DEVICE
+• Document scanner: automatic edge detection, perspective correction, and clean color or black-and-white filters
 • PDF editor: fill forms, sign, add text, images and stamps, and edit existing text
 • Letterheads and letters: design a company letterhead or upload yours, then write letters on it
 • PDF reader: fast scrolling, search, night mode, highlighter and pen
@@ -25,23 +25,26 @@ KALAMU DOCS: YOUR DOCUMENTS, ON YOUR DEVICE
 • My Files keeps every scan and result in one place
 Your documents are processed on your device and never uploaded. Works offline.
 
-KALAMU BOOKS: BOOKKEEPING WITH AI AND VOICE
+PENWISE BOOKS: BOOKKEEPING WITH AI AND VOICE
 • Bank statements: import the CSV from your bank, or let AI read a PDF or photo of the statement and check the balances
-• Invoices and receipts: snap or upload them; AI reads the supplier, amount and VAT, and matches them to bank payments
-• Just say it: “I paid Engen 450 rand for fuel today” or “Invoice Thabo 2 500 for repairs, due in 30 days”. Kalamu shows the entry for you to confirm.
+• Invoices and receipts: snap or upload them; AI reads the supplier, amount and tax, and matches them to bank payments
+• Just say it: “I paid Shell $45 for fuel today” or “Invoice Maria Lopez $250 for repairs, due in 30 days”. Penwise shows the entry for you to confirm.
 • Rules remember which account each supplier goes to
 • Reconcile to the cent, with checks for missing lines and duplicates
-• Reports: income statement, VAT estimate, unpaid invoices, and a plain-English summary
+• Reports: income statement, sales tax / VAT / GST estimate, unpaid invoices, and a plain-English summary
 • Exports for Xero and Sage
 • Workspaces for a household, a shop, a small business or a company, with team roles: Owner, Admin, Bookkeeper and View only
 
+EVERY CURRENCY, EVERY COUNTRY
+Works in US dollars and every other currency: euro, pound, naira, rand, shilling, rupee and more. Each workspace has its own currency and its own tax (VAT, GST or sales tax) and rate. Voice commands work in many languages.
+
 BUILT FOR EVERY SCREEN
-Kalamu adapts to your phone, tablet, laptop or desktop.
+Penwise adapts to your phone, tablet, laptop or desktop.
 
 PRIVACY
 No ads and no tracking. Books are stored in a secure online account so your team can work together; documents are sent to the AI only when you choose to read them. You can export your books or delete your account at any time.
 
-Kalamu is not a tax practitioner. VAT figures are estimates to help you and your accountant.
+Penwise is not a tax advisor. Tax figures are estimates to help you and your accountant.
 ```
 
 ## Graphics (all in this folder)
@@ -52,7 +55,7 @@ Kalamu is not a tax practitioner. VAT figures are estimates to help you and your
 | Phone screenshots (2–8) | `screenshots/phone-1.png` … `phone-6.png` | 1080 × 1920 |
 | 7-inch and 10-inch tablet screenshots | `screenshots/tablet-1.png` … `tablet-3.png` | 1600 × 2560 |
 
-Screenshots use demo data (a sample plumbing business), as is normal for store listings.
+Screenshots use demo data (a sample US plumbing business, in dollars), as is normal for store listings.
 
 ## Other settings
 - **App or game:** App · **Free or paid:** Free

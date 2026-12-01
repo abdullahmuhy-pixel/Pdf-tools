@@ -1,4 +1,4 @@
-# Data safety form: answers for Kalamu
+# Data safety form: answers for Penwise
 
 Play Console → **Policy and programs → App content → Data safety**.
 
@@ -9,7 +9,7 @@ Play Console → **Policy and programs → App content → Data safety**.
 | Is all of the user data collected by your app encrypted in transit? | **Yes** (HTTPS everywhere) |
 | Do you provide a way for users to request that their data is deleted? | **Yes**: in the app (Books → Account → Delete my account) and at `https://abdullahmuhy-pixel.github.io/Pdf-tools/delete-account.html` |
 
-“Shared” means given to a third party for its own use. Supabase (storage) and Anthropic (AI) process data **on Kalamu’s behalf** as service providers, which Play does **not** count as sharing. So answer **not shared** for every type below.
+“Shared” means given to a third party for its own use. Supabase (storage) and Anthropic (AI) process data **on Penwise’s behalf** as service providers, which Play does **not** count as sharing. So answer **not shared** for every type below.
 
 ## Data types
 | Category → type | Collected? | Optional? | Processed ephemerally? | Purposes |
@@ -22,9 +22,9 @@ Play Console → **Policy and programs → App content → Data safety**.
 | App activity → **Other actions** (count of AI requests per workspace) | Yes | Required for AI features | No | App functionality (fair-use limits) |
 
 ## Not collected
-Location, contacts, calendar, SMS, call logs, health, messages, web browsing history, device or advertising IDs, crash logs, diagnostics, and audio recordings (speech is turned into text by the phone’s or browser’s own speech service; Kalamu receives only the text).
+Location, contacts, calendar, SMS, call logs, health, messages, web browsing history, device or advertising IDs, crash logs, diagnostics, and audio recordings (speech is turned into text by the phone’s or browser’s own speech service; Penwise receives only the text).
 
-Documents in Kalamu Docs stay on the device and are **not** collected.
+Documents in Penwise Docs stay on the device and are **not** collected.
 
 ## Security practices
 - Data encrypted in transit: **Yes**

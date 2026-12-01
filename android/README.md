@@ -1,10 +1,10 @@
-# Kalamu for Android (Google Play)
+# Penwise for Android (Google Play)
 
-The Android app is a **Trusted Web Activity**: a small Android app that opens Kalamu full-screen from
+The Android app is a **Trusted Web Activity**: a small Android app that opens Penwise full-screen from
 `https://abdullahmuhy-pixel.github.io/Pdf-tools/`. Changes to the website reach the app immediately;
 you only upload a new app file when the Android settings change (name, icon, version).
 
-- Package name: `com.abdullahmuhy.kalamu` (permanent once uploaded to Play)
+- Package name: `com.abdullahmuhy.penwise` (permanent once uploaded to Play)
 - Upload key fingerprint (SHA-256): `E7:9D:C1:57:68:69:EC:E8:B9:87:6E:37:58:2C:44:39:21:60:E8:A8:C7:15:95:2B:9F:39:FD:86:9A:70:3F:C2`
 
 ## One-time setup
@@ -14,8 +14,8 @@ GitHub → this repository → **Settings → Secrets and variables → Actions 
 
 | Name | Value |
 | --- | --- |
-| `KALAMU_KEYSTORE_BASE64` | the whole contents of `keystore-base64.txt` (sent to you privately, never committed) |
-| `KALAMU_KEYSTORE_PASSWORD` | the password from `kalamu-signing-key-README.txt` |
+| `PENWISE_KEYSTORE_BASE64` | the whole contents of `keystore-base64.txt` (sent to you privately, never committed) |
+| `PENWISE_KEYSTORE_PASSWORD` | the password from `penwise-signing-key-README.txt` |
 
 Keep the key files somewhere safe as well (e.g. a password manager). Never put them in this repository; it is public.
 
@@ -30,18 +30,18 @@ That is the root of the domain, so it cannot live in this repository (which is s
    - `.nojekyll` (an empty file, so GitHub Pages publishes the `.well-known` folder)
 3. In that repository: **Settings → Pages → Deploy from branch → main / root**.
 
-If you later move to your own domain (e.g. kalamu.co.za), change `host`, `startUrl` and the URLs in
+If you later move to your own domain (e.g. penwise.app), change `host`, `startUrl` and the URLs in
 `twa-manifest.json`, and host `assetlinks.json` on the new domain.
 
 ## Build the app file
 1. GitHub → **Actions → Build Android app (Play Store) → Run workflow**.
 2. Enter a version name (e.g. `1.0.0`) and a version code (`1` for the first upload; every later upload needs a higher number).
-3. When it finishes (about 5–10 minutes), open the run and download **kalamu-android-…**. It contains:
+3. When it finishes (about 5–10 minutes), open the run and download **penwise-android-…**. It contains:
    - `app-release-bundle.aab`: upload this to Google Play
    - `app-release-signed.apk`: install it on your own phone to try it
 
 ## Upload to Google Play
-1. Play Console → **Create app** → name *Kalamu: Docs & Books*, app, free.
+1. Play Console → **Create app** → name *Penwise: Docs & Books*, app, free.
 2. Fill in the store listing from [`../store/listing.md`](../store/listing.md) and upload the images in `../store/`.
 3. **App content**: privacy policy `https://abdullahmuhy-pixel.github.io/Pdf-tools/privacy.html`;
    account deletion `https://abdullahmuhy-pixel.github.io/Pdf-tools/delete-account.html`;

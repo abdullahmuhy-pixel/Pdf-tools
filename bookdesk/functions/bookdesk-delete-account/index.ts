@@ -1,4 +1,4 @@
-// Kalamu Books: delete the signed-in user's Books account and data.
+// Penwise Books: delete the signed-in user's Books account and data.
 // - Workspaces the user owns are deleted with everything in them (for all their members).
 // - Workspaces the user was invited to are left (the membership is removed).
 // - The login itself is deleted too, unless the same login is used by Ace (public.profiles),
